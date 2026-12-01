@@ -1,6 +1,7 @@
 import { ArrowLeft, CheckCircle2, Layers, Compass, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import overlayHero from "../assets/images/learning_overlay_browser_1791702809534.jpg";
+import { OptimizedImage } from "../components/OptimizedImage";
 
 export function LearningOverlayProject() {
   return (
@@ -59,9 +60,12 @@ export function LearningOverlayProject() {
 
         {/* Visual Banner */}
         <div className="w-full aspect-[16/9] rounded-3xl overflow-hidden border border-black/[0.08] bg-white mb-12 relative paper-shadow-lg">
-          <img 
-            src={overlayHero} 
-            alt="Adaptive Learning Overlay Browser Extension UI" 
+          <OptimizedImage
+            src={overlayHero}
+            alt="Adaptive Learning Overlay Browser Extension UI"
+            priority
+            disableLoadFade
+            placeholderTone="warm"
             className="w-full h-full object-cover"
           />
           <div className="absolute bottom-4 left-6 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-xs text-[#161719] font-medium border border-black/[0.08] shadow-xs">

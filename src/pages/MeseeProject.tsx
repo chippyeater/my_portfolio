@@ -2,6 +2,23 @@ import { publicAssetUrl } from "../lib/assets";
 import { useState, useEffect } from "react";
 import { ArrowLeft, Expand, X } from "lucide-react";
 import { Link } from "react-router-dom";
+import {
+  ProjectNavItem,
+  ProjectStickyNav,
+  PROJECT_NAV_THEMES,
+} from "../components/ProjectStickyNav";
+import { OptimizedImage } from "../components/OptimizedImage";
+import { Reveal } from "../components/Reveal";
+
+const MESEE_NAV_ITEMS: ProjectNavItem[] = [
+  { id: "opportunity", label: "01 用户与机会" },
+  { id: "approach", label: "02 策略与旅程" },
+  { id: "system", label: "03 系统概念" },
+  { id: "capture", label: "04 捕捉与创建" },
+  { id: "remind", label: "05 提醒与处理" },
+  { id: "memory", label: "06 记忆与回溯" },
+  { id: "role", label: "个人职责" },
+];
 
 const MESEE_MEDIA = {
   showcaseBoard: publicAssetUrl("assets/mesee/mesee_showcase_board.png"),
@@ -87,9 +104,11 @@ function ScreenFrame({
         className={`group relative w-full rounded-[20px] bg-gradient-to-br ${surfaceBg} border p-2.5 sm:p-3 flex items-center justify-center overflow-hidden transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-18px_rgba(77,119,232,0.32)] cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D77E8]`}
         aria-label={`放大查看 ${title}`}
       >
-        <img
+        <OptimizedImage
           src={src}
           alt={alt}
+          placeholderTone={isDeep ? "dark" : "blue"}
+          sizes="(max-width: 640px) 46vw, 280px"
           className={`w-auto max-w-full ${imageHeightClass} object-contain mx-auto transition-transform duration-500 ease-out group-hover:scale-[1.02]`}
         />
         <span className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/92 backdrop-blur-sm text-[11px] font-medium text-[#292B35] border border-[#292B35]/10 shadow-xs">
@@ -184,46 +203,14 @@ export function MeseeProject() {
   ];
 
   return (
-    <div className="w-full min-h-screen flex flex-col mesee-surface text-[#292B35] selection:bg-[#4D77E8]/20 selection:text-[#292B35]">
-      {/* Top Quiet Editorial Sub-navigation */}
-      <header className="w-full border-b border-[#292B35]/[0.07] bg-white/60 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
-          <Link
-            to="/#work-mesee"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#737786] hover:text-[#292B35] transition-colors whitespace-nowrap shrink-0"
-          >
-            <ArrowLeft size={15} />
-            <span>返回作品列表</span>
-          </Link>
-
-          <nav
-            aria-label="页面章节导览"
-            className="hidden md:flex items-center gap-4 lg:gap-5 text-xs font-medium text-[#737786]"
-          >
-            <a href="#opportunity" className="hover:text-[#4D77E8] transition-colors whitespace-nowrap">
-              01 用户与机会
-            </a>
-            <a href="#approach" className="hover:text-[#4D77E8] transition-colors whitespace-nowrap">
-              02 设计策略与旅程
-            </a>
-            <a href="#system" className="hover:text-[#4D77E8] transition-colors whitespace-nowrap">
-              03 系统概念
-            </a>
-            <a href="#capture" className="hover:text-[#4D77E8] transition-colors whitespace-nowrap">
-              04 捕捉与创建
-            </a>
-            <a href="#remind" className="hover:text-[#4D77E8] transition-colors whitespace-nowrap">
-              05 提醒与处理
-            </a>
-            <a href="#memory" className="hover:text-[#8B79DA] transition-colors whitespace-nowrap">
-              06 记忆与回溯
-            </a>
-            <a href="#role" className="hover:text-[#292B35] transition-colors whitespace-nowrap">
-              个人职责
-            </a>
-          </nav>
-        </div>
-      </header>
+    <div className="w-full min-h-screen flex flex-col mesee-surface text-[#292B35] selection:bg-[#4D77E8]/20 selection:text-[#292B35] overflow-x-clip">
+      {/* Top Sticky Anchor Navigation */}
+      <ProjectStickyNav
+        backTo="/#work-mesee"
+        maxWidthClass="max-w-5xl"
+        items={MESEE_NAV_ITEMS}
+        theme={PROJECT_NAV_THEMES.mesee}
+      />
 
       <main className="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 pb-12 sm:pb-14">
         {/* ==================== HERO ==================== */}
@@ -287,9 +274,13 @@ export function MeseeProject() {
                   className="group relative block w-full rounded-[18px] overflow-hidden bg-[#EEF4FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D77E8] cursor-zoom-in"
                   aria-label="放大查看 Mesee 高保真设计展板"
                 >
-                  <img
+                  <OptimizedImage
                     src={MESEE_MEDIA.showcaseBoard}
                     alt="Mesee 以任务为核心的记忆增强 Agent 高保真展示展板"
+                    priority
+                    disableLoadFade
+                    placeholderTone="blue"
+                    sizes="(max-width: 1024px) 92vw, 560px"
                     className="w-full h-auto max-h-[300px] sm:max-h-[320px] object-contain mx-auto transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                   />
                   <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-medium text-[#292B35] border border-[#292B35]/10 shadow-xs transition-transform group-hover:translate-y-[-1px]">
@@ -317,7 +308,7 @@ export function MeseeProject() {
             </h2>
           </div>
 
-          <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+          <Reveal className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
             {/* Target Users */}
             <article className="lg:col-span-6 rounded-[24px] bg-white border border-[#292B35]/[0.07] p-5 sm:p-6 shadow-[0_12px_32px_-22px_rgba(41,43,53,0.12)] flex flex-col justify-between gap-4">
               <div className="space-y-2.5">
@@ -354,11 +345,11 @@ export function MeseeProject() {
                 让个人记忆系统不只回答「我之前看过什么」，还能够帮助用户处理「接下来需要做什么」。
               </p>
             </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* ==================== 02｜DESIGN APPROACH & JOURNEY MAP ==================== */}
-        <section id="approach" className="py-10 sm:py-14 border-t border-[#292B35]/[0.08] scroll-mt-16">
+        <section id="approach" className="py-10 sm:py-14 border-t border-[#292B35]/[0.08] scroll-mt-20">
           <div className="max-w-3xl mb-8 space-y-3">
             <p className="text-xs font-mono tracking-[0.14em] text-[#4D77E8] uppercase">
               02 / DESIGN APPROACH
@@ -373,41 +364,42 @@ export function MeseeProject() {
 
           {/* 3 Strategy Cards */}
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 mb-10">
-            {DESIGN_GOALS.map((goal) => (
-              <article
-                key={goal.index}
-                className={`rounded-[22px] p-5 border transition-all duration-300 hover:-translate-y-0.5 ${
-                  goal.tone === "lavender"
-                    ? "bg-gradient-to-b from-[#F4F1FF] to-white border-[#8B79DA]/22 shadow-[0_12px_32px_-22px_rgba(139,121,218,0.2)]"
-                    : "bg-gradient-to-b from-[#F2F6FF] to-white border-[#4D77E8]/20 shadow-[0_12px_32px_-22px_rgba(77,119,232,0.18)]"
-                }`}
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`text-xs font-mono font-semibold ${
-                        goal.tone === "lavender" ? "text-[#8B79DA]" : "text-[#4D77E8]"
-                      }`}
-                    >
-                      {goal.index}
-                    </span>
-                    <span className="text-xs font-medium text-[#737786]">
-                      {goal.strategy}
-                    </span>
+            {DESIGN_GOALS.map((goal, idx) => (
+              <Reveal key={goal.index} delayMs={idx * 55}>
+                <article
+                  className={`h-full rounded-[22px] p-5 border transition-all duration-300 hover:-translate-y-0.5 ${
+                    goal.tone === "lavender"
+                      ? "bg-gradient-to-b from-[#F4F1FF] to-white border-[#8B79DA]/22 shadow-[0_12px_32px_-22px_rgba(139,121,218,0.2)]"
+                      : "bg-gradient-to-b from-[#F2F6FF] to-white border-[#4D77E8]/20 shadow-[0_12px_32px_-22px_rgba(77,119,232,0.18)]"
+                  }`}
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`text-xs font-mono font-semibold ${
+                          goal.tone === "lavender" ? "text-[#8B79DA]" : "text-[#4D77E8]"
+                        }`}
+                      >
+                        {goal.index}
+                      </span>
+                      <span className="text-xs font-medium text-[#737786]">
+                        {goal.strategy}
+                      </span>
+                    </div>
+                    <h3 className="text-base sm:text-[17px] font-editorial-cn font-bold text-[#292B35]">
+                      {goal.title}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-[#4B4F5C] leading-[1.72]">
+                      {goal.description}
+                    </p>
                   </div>
-                  <h3 className="text-base sm:text-[17px] font-editorial-cn font-bold text-[#292B35]">
-                    {goal.title}
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-[#4B4F5C] leading-[1.72]">
-                    {goal.description}
-                  </p>
-                </div>
-              </article>
+                </article>
+              </Reveal>
             ))}
           </div>
 
           {/* Journey Map Sub-block */}
-          <div className="max-w-4xl mx-auto rounded-[24px] bg-white border border-[#292B35]/[0.07] p-5 sm:p-6 shadow-[0_16px_42px_-24px_rgba(41,43,53,0.12)] space-y-5">
+          <Reveal className="max-w-4xl mx-auto rounded-[24px] bg-white border border-[#292B35]/[0.07] p-5 sm:p-6 shadow-[0_16px_42px_-24px_rgba(41,43,53,0.12)] space-y-5">
             <div className="max-w-3xl space-y-2.5">
               <h3 className="text-lg sm:text-xl font-editorial-cn font-bold text-[#292B35]">
                 从一天的日常活动中寻找设计机会
@@ -433,9 +425,11 @@ export function MeseeProject() {
               className="group relative block w-full rounded-[18px] overflow-hidden bg-[#F7F9FE] border border-[#4D77E8]/15 p-2 sm:p-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D77E8] cursor-zoom-in"
               aria-label="放大查看用户旅程图"
             >
-              <img
+              <OptimizedImage
                 src={MESEE_MEDIA.diagrams.journeyMap}
                 alt="Mesee 典型用户一日任务旅程图：覆盖上午学习、处理杂务、打印简历、汇报准备、面试准备、任务收尾与睡前复盘七个时间节点的痛点与设计机会"
+                placeholderTone="blue"
+                sizes="(max-width: 1024px) 92vw, 880px"
                 className="w-full h-auto max-h-[340px] object-contain mx-auto rounded-xl transition-transform duration-500 ease-out group-hover:scale-[1.01]"
               />
               <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-sm text-[11px] font-medium text-[#292B35] border border-[#292B35]/10 shadow-xs">
@@ -447,11 +441,11 @@ export function MeseeProject() {
             <p className="text-xs text-[#737786]">
               典型用户的一日任务旅程与设计机会点
             </p>
-          </div>
+          </Reveal>
         </section>
 
         {/* ==================== 03｜SYSTEM CONCEPT ==================== */}
-        <section id="system" className="py-10 sm:py-14 border-t border-[#292B35]/[0.08] scroll-mt-16">
+        <section id="system" className="py-10 sm:py-14 border-t border-[#292B35]/[0.08] scroll-mt-20">
           <div className="max-w-3xl mb-8 space-y-3.5">
             <p className="text-xs font-mono tracking-[0.14em] text-[#4D77E8] uppercase">
               03 / SYSTEM CONCEPT
@@ -472,7 +466,7 @@ export function MeseeProject() {
             </div>
           </div>
 
-          <div className="max-w-4xl mx-auto rounded-[24px] bg-gradient-to-br from-[#F4F7FF] via-white to-[#F4F1FF] border border-[#4D77E8]/15 p-4 sm:p-5 shadow-[0_18px_46px_-26px_rgba(77,119,232,0.22)] space-y-3.5">
+          <Reveal className="max-w-4xl mx-auto rounded-[24px] bg-gradient-to-br from-[#F4F7FF] via-white to-[#F4F1FF] border border-[#4D77E8]/15 p-4 sm:p-5 shadow-[0_18px_46px_-26px_rgba(77,119,232,0.22)] space-y-3.5">
             <button
               type="button"
               onClick={() =>
@@ -486,9 +480,11 @@ export function MeseeProject() {
               className="group relative block w-full rounded-[18px] overflow-hidden bg-white border border-[#292B35]/[0.06] p-2 sm:p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D77E8] cursor-zoom-in"
               aria-label="放大查看系统概念架构图"
             >
-              <img
+              <OptimizedImage
                 src={MESEE_MEDIA.diagrams.systemConcept}
                 alt="Mesee 系统概念架构图：展示 Input（Sensors、User Input、Event Listener）、Data（User Graph、Memory Database）、Agent（Perception、Decision、Execution、Self-reflection）与 Output（My Canvas、Notification、Task Dealer、Popup / Dialog）之间的工作链路"
+                placeholderTone="blue"
+                sizes="(max-width: 1024px) 92vw, 880px"
                 className="w-full h-auto max-h-[340px] object-contain mx-auto transition-transform duration-500 ease-out group-hover:scale-[1.01]"
               />
               <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-sm text-[11px] font-medium text-[#292B35] border border-[#292B35]/10 shadow-xs">
@@ -500,11 +496,11 @@ export function MeseeProject() {
             <p className="text-xs text-[#737786] px-1">
               Mesee 系统概念架构 · Input / Data / Agent / Output
             </p>
-          </div>
+          </Reveal>
         </section>
 
         {/* ==================== 04｜信息捕捉与任务创建 ==================== */}
-        <section id="capture" className="py-10 sm:py-14 border-t border-[#292B35]/[0.08] scroll-mt-16">
+        <section id="capture" className="py-10 sm:py-14 border-t border-[#292B35]/[0.08] scroll-mt-20">
           <div className="max-w-3xl mb-8 space-y-3.5">
             <p className="text-xs font-mono tracking-[0.14em] text-[#4D77E8] uppercase">
               04 / CAPTURE &amp; CREATE
@@ -522,7 +518,7 @@ export function MeseeProject() {
             </div>
           </div>
 
-          <div className="max-w-4xl mx-auto space-y-3">
+          <Reveal className="max-w-4xl mx-auto space-y-3">
             {/* Subtle 2 + 1 Relationship Header above the Single Row */}
             <div className="hidden md:grid grid-cols-3 gap-4 text-[11px] font-medium px-1">
               <div className="col-span-2 flex items-center gap-2 text-[#4D77E8]">
@@ -574,7 +570,7 @@ export function MeseeProject() {
                 />
               </div>
             </div>
-          </div>
+          </Reveal>
 
           <p className="max-w-4xl mx-auto mt-3.5 text-xs text-[#737786]">
             任务创建与修正高保真交互设计
@@ -582,7 +578,7 @@ export function MeseeProject() {
         </section>
 
         {/* ==================== 05｜任务提醒与处理 ==================== */}
-        <section id="remind" className="py-10 sm:py-14 border-t border-[#292B35]/[0.08] scroll-mt-16">
+        <section id="remind" className="py-10 sm:py-14 border-t border-[#292B35]/[0.08] scroll-mt-20">
           <div className="max-w-3xl mb-8 space-y-3.5">
             <p className="text-xs font-mono tracking-[0.14em] text-[#4D77E8] uppercase">
               05 / REMIND &amp; ACT
@@ -597,7 +593,7 @@ export function MeseeProject() {
 
           <div className="max-w-4xl mx-auto space-y-8">
             {/* Group 1: 定时型任务 */}
-            <div className="rounded-[24px] bg-white border border-[#292B35]/[0.07] p-4 sm:p-6 shadow-[0_14px_36px_-24px_rgba(41,43,53,0.12)]">
+            <Reveal className="rounded-[24px] bg-white border border-[#292B35]/[0.07] p-4 sm:p-6 shadow-[0_14px_36px_-24px_rgba(41,43,53,0.12)]">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-4">
                 <div className="space-y-1 max-w-xl">
                   <span className="text-[11px] font-medium tracking-wider text-[#4D77E8]">
@@ -650,10 +646,10 @@ export function MeseeProject() {
                   zoomSubtitle="05 提醒与处理 · 定时型任务（Agent 来电）"
                 />
               </div>
-            </div>
+            </Reveal>
 
             {/* Group 2: 情境型任务 */}
-            <div className="rounded-[24px] bg-gradient-to-br from-[#EEF4FF]/85 via-white to-[#F1EDFF]/75 border border-[#4D77E8]/15 p-4 sm:p-6">
+            <Reveal className="rounded-[24px] bg-gradient-to-br from-[#EEF4FF]/85 via-white to-[#F1EDFF]/75 border border-[#4D77E8]/15 p-4 sm:p-6">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
                 <div className="lg:col-span-4 space-y-2">
                   <span className="text-[11px] font-medium tracking-wider text-[#4D77E8]">
@@ -695,10 +691,10 @@ export function MeseeProject() {
                   />
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Group 3: 代办型任务 */}
-            <div className="rounded-[24px] bg-white border border-[#8B79DA]/18 p-4 sm:p-6 shadow-[0_14px_36px_-24px_rgba(139,121,218,0.16)]">
+            <Reveal className="rounded-[24px] bg-white border border-[#8B79DA]/18 p-4 sm:p-6 shadow-[0_14px_36px_-24px_rgba(139,121,218,0.16)]">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-4">
                 <div className="space-y-1 max-w-xl">
                   <span className="text-[11px] font-medium tracking-wider text-[#8B79DA]">
@@ -762,12 +758,12 @@ export function MeseeProject() {
                   zoomSubtitle="05 提醒与处理 · 代办型任务 04 反馈确认"
                 />
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* ==================== 06｜记忆画布与回溯 ==================== */}
-        <section id="memory" className="py-10 sm:py-14 border-t border-[#292B35]/[0.08] scroll-mt-16">
+        <section id="memory" className="py-10 sm:py-14 border-t border-[#292B35]/[0.08] scroll-mt-20">
           <div className="max-w-3xl mb-8 space-y-3.5">
             <p className="text-xs font-mono tracking-[0.14em] text-[#8B79DA] uppercase">
               06 / MEMORY &amp; RECALL
@@ -782,7 +778,7 @@ export function MeseeProject() {
 
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Left: 记忆画布 */}
-            <div className="rounded-[24px] bg-white border border-[#4D77E8]/18 p-4 sm:p-5 shadow-[0_14px_36px_-24px_rgba(77,119,232,0.22)] flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_42px_-22px_rgba(77,119,232,0.28)]">
+            <Reveal className="rounded-[24px] bg-white border border-[#4D77E8]/18 p-4 sm:p-5 shadow-[0_14px_36px_-24px_rgba(77,119,232,0.22)] flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_42px_-22px_rgba(77,119,232,0.28)]">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-medium tracking-wider text-[#4D77E8]">
@@ -808,10 +804,10 @@ export function MeseeProject() {
                 onZoom={setZoomTarget}
                 zoomSubtitle="06 记忆画布与回溯 · 记忆画布视图"
               />
-            </div>
+            </Reveal>
 
             {/* Right: 记忆回溯 */}
-            <div className="rounded-[24px] bg-gradient-to-b from-[#F1EDFF]/55 to-white border border-[#8B79DA]/20 p-4 sm:p-5 shadow-[0_14px_36px_-24px_rgba(139,121,218,0.22)] flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_42px_-22px_rgba(139,121,218,0.3)]">
+            <Reveal delayMs={60} className="rounded-[24px] bg-gradient-to-b from-[#F1EDFF]/55 to-white border border-[#8B79DA]/20 p-4 sm:p-5 shadow-[0_14px_36px_-24px_rgba(139,121,218,0.22)] flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_42px_-22px_rgba(139,121,218,0.3)]">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-medium tracking-wider text-[#8B79DA]">
@@ -837,13 +833,13 @@ export function MeseeProject() {
                 onZoom={setZoomTarget}
                 zoomSubtitle="06 记忆画布与回溯 · 记忆回溯视图"
               />
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* ==================== MY ROLE ==================== */}
         <section id="role" className="pt-12 sm:pt-14 border-t border-[#292B35]/[0.08] scroll-mt-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-5 space-y-3">
               <p className="text-xs tracking-[0.12em] text-[#4D77E8] font-medium">
                 个人职责与参与范围
@@ -861,7 +857,7 @@ export function MeseeProject() {
                 整个项目聚焦于日常记忆痛点洞察、人机协作边界与移动端交互体验推敲，完成了从概念设定到高保真界面的交互设计方案。
               </p>
             </div>
-          </div>
+          </Reveal>
         </section>
       </main>
 
@@ -925,9 +921,13 @@ export function MeseeProject() {
                   : "bg-white/90"
               }`}
             >
-              <img
+              <OptimizedImage
                 src={zoomTarget.src}
                 alt={zoomTarget.alt}
+                priority
+                disableLoadFade
+                placeholderTone={zoomTarget.deepBackdrop ? "dark" : "blue"}
+                sizes="(max-width: 1024px) 95vw, 1100px"
                 className="w-auto max-w-full max-h-[80vh] h-auto object-contain rounded-xl"
               />
             </div>

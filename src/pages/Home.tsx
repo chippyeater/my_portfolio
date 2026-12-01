@@ -5,13 +5,24 @@ import {
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
+import { OptimizedImage, type PlaceholderTone } from "../components/OptimizedImage";
+import { Reveal } from "../components/Reveal";
+
 // Photographic & Architectural Spatial Background
 import spatialBg from "../assets/images/studio_bokeh_dark_1791717182726.jpg";
+import spatialBg768 from "../assets/images/opt/studio_bokeh_dark_1791717182726-768w.webp";
+import spatialBg1376 from "../assets/images/opt/studio_bokeh_dark_1791717182726-1376w.webp";
 import spatialDesk from "../assets/images/spatial_desk_plane_1791717198835.jpg";
+import spatialDesk768 from "../assets/images/opt/spatial_desk_plane_1791717198835-768w.webp";
+import spatialDesk1376 from "../assets/images/opt/spatial_desk_plane_1791717198835-1376w.webp";
 
 // Project visuals
 import lifelogOverviewImg from "../assets/images/lifelog/lifelog_overview_diagram.webp";
+import lifelogOverview960 from "../assets/images/opt/lifelog_overview_diagram-960w.webp";
+import lifelogOverview1800 from "../assets/images/opt/lifelog_overview_diagram-1800w.webp";
 import thesisConceptImg from "../assets/images/thesis_research_concept_1795349826933.jpg";
+import thesisConcept720 from "../assets/images/opt/thesis_research_concept_1795349826933-720w.webp";
+import thesisConcept1200 from "../assets/images/opt/thesis_research_concept_1795349826933-1200w.webp";
 
 // LogicWeaver 高保真工作台主界面设计稿
 const LOGICWEAVER_WORKSPACE_COVER = publicAssetUrl("assets/aistudio/____60210af4.png");
@@ -61,11 +72,11 @@ const REAL_PROJECTS: ProjectItem[] = [
     badgeLabel: "团队课程项目 · 原型迭代",
     badgeTone: "ink",
     title: "法律案件 AI 推理辅助工作台",
-    keywords: ["复杂信息整理", "信息画布", "假设—证据推理", "Agent 调查"],
+    keywords: ["案件分析", "信息画布", "生成式界面", "Agent 调查"],
     categoryLabel: "Human–AI Interaction · 信息架构 · AI Agent · Vibe Coding",
-    year: "2026.3-2026.4",
-    whatItIs: "围绕法律推理中的不同任务，探索由 AI 选择并编排时间线、冲突对比与假设—证据等结构化界面；通过可追溯的信息画布和 Agent 调查原型验证基础工作流。",
-    claraContribution: "参与需求分析、信息架构与交互设计；通过 Vibe Coding 推进原型实现，并结合 Agent 运行记录持续优化交互与调查流程。",
+    year: "2026.3—2026.4",
+    whatItIs: "将分散的案件材料转化为可追溯、可编辑的信息对象，让法律实务人员与 AI 在同一画布中组织证据、核查疑点并持续推进推理。",
+    claraContribution: "与团队共同制定产品定位、信息架构及推理视图方案，后期主要负责交互原型搭建、Agent 工作流与运行调试。",
     image: LOGICWEAVER_WORKSPACE_COVER,
     link: "/project/logicweaver",
     category: "product",
@@ -286,9 +297,16 @@ export function Home() {
           className="absolute inset-0 pointer-events-none transition-transform duration-700 ease-out z-0 overflow-hidden"
           style={{ transform: bgTransform }}
         >
-          <img 
-            src={spatialBg} 
-            alt="Atmospheric Studio Bokeh Background" 
+          <OptimizedImage 
+            src={spatialBg}
+            webpSrcSet={`${spatialBg768} 768w, ${spatialBg1376} 1376w`}
+            sizes="100vw"
+            alt="Atmospheric Studio Bokeh Background"
+            priority
+            disableLoadFade
+            placeholderTone="dark"
+            width={1376}
+            height={768}
             className="w-full h-full object-cover opacity-60 filter blur-[1px] brightness-90"
           />
           {/* Spatial vignette & dark graphite wash */}
@@ -317,9 +335,16 @@ export function Home() {
                 "linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.95) 82%, transparent 100%)",
             }}
           >
-            <img
+            <OptimizedImage
               src={spatialDesk}
+              webpSrcSet={`${spatialDesk768} 768w, ${spatialDesk1376} 1376w`}
+              sizes="100vw"
               alt="Desk Plane Perspective"
+              priority
+              disableLoadFade
+              placeholderTone="dark"
+              width={1376}
+              height={768}
               className="w-full h-full object-cover object-center filter brightness-75 contrast-125"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0d0e12] via-[#0d0e12]/25 to-transparent" />
@@ -401,16 +426,15 @@ export function Home() {
                 
                 {/* LogicWeaver working prototype */}
                 <div className="aspect-[2538/1311] rounded-2xl overflow-hidden mb-5 border border-black/[0.08] bg-[#0b0b14] relative tactile-inset">
-                  <img 
-                    src={publicAssetUrl("assets/logicweaver/workspace-agent-investigation.jpeg")}
-                    onError={(e) => {
-                      if (e.currentTarget.src !== LOGICWEAVER_WORKSPACE_COVER) {
-                        e.currentTarget.src = LOGICWEAVER_WORKSPACE_COVER;
-                      }
-                    }}
+                  <OptimizedImage
+                    src={LOGICWEAVER_WORKSPACE_COVER}
                     alt="LogicWeaver 工作区与 Agent 调查运行原型"
+                    priority
+                    disableLoadFade
+                    placeholderTone="dark"
                     width={2538}
                     height={1311}
+                    sizes="(max-width: 1024px) 90vw, 480px"
                     className="w-full h-full object-contain"
                   />
                   <div className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 text-white text-[10px] backdrop-blur-md font-sans flex items-center gap-1.5">
@@ -486,7 +510,7 @@ export function Home() {
         <section id="about" className="w-full py-16 md:py-24 px-6 md:px-12 lg:px-16 max-w-7xl mx-auto border-b border-black/[0.08] relative z-10 scroll-mt-20">
           
           {/* Section Header with Distinct Architectural Chapter Numeral */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-12 pb-4 border-b border-[#161719]/15">
+          <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-12 pb-4 border-b border-[#161719]/15">
             <div className="flex items-center gap-3.5">
               <span className="inline-flex items-center justify-center min-w-[46px] h-11 px-3 rounded-xl bg-[#161719] text-[#ccff00] font-display text-xl sm:text-2xl font-extrabold tracking-tight tabular-nums tactile-inset-dark shrink-0">
                 01
@@ -498,10 +522,10 @@ export function Home() {
             <span className="text-xs text-[#5e626b] font-medium">
               教育背景、实习实践与研究轨迹
             </span>
-          </div>
+          </Reveal>
 
           {/* Top Editorial Spread: High-Contrast Statement + Ink-Black Education Monograph */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mb-12">
+          <Reveal delayMs={40} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mb-12">
             <div className="lg:col-span-7 flex flex-col justify-between">
               <p className="text-xl sm:text-2xl lg:text-[26px] text-[#161719] font-editorial-cn font-medium leading-[1.68] text-balance">
                 我对技术如何影响人的
@@ -571,10 +595,10 @@ export function Home() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Lower Unified Architectural Ledger (Unified Sans Typography, No Numeric Prefixes) */}
-          <div className="border-t-2 border-[#161719] font-sans">
+          <Reveal className="border-t-2 border-[#161719] font-sans">
             {/* 实习经历 */}
             <div className="py-7 border-b border-[#161719]/15 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline">
               <div className="lg:col-span-3 flex items-baseline justify-between lg:block">
@@ -812,7 +836,7 @@ export function Home() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
         </section>
 
@@ -822,7 +846,7 @@ export function Home() {
         <section id="works" className="w-full py-16 md:py-24 px-6 md:px-12 lg:px-16 max-w-7xl mx-auto relative z-10 scroll-mt-20">
           
           {/* Section Header & Crisp Architectural Filter Tabs */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 pb-6 border-b border-[#161719]/15 gap-6">
+          <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 pb-6 border-b border-[#161719]/15 gap-6">
             <div className="max-w-xl">
               <div className="flex items-center gap-3.5 mb-2.5">
                 <span className="inline-flex items-center justify-center min-w-[46px] h-11 px-3 rounded-xl bg-[#161719] text-[#ccff00] font-display text-xl sm:text-2xl font-extrabold tracking-tight tabular-nums shrink-0">
@@ -864,13 +888,38 @@ export function Home() {
                 探索实验
               </button>
             </div>
-          </div>
+          </Reveal>
 
           {/* Unified 2-Column Editorial Project Cards with Bespoke Proportions */}
           <div className="flex flex-col gap-10">
-            {filteredProjects.map((project) => {
+            {filteredProjects.map((project, index) => {
               const isDark = project.id === "logicweaver";
               const isPopBox = project.id === "popbox";
+              const isFirstCard = index === 0 || isPopBox;
+
+              const placeholderToneMap: Record<string, PlaceholderTone> = {
+                popbox: "warm",
+                logicweaver: "dark",
+                lifelog: "light",
+                mesee: "blue",
+                resonance: "warm",
+                thesis: "warm",
+              };
+              const cardPlaceholderTone = placeholderToneMap[project.id] || "light";
+
+              const customWebpSrcSet =
+                project.id === "lifelog"
+                  ? `${lifelogOverview960} 960w, ${lifelogOverview1800} 1800w`
+                  : project.id === "thesis"
+                    ? `${thesisConcept720} 720w, ${thesisConcept1200} 1200w`
+                    : undefined;
+
+              const customDimensions =
+                project.id === "lifelog"
+                  ? { width: 1800, height: 1013 }
+                  : project.id === "thesis"
+                    ? { width: 1200, height: 900 }
+                    : {};
 
               const layoutColsMap: Record<string, { left: string; right: string }> = {
                 popbox: { left: "lg:col-span-6", right: "lg:col-span-6" },
@@ -922,8 +971,8 @@ export function Home() {
 
               if (isDark) {
                 return (
+                  <Reveal key={project.id} delayMs={Math.min(index * 45, 135)}>
                   <Link
-                    key={project.id}
                     id={`work-${project.id}`}
                     to={project.link}
                     className="block scroll-mt-24 rounded-2xl bg-[#0B0E14] text-[#EDF0F2] border border-[#2A3340] overflow-hidden group transition-colors hover:border-[#A8D56C]/55 cursor-pointer"
@@ -992,14 +1041,18 @@ export function Home() {
                         className={`${cols.right} lg:border-l border-white/10 flex items-center justify-center p-3 sm:p-4`}
                         style={{ backgroundColor: imageSurfaceBg[project.id] }}
                       >
-                        <img
+                        <OptimizedImage
                           src={project.image}
                           alt={project.title}
+                          priority={isFirstCard}
+                          placeholderTone={cardPlaceholderTone}
+                          sizes="(max-width: 1024px) 94vw, 680px"
                           className="w-full h-auto max-h-[380px] object-contain"
                         />
                       </div>
                     </article>
                   </Link>
+                  </Reveal>
                 );
               }
 
@@ -1101,9 +1154,13 @@ export function Home() {
                         aria-hidden="true"
                         className="absolute inset-0 rounded-b-2xl lg:rounded-bl-none lg:rounded-r-2xl bg-gradient-to-br from-[#FFFDF8] via-[#FAF7F0] to-[#F3ECE0] pointer-events-none"
                       />
-                      <img
+                      <OptimizedImage
                         src={project.image}
                         alt={project.title}
+                        priority={isFirstCard}
+                        disableLoadFade={isPopBox}
+                        placeholderTone={cardPlaceholderTone}
+                        sizes="(max-width: 1024px) 96vw, 620px"
                         className="relative z-20 w-[104%] lg:w-[122%] max-w-none h-auto max-h-[430px] -my-4 lg:-my-8 lg:-ml-16 lg:-mr-4 object-contain drop-shadow-[0_26px_34px_rgba(15,23,42,0.24)] pointer-events-none select-none"
                       />
                     </div>
@@ -1114,9 +1171,14 @@ export function Home() {
                       }`}
                       style={{ backgroundColor: imageSurfaceBg[project.id] || "#FFFFFF" }}
                     >
-                      <img
+                      <OptimizedImage
                         src={project.image}
+                        webpSrcSet={customWebpSrcSet}
                         alt={project.title}
+                        priority={isFirstCard}
+                        placeholderTone={cardPlaceholderTone}
+                        sizes="(max-width: 1024px) 94vw, 680px"
+                        {...customDimensions}
                         className={
                           project.id === "mesee"
                             ? "w-full h-full object-cover object-left"
@@ -1130,27 +1192,33 @@ export function Home() {
 
               if (project.nonClickable) {
                 return (
-                  <div
-                    key={project.id}
-                    id={`work-${project.id}`}
-                    className="scroll-mt-24 rounded-2xl bg-white text-[#111214] border border-[#DFE2E8] overflow-hidden select-none"
-                  >
-                    {cardInner}
-                  </div>
+                  <Reveal key={project.id} delayMs={Math.min(index * 45, 135)}>
+                    <div
+                      id={`work-${project.id}`}
+                      className="scroll-mt-24 rounded-2xl bg-white text-[#111214] border border-[#DFE2E8] overflow-hidden select-none"
+                    >
+                      {cardInner}
+                    </div>
+                  </Reveal>
                 );
               }
 
               return (
-                <Link
+                <Reveal
                   key={project.id}
-                  id={`work-${project.id}`}
-                  to={project.link}
-                  className={`block scroll-mt-24 rounded-2xl bg-white text-[#111214] border border-[#DFE2E8] group transition-colors hover:border-[#111214]/40 cursor-pointer ${
-                    isPopBox ? "overflow-visible lg:mt-3 lg:mb-7" : "overflow-hidden"
-                  }`}
+                  delayMs={Math.min(index * 45, 135)}
+                  className={isPopBox ? "overflow-visible" : ""}
                 >
-                  {cardInner}
-                </Link>
+                  <Link
+                    id={`work-${project.id}`}
+                    to={project.link}
+                    className={`block scroll-mt-24 rounded-2xl bg-white text-[#111214] border border-[#DFE2E8] group transition-colors hover:border-[#111214]/40 cursor-pointer ${
+                      isPopBox ? "overflow-visible lg:mt-3 lg:mb-7" : "overflow-hidden"
+                    }`}
+                  >
+                    {cardInner}
+                  </Link>
+                </Reveal>
               );
             })}
           </div>

@@ -484,6 +484,12 @@ body {
   .popbox-firework-core {
     animation: none !important;
   }
+
+  .reveal-motion-target {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 @keyframes mesee-float {

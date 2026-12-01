@@ -2,6 +2,22 @@ import { useEffect } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import thesisConceptImg from "../assets/images/thesis_research_concept_1795349826933.jpg";
+import thesisConcept720Webp from "../assets/images/opt/thesis_research_concept_1795349826933-720w.webp";
+import thesisConcept1200Webp from "../assets/images/opt/thesis_research_concept_1795349826933-1200w.webp";
+import { OptimizedImage } from "../components/OptimizedImage";
+import { Reveal } from "../components/Reveal";
+import {
+  ProjectNavItem,
+  ProjectStickyNav,
+  PROJECT_NAV_THEMES,
+} from "../components/ProjectStickyNav";
+
+const THESIS_NAV_ITEMS: ProjectNavItem[] = [
+  { id: "literature", label: "01 文献洞察" },
+  { id: "landscape", label: "02 产品版图" },
+  { id: "direction", label: "03 研究方向" },
+  { id: "status", label: "04 进展与计划" },
+];
 
 const LITERATURE_INSIGHTS = [
   {
@@ -69,53 +85,12 @@ export function ThesisProject() {
         backgroundSize: "32px 32px",
       }}
     >
-      {/* Top Exhibition Header Bar */}
-      <header className="w-full border-b border-[#111111]/15 bg-[#F6F6F3]/95 backdrop-blur-md relative z-20">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 h-14 flex items-center justify-between gap-6">
-          <Link
-            to="/#work-thesis"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#4A4A4A] hover:text-[#111111] transition-colors whitespace-nowrap shrink-0"
-          >
-            <ArrowLeft size={15} />
-            <span>返回精选作品列表</span>
-          </Link>
-
-          <nav
-            aria-label="页面章节导览"
-            className="hidden md:flex items-center gap-6 text-xs font-mono text-[#525252]"
-          >
-            <a
-              href="#literature"
-              className="hover:text-[#111111] transition-colors whitespace-nowrap shrink-0"
-            >
-              01 / LITERATURE
-            </a>
-            <a
-              href="#landscape"
-              className="hover:text-[#111111] transition-colors whitespace-nowrap shrink-0"
-            >
-              02 / LANDSCAPE
-            </a>
-            <a
-              href="#direction"
-              className="hover:text-[#111111] transition-colors whitespace-nowrap shrink-0"
-            >
-              03 / DIRECTION
-            </a>
-            <a
-              href="#status"
-              className="hover:text-[#111111] transition-colors whitespace-nowrap shrink-0"
-            >
-              04 / STATUS
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2 text-xs font-mono tabular-nums text-[#111111] whitespace-nowrap shrink-0">
-            <span className="w-2 h-2 bg-[#FF7A00] inline-block" aria-hidden="true" />
-            <span>2026.11 — Present</span>
-          </div>
-        </div>
-      </header>
+      {/* Top Sticky Anchor Navigation */}
+      <ProjectStickyNav
+        backTo="/#work-thesis"
+        items={THESIS_NAV_ITEMS}
+        theme={PROJECT_NAV_THEMES.thesis}
+      />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pb-16 sm:pb-24 relative z-10">
         {/* ==================== 00｜OPENING PPT COVER HERO ==================== */}
@@ -203,10 +178,15 @@ export function ThesisProject() {
                 {/* Main Artwork Container with Layered Micro-Cards */}
                 <div className="relative bg-[#F6F6F3] p-3 sm:p-4 border-b border-[#111111]/15">
                   <div className="relative border border-[#111111]/20 bg-[#f8f6f0] overflow-hidden">
-                    <img
+                    <OptimizedImage
                       src={thesisConceptImg}
+                      webpSrcSet={`${thesisConcept720Webp} 720w, ${thesisConcept1200Webp} 1200w`}
+                      sizes="(max-width: 1024px) 92vw, 560px"
+                      width={1200}
+                      height={900}
+                      priority
+                      placeholderTone="warm"
                       alt="研究概念示意：移动信息流浏览路径、浮动研究笔记与情境自适应 Agent 介入判断"
-                      referrerPolicy="no-referrer"
                       className="w-full h-auto aspect-[4/3] object-contain block"
                     />
 
@@ -248,7 +228,7 @@ export function ThesisProject() {
         {/* ==================== 01｜LITERATURE INSIGHTS ==================== */}
         <section
           id="literature"
-          className="pt-12 sm:pt-16 pb-14 sm:pb-18 border-t-2 border-[#111111] scroll-mt-14 space-y-8"
+          className="pt-12 sm:pt-16 pb-14 sm:pb-18 border-t-2 border-[#111111] scroll-mt-20 space-y-8"
         >
           {/* Unified PPT Section Header */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-6 border-b border-[#111111]/15">
@@ -278,46 +258,48 @@ export function ThesisProject() {
 
           {/* 3 Structured Research Module Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {LITERATURE_INSIGHTS.map((item) => (
-              <article
-                key={item.index}
-                className="bg-white border border-[#111111] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <div>
-                  {/* Card Top Metadata Band */}
-                  <div className="bg-[#F2F2EE] border-b border-[#111111] px-4 py-2.5 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 bg-[#111111] text-[#FF8A00] font-mono text-xs font-bold tabular-nums">
-                        {item.index}
-                      </span>
-                      <span className="font-mono text-[10px] font-semibold tracking-wider text-[#525252]">
-                        {item.tag}
-                      </span>
+            {LITERATURE_INSIGHTS.map((item, idx) => (
+              <Reveal key={item.index} delayMs={idx * 55} className="h-full">
+                <article
+                  className="h-full bg-white border border-[#111111] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <div>
+                    {/* Card Top Metadata Band */}
+                    <div className="bg-[#F2F2EE] border-b border-[#111111] px-4 py-2.5 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="px-2 py-0.5 bg-[#111111] text-[#FF8A00] font-mono text-xs font-bold tabular-nums">
+                          {item.index}
+                        </span>
+                        <span className="font-mono text-[10px] font-semibold tracking-wider text-[#525252]">
+                          {item.tag}
+                        </span>
+                      </div>
+                      <span className="w-2.5 h-2.5 bg-[#FF7A00]" aria-hidden="true" />
                     </div>
-                    <span className="w-2.5 h-2.5 bg-[#FF7A00]" aria-hidden="true" />
+
+                    {/* Card Body */}
+                    <div className="p-5 sm:p-6 space-y-3">
+                      <h3 className="text-lg font-editorial-cn font-bold text-[#111111] leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#3A3A3A] leading-[1.75]">
+                        {item.body}
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Card Body */}
-                  <div className="p-5 sm:p-6 space-y-3">
-                    <h3 className="text-lg font-editorial-cn font-bold text-[#111111] leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#3A3A3A] leading-[1.75]">
-                      {item.body}
-                    </p>
+                  <div className="px-5 sm:px-6 py-2.5 border-t border-[#111111]/12 flex items-center justify-between text-[11px] font-mono text-[#6E6E6E]">
+                    <span>LITERATURE FOCUS</span>
+                    <span className="text-[#111111] font-semibold">文献归纳</span>
                   </div>
-                </div>
-
-                <div className="px-5 sm:px-6 py-2.5 border-t border-[#111111]/12 flex items-center justify-between text-[11px] font-mono text-[#6E6E6E]">
-                  <span>LITERATURE FOCUS</span>
-                  <span className="text-[#111111] font-semibold">文献归纳</span>
-                </div>
-              </article>
+                </article>
+              </Reveal>
             ))}
           </div>
 
           {/* Dark Exhibition Synthesis Strip */}
-          <div className="border border-[#111111] bg-[#111111] text-white grid grid-cols-1 lg:grid-cols-12">
+          <Reveal delayMs={60}>
+            <div className="border border-[#111111] bg-[#111111] text-white grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-3 bg-[#FF7A00] text-[#111111] px-5 py-4 flex flex-col justify-center gap-0.5">
               <span className="font-mono text-[10px] font-bold tracking-wider">
                 SYNTHESIS BAR
@@ -353,13 +335,14 @@ export function ThesisProject() {
                 </span>
               </div>
             </div>
-          </div>
+            </div>
+          </Reveal>
         </section>
 
         {/* ==================== 02｜PRODUCT LANDSCAPE (INTENTIONAL RESERVED BLANK) ==================== */}
         <section
           id="landscape"
-          className="pt-12 sm:pt-16 pb-14 sm:pb-18 border-t-2 border-[#111111] scroll-mt-14 space-y-8"
+          className="pt-12 sm:pt-16 pb-14 sm:pb-18 border-t-2 border-[#111111] scroll-mt-20 space-y-8"
         >
           {/* Unified PPT Section Header */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-6 border-b border-[#111111]/15">
@@ -388,44 +371,46 @@ export function ThesisProject() {
           </div>
 
           {/* Intentional Architectural Blank Canvas */}
-          <div
-            aria-label="Product Landscape 预留空白版块"
-            className="w-full min-h-[168px] sm:min-h-[200px] bg-white border border-[#111111]/25 relative flex items-center justify-center p-6"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgba(17,17,17,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,17,17,0.03) 1px, transparent 1px)",
-              backgroundSize: "24px 24px",
-            }}
-          >
-            {/* Registration Corner Marks */}
-            <span
-              aria-hidden="true"
-              className="absolute top-3 left-3 w-3.5 h-3.5 border-t-2 border-l-2 border-[#111111]/45"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute top-3 right-3 w-3.5 h-3.5 border-t-2 border-r-2 border-[#111111]/45"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute bottom-3 left-3 w-3.5 h-3.5 border-b-2 border-l-2 border-[#111111]/45"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute bottom-3 right-3 w-3.5 h-3.5 border-b-2 border-r-2 border-[#111111]/45"
-            />
+          <Reveal>
+            <div
+              aria-label="Product Landscape 预留空白版块"
+              className="w-full min-h-[168px] sm:min-h-[200px] bg-white border border-[#111111]/25 relative flex items-center justify-center p-6"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(17,17,17,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,17,17,0.03) 1px, transparent 1px)",
+                backgroundSize: "24px 24px",
+              }}
+            >
+              {/* Registration Corner Marks */}
+              <span
+                aria-hidden="true"
+                className="absolute top-3 left-3 w-3.5 h-3.5 border-t-2 border-l-2 border-[#111111]/45"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute top-3 right-3 w-3.5 h-3.5 border-t-2 border-r-2 border-[#111111]/45"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute bottom-3 left-3 w-3.5 h-3.5 border-b-2 border-l-2 border-[#111111]/45"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute bottom-3 right-3 w-3.5 h-3.5 border-b-2 border-r-2 border-[#111111]/45"
+              />
 
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[#F6F6F3] border border-[#111111]/20 text-xs font-mono text-[#525252]">
-              <span className="w-2 h-2 bg-[#FF7A00]" aria-hidden="true" />
-              <span>Reserved · To Be Added</span>
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[#F6F6F3] border border-[#111111]/20 text-xs font-mono text-[#525252]">
+                <span className="w-2 h-2 bg-[#FF7A00]" aria-hidden="true" />
+                <span>Reserved · To Be Added</span>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* ==================== 03｜RESEARCH DIRECTION ==================== */}
         <section
           id="direction"
-          className="pt-12 sm:pt-16 pb-14 sm:pb-18 border-t-2 border-[#111111] scroll-mt-14 space-y-8"
+          className="pt-12 sm:pt-16 pb-14 sm:pb-18 border-t-2 border-[#111111] scroll-mt-20 space-y-8"
         >
           {/* Unified PPT Section Header */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-6 border-b border-[#111111]/15">
@@ -479,73 +464,76 @@ export function ThesisProject() {
             {/* 3 RQ Research Modules */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
               {RESEARCH_DIRECTIONS.map((item, idx) => (
-                <article
-                  key={item.rq}
-                  className="bg-white border border-[#111111] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5 relative"
-                >
-                  {/* Top Strong Orange/Black Bar */}
-                  <div
-                    className={`h-1.5 w-full ${
-                      idx === 1 ? "bg-[#FF7A00]" : "bg-[#111111]"
-                    }`}
-                  />
+                <Reveal key={item.rq} delayMs={idx * 55} className="h-full">
+                  <article
+                    className="h-full bg-white border border-[#111111] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5 relative"
+                  >
+                    {/* Top Strong Orange/Black Bar */}
+                    <div
+                      className={`h-1.5 w-full ${
+                        idx === 1 ? "bg-[#FF7A00]" : "bg-[#111111]"
+                      }`}
+                    />
 
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`px-2.5 py-0.5 font-mono text-xs font-bold ${
-                            idx === 1
-                              ? "bg-[#FF7A00] text-[#111111]"
-                              : "bg-[#111111] text-[#FF8A00]"
-                          }`}
-                        >
-                          {item.rq}
-                        </span>
-                        <span className="text-[11px] font-mono text-[#525252]">
-                          {item.phase}
-                        </span>
+                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`px-2.5 py-0.5 font-mono text-xs font-bold ${
+                              idx === 1
+                                ? "bg-[#FF7A00] text-[#111111]"
+                                : "bg-[#111111] text-[#FF8A00]"
+                            }`}
+                          >
+                            {item.rq}
+                          </span>
+                          <span className="text-[11px] font-mono text-[#525252]">
+                            {item.phase}
+                          </span>
+                        </div>
+
+                        <h3 className="text-lg font-editorial-cn font-bold text-[#111111] leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#3A3A3A] leading-[1.75]">
+                          {item.body}
+                        </p>
                       </div>
 
-                      <h3 className="text-lg font-editorial-cn font-bold text-[#111111] leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#3A3A3A] leading-[1.75]">
-                        {item.body}
-                      </p>
+                      <div className="pt-3 border-t border-[#111111]/12 flex items-center justify-between text-[11px] font-mono text-[#6E6E6E]">
+                        <span>计划推进阶段 {item.step}</span>
+                        <span className="text-[#111111] font-semibold">Planned</span>
+                      </div>
                     </div>
-
-                    <div className="pt-3 border-t border-[#111111]/12 flex items-center justify-between text-[11px] font-mono text-[#6E6E6E]">
-                      <span>计划推进阶段 {item.step}</span>
-                      <span className="text-[#111111] font-semibold">Planned</span>
-                    </div>
-                  </div>
-                </article>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
 
           {/* Concise Design Judgment Exhibition Callout */}
-          <div className="border border-[#111111] bg-white shadow-[6px_6px_0px_#FF7A00]">
-            <div className="bg-[#111111] text-white px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-[#FF7A00]" aria-hidden="true" />
-                <span className="font-bold">DESIGN JUDGMENT</span>
+          <Reveal delayMs={60}>
+            <div className="border border-[#111111] bg-white shadow-[6px_6px_0px_#FF7A00]">
+              <div className="bg-[#111111] text-white px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-[#FF7A00]" aria-hidden="true" />
+                  <span className="font-bold">DESIGN JUDGMENT</span>
+                </div>
+                <span className="text-[#FF8A00]">设计边界与克制介入</span>
               </div>
-              <span className="text-[#FF8A00]">设计边界与克制介入</span>
+              <div className="p-5 sm:p-6">
+                <p className="text-sm sm:text-base text-[#111111] font-medium leading-[1.82]">
+                  研究关注的不只是 Agent 能识别什么，还包括：在判断不确定、可能打断当前活动或用户没有明确求助时，系统是否应该保持静默、延迟提示或先请求确认。
+                </p>
+              </div>
             </div>
-            <div className="p-5 sm:p-6">
-              <p className="text-sm sm:text-base text-[#111111] font-medium leading-[1.82]">
-                研究关注的不只是 Agent 能识别什么，还包括：在判断不确定、可能打断当前活动或用户没有明确求助时，系统是否应该保持静默、延迟提示或先请求确认。
-              </p>
-            </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* ==================== 04｜STATUS & NEXT STEPS ==================== */}
         <section
           id="status"
-          className="pt-12 sm:pt-16 border-t-2 border-[#111111] scroll-mt-14 space-y-6"
+          className="pt-12 sm:pt-16 border-t-2 border-[#111111] scroll-mt-20 space-y-6"
         >
           {/* Unified PPT Section Header */}
           <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-[#111111]/15">
@@ -564,53 +552,55 @@ export function ThesisProject() {
             </div>
           </div>
 
-          <div className="border border-[#111111] bg-white grid grid-cols-1 lg:grid-cols-12">
-            {/* Left Current Stage Block */}
-            <div className="lg:col-span-4 bg-[#111111] text-white p-6 flex flex-col justify-between gap-4">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-[11px] font-mono text-[#FF8A00]">
-                  <span className="w-2 h-2 bg-[#FF7A00]" aria-hidden="true" />
-                  <span>CURRENT STAGE · 当前阶段</span>
-                </div>
-                <p className="text-lg sm:text-xl font-editorial-cn font-bold text-white leading-snug">
-                  文献调研与研究方案整理
-                </p>
-              </div>
-              <div className="pt-3 border-t border-white/15 text-[11px] font-mono text-[#A3A3A3]">
-                2026.11 — Present
-              </div>
-            </div>
-
-            {/* Right Linear Step Chain (No fake percentages) */}
-            <div className="lg:col-span-8 p-6 flex flex-col justify-center gap-4">
-              <span className="text-[11px] font-mono font-bold text-[#525252]">
-                NEXT STEPS · 后续计划
-              </span>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {NEXT_STEPS_SEQUENCE.map((item, idx) => (
-                  <div
-                    key={item.step}
-                    className="border border-[#111111]/20 bg-[#F6F6F3] p-3.5 flex flex-col justify-between gap-2.5 relative"
-                  >
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-                      <span className="font-bold text-[#111111] tabular-nums">
-                        {item.step}
-                      </span>
-                      {idx < NEXT_STEPS_SEQUENCE.length - 1 ? (
-                        <ArrowRight size={12} className="text-[#FF7A00]" aria-hidden="true" />
-                      ) : (
-                        <span className="w-2 h-2 bg-[#FF7A00]" aria-hidden="true" />
-                      )}
-                    </div>
-                    <span className="text-xs font-semibold text-[#111111] leading-snug">
-                      {item.label}
-                    </span>
+          <Reveal>
+            <div className="border border-[#111111] bg-white grid grid-cols-1 lg:grid-cols-12">
+              {/* Left Current Stage Block */}
+              <div className="lg:col-span-4 bg-[#111111] text-white p-6 flex flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-[11px] font-mono text-[#FF8A00]">
+                    <span className="w-2 h-2 bg-[#FF7A00]" aria-hidden="true" />
+                    <span>CURRENT STAGE · 当前阶段</span>
                   </div>
-                ))}
+                  <p className="text-lg sm:text-xl font-editorial-cn font-bold text-white leading-snug">
+                    文献调研与研究方案整理
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-white/15 text-[11px] font-mono text-[#A3A3A3]">
+                  2026.11 — Present
+                </div>
+              </div>
+
+              {/* Right Linear Step Chain (No fake percentages) */}
+              <div className="lg:col-span-8 p-6 flex flex-col justify-center gap-4">
+                <span className="text-[11px] font-mono font-bold text-[#525252]">
+                  NEXT STEPS · 后续计划
+                </span>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {NEXT_STEPS_SEQUENCE.map((item, idx) => (
+                    <div
+                      key={item.step}
+                      className="border border-[#111111]/20 bg-[#F6F6F3] p-3.5 flex flex-col justify-between gap-2.5 relative"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                        <span className="font-bold text-[#111111] tabular-nums">
+                          {item.step}
+                        </span>
+                        {idx < NEXT_STEPS_SEQUENCE.length - 1 ? (
+                          <ArrowRight size={12} className="text-[#FF7A00]" aria-hidden="true" />
+                        ) : (
+                          <span className="w-2 h-2 bg-[#FF7A00]" aria-hidden="true" />
+                        )}
+                      </div>
+                      <span className="text-xs font-semibold text-[#111111] leading-snug">
+                        {item.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </section>
       </main>
 

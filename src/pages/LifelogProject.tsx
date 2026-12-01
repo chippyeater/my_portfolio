@@ -16,8 +16,25 @@ import {
   X,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import {
+  ProjectNavItem,
+  ProjectStickyNav,
+  PROJECT_NAV_THEMES,
+} from "../components/ProjectStickyNav";
+import { OptimizedImage } from "../components/OptimizedImage";
+import { Reveal } from "../components/Reveal";
+
+const LIFELOG_NAV_ITEMS: ProjectNavItem[] = [
+  { id: "opportunities", label: "01 需求与机会" },
+  { id: "workflow", label: "02 方案与流程" },
+  { id: "interaction", label: "03 双端实现" },
+  { id: "pipeline", label: "04 AI 与质控" },
+  { id: "future", label: "05 改进方向" },
+];
 
 import lifelogOverviewImg from "../assets/images/lifelog/lifelog_overview_diagram.webp";
+import lifelogOverview960 from "../assets/images/opt/lifelog_overview_diagram-960w.webp";
+import lifelogOverview1800 from "../assets/images/opt/lifelog_overview_diagram-1800w.webp";
 
 import unityStage1SelectImg from "../assets/images/lifelog/unity_stage1_theme_select.webp";
 import unityStage1HintImg from "../assets/images/lifelog/unity_stage1_theme_hint.webp";
@@ -30,10 +47,38 @@ import unityStage3ProgressImg from "../assets/images/lifelog/unity_stage3_sequen
 import unityStage4SelectImg from "../assets/images/lifelog/unity_stage4_item_select.webp";
 import unityStage4ConfirmImg from "../assets/images/lifelog/unity_stage4_item_confirm.webp";
 
+import unityStage1SelectThumb from "../assets/images/opt/unity_stage1_theme_select-560w.webp";
+import unityStage1HintThumb from "../assets/images/opt/unity_stage1_theme_hint-560w.webp";
+import unityStage1CorrectThumb from "../assets/images/opt/unity_stage1_theme_correct-560w.webp";
+import unityStage2ActionThumb from "../assets/images/opt/unity_stage2_episode_action-560w.webp";
+import unityStage2ToggleThumb from "../assets/images/opt/unity_stage2_episode_toggle-560w.webp";
+import unityStage2HintThumb from "../assets/images/opt/unity_stage2_episode_hint-560w.webp";
+import unityStage3InitThumb from "../assets/images/opt/unity_stage3_sequence_init-560w.webp";
+import unityStage3ProgressThumb from "../assets/images/opt/unity_stage3_sequence_progress-560w.webp";
+import unityStage4SelectThumb from "../assets/images/opt/unity_stage4_item_select-560w.webp";
+import unityStage4ConfirmThumb from "../assets/images/opt/unity_stage4_item_confirm-560w.webp";
+
 import doctorTaskSetupImg from "../assets/images/lifelog/doctor_web_task_setup.png";
+import doctorTaskSetup800 from "../assets/images/opt/doctor_web_task_setup-800w.webp";
+import doctorTaskSetup1440 from "../assets/images/opt/doctor_web_task_setup-1440w.webp";
+
 import doctorProcessingImg from "../assets/images/lifelog/doctor_web_processing_materials.png";
+import doctorProcessing800 from "../assets/images/opt/doctor_web_processing_materials-800w.webp";
+import doctorProcessing1434 from "../assets/images/opt/doctor_web_processing_materials-1434w.webp";
+
 import doctorProcessingEntityImg from "../assets/images/lifelog/doctor_web_processing_entity.png";
+import doctorProcessingEntity800 from "../assets/images/opt/doctor_web_processing_entity-800w.webp";
+import doctorProcessingEntity1440 from "../assets/images/opt/doctor_web_processing_entity-1440w.webp";
+
 import doctorRecallReportImg from "../assets/images/lifelog/doctor_web_recall_report.png";
+import doctorRecallReport800 from "../assets/images/opt/doctor_web_recall_report-800w.webp";
+import doctorRecallReport1430 from "../assets/images/opt/doctor_web_recall_report-1430w.webp";
+
+const LIFELOG_OVERVIEW_WEBP_SET = `${lifelogOverview960} 960w, ${lifelogOverview1800} 1800w`;
+const DOCTOR_TASK_SETUP_WEBP_SET = `${doctorTaskSetup800} 800w, ${doctorTaskSetup1440} 1440w`;
+const DOCTOR_PROCESSING_WEBP_SET = `${doctorProcessing800} 800w, ${doctorProcessing1434} 1434w`;
+const DOCTOR_ENTITY_WEBP_SET = `${doctorProcessingEntity800} 800w, ${doctorProcessingEntity1440} 1440w`;
+const DOCTOR_REPORT_WEBP_SET = `${doctorRecallReport800} 800w, ${doctorRecallReport1430} 1430w`;
 
 const FLOW_MEDIA = {
   wearableCameraPhoto: publicAssetUrl("assets/aistudio/_____15871326.png"),
@@ -51,6 +96,7 @@ interface UnityScreenItem {
   shortTitle: string;
   description: string;
   image: string;
+  thumbImage: string;
   alt: string;
 }
 
@@ -93,6 +139,7 @@ const UNITY_SCREENS: UnityScreenItem[] = [
     shortTitle: "今日活动选择",
     description: "呈现「午餐 / 逛超市 / 散步」候选项，以时间段提问引导选出实际经历的整体活动。",
     image: unityStage1SelectImg,
+    thumbImage: unityStage1SelectThumb,
     alt: "Unity 用户端第一关：今日活动主题选择界面",
   },
   {
@@ -102,6 +149,7 @@ const UNITY_SCREENS: UnityScreenItem[] = [
     shortTitle: "拼图线索提示",
     description: "触发提示后以拼图遮罩局部揭示超市货架实拍画面，提供温和的整体活动唤醒线索。",
     image: unityStage1HintImg,
+    thumbImage: unityStage1HintThumb,
     alt: "Unity 用户端第一关提示：活动场景拼图局部线索",
   },
   {
@@ -111,6 +159,7 @@ const UNITY_SCREENS: UnityScreenItem[] = [
     shortTitle: "主题确认反馈",
     description: "选出「逛超市」后弹出鼓励反馈与活动描述摘要，顺利进入后续子事件回忆阶段。",
     image: unityStage1CorrectImg,
+    thumbImage: unityStage1CorrectThumb,
     alt: "Unity 用户端第一关选对界面：逛超市反馈确认",
   },
   {
@@ -120,6 +169,7 @@ const UNITY_SCREENS: UnityScreenItem[] = [
     shortTitle: "子事件场景判断",
     description: "展示实拍照片并展开二选一交互（「结账 / 进入超市」），定位实际发生的关键子事件。",
     image: unityStage2ActionImg,
+    thumbImage: unityStage2ActionThumb,
     alt: "Unity 用户端第二关：实拍照片子事件二选一界面",
   },
   {
@@ -129,6 +179,7 @@ const UNITY_SCREENS: UnityScreenItem[] = [
     shortTitle: "风格化图像与实拍切换",
     description: "基于合意难度先展示删去细节的风格化图片，避免直接给出答案，引导主动回忆后切回实拍。",
     image: unityStage2ToggleImg,
+    thumbImage: unityStage2ToggleThumb,
     alt: "Unity 用户端第二关：风格化处理图像与实拍照片切换界面",
   },
   {
@@ -138,6 +189,7 @@ const UNITY_SCREENS: UnityScreenItem[] = [
     shortTitle: "细节线索弹窗",
     description: "展示「挑选饮料」货架实拍图与文字线索，辅助用户辨识该子事件中的关键动作与环境。",
     image: unityStage2HintImg,
+    thumbImage: unityStage2HintThumb,
     alt: "Unity 用户端第二关提示：挑选饮料细节弹窗",
   },
   {
@@ -147,6 +199,7 @@ const UNITY_SCREENS: UnityScreenItem[] = [
     shortTitle: "子事件时间轴排序",
     description: "汇总超市内 4 个关键子事件卡片，引导通过顺序选择重构各子事件的时间关系。",
     image: unityStage3InitImg,
+    thumbImage: unityStage3InitThumb,
     alt: "Unity 用户端第三关：子事件时间线排序初始界面",
   },
   {
@@ -156,6 +209,7 @@ const UNITY_SCREENS: UnityScreenItem[] = [
     shortTitle: "序列进度与得分",
     description: "实时记录已选定的子事件序列（进入超市 → 挑选果蔬）并给予星星反馈激励。",
     image: unityStage3ProgressImg,
+    thumbImage: unityStage3ProgressThumb,
     alt: "Unity 用户端第三关选对界面：子事件排序进度 2/4",
   },
   {
@@ -165,6 +219,7 @@ const UNITY_SCREENS: UnityScreenItem[] = [
     shortTitle: "交互实体辨识",
     description: "聚焦「挑选水果和蔬菜」子事件，从候选实体卡片中选出实际交互过的购买物品。",
     image: unityStage4SelectImg,
+    thumbImage: unityStage4SelectThumb,
     alt: "Unity 用户端第四关：挑选水果和蔬菜交互实体选择界面",
   },
   {
@@ -174,6 +229,7 @@ const UNITY_SCREENS: UnityScreenItem[] = [
     shortTitle: "目标实体选中",
     description: "确认选中交互实体「茄子」计入该子事件清单，同步累计星星积分并保留「？」提示。",
     image: unityStage4ConfirmImg,
+    thumbImage: unityStage4ConfirmThumb,
     alt: "Unity 用户端第四关选对界面：选中茄子交互实体确认",
   },
 ];
@@ -374,11 +430,14 @@ interface ZoomedMediaState {
   title: string;
   subtitle: string;
   image: string;
+  webpSrcSet?: string;
   alt: string;
 }
 
 interface AnnotatedScreenshotProps {
   image: string;
+  webpSrcSet?: string;
+  sizes?: string;
   alt: string;
   annotations: ScreenAnnotationItem[];
   activeIndex: number | null;
@@ -387,6 +446,8 @@ interface AnnotatedScreenshotProps {
 
 function AnnotatedScreenshot({
   image,
+  webpSrcSet,
+  sizes,
   alt,
   annotations,
   activeIndex,
@@ -394,9 +455,12 @@ function AnnotatedScreenshot({
 }: AnnotatedScreenshotProps) {
   return (
     <div className="relative w-full rounded-xl overflow-hidden border border-[#cbd5e1] bg-white shadow-xs">
-      <img
+      <OptimizedImage
         src={image}
+        webpSrcSet={webpSrcSet}
+        sizes={sizes ?? "(max-width: 1024px) 94vw, 640px"}
         alt={alt}
+        placeholderTone="light"
         onClick={onZoom}
         className="w-full h-auto block cursor-zoom-in"
       />
@@ -480,24 +544,12 @@ export function LifelogProject() {
 
   return (
     <div className="w-full min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#0284c7] selection:text-white overflow-x-clip flex flex-col">
-      {/* Top Bar */}
-      <header className="w-full bg-white border-b border-[#e2e8f0]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 h-15 flex items-center justify-between gap-6">
-          <Link
-            to="/#work-lifelog"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#475569] hover:text-[#0284c7] transition-colors whitespace-nowrap shrink-0"
-          >
-            <ArrowLeft size={15} />
-            <span>返回作品列表</span>
-          </Link>
-
-          <div className="flex items-center gap-2.5 text-xs text-[#64748b] whitespace-nowrap shrink-0">
-            <span>研究项目档案</span>
-            <span aria-hidden="true" className="text-[#cbd5e1]">/</span>
-            <span className="font-display font-semibold text-[#0f172a]">Lifelog</span>
-          </div>
-        </div>
-      </header>
+      {/* Top Sticky Anchor Navigation */}
+      <ProjectStickyNav
+        backTo="/#work-lifelog"
+        items={LIFELOG_NAV_ITEMS}
+        theme={PROJECT_NAV_THEMES.lifelog}
+      />
 
       <main className="flex-1 w-full">
         {/* Hero｜产品概述 */}
@@ -545,7 +597,7 @@ export function LifelogProject() {
 
         {/* Preserved Soy Milk Case System Flow Diagram directly below Hero */}
         <section className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-10">
-          <figure className="bg-white rounded-2xl border border-[#e2e8f0] p-4 sm:p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-2.5">
+          <Reveal as="figure" className="bg-white rounded-2xl border border-[#e2e8f0] p-4 sm:p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-2.5">
             {/* Diagram Title */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-2.5 border-b border-[#e2e8f0]">
               <h3 className="text-base sm:text-lg font-editorial-cn font-bold text-[#0f172a] leading-snug">
@@ -583,10 +635,13 @@ export function LifelogProject() {
                 {/* Wearable Camera Photo */}
                 <div className="bg-white/95 rounded-lg p-2 grid grid-cols-[108px_1fr] gap-2.5 items-center">
                   <div className="rounded overflow-hidden bg-[#f1f5f9] aspect-[4/3]">
-                    <img
+                    <OptimizedImage
                       src={FLOW_MEDIA.wearableCameraPhoto}
                       alt="患者佩戴第一视角相机实拍"
-                      referrerPolicy="no-referrer"
+                      priority
+                      disableLoadFade
+                      placeholderTone="light"
+                      sizes="120px"
                       onClick={() =>
                         setZoomedMedia({
                           title: "01 生活记录 · 患者佩戴第一视角相机",
@@ -633,10 +688,13 @@ export function LifelogProject() {
                     ].map((frame) => (
                       <div key={frame.time} className="space-y-1">
                         <div className="rounded overflow-hidden bg-black aspect-video">
-                          <img
+                          <OptimizedImage
                             src={frame.src}
                             alt={frame.alt}
-                            referrerPolicy="no-referrer"
+                            priority
+                            disableLoadFade
+                            placeholderTone="dark"
+                            sizes="120px"
                             onClick={() =>
                               setZoomedMedia({
                                 title: `01 生活记录 · 视频帧 ${frame.time}`,
@@ -742,10 +800,13 @@ export function LifelogProject() {
 
                       <div className="space-y-0.5">
                         <div className="rounded overflow-hidden bg-black aspect-video">
-                          <img
+                          <OptimizedImage
                             src={FLOW_MEDIA.frame3m47s}
                             alt="实体与视觉细节回忆材料：03:47 手持棕色豆奶盒关键帧"
-                            referrerPolicy="no-referrer"
+                            priority
+                            disableLoadFade
+                            placeholderTone="dark"
+                            sizes="130px"
                             onClick={() =>
                               setZoomedMedia({
                                 title: "02 结构化理解 · 豆奶视觉细节对应视频帧（03:47）",
@@ -811,10 +872,13 @@ export function LifelogProject() {
                 <div className="pt-2 border-t border-[#dcfce7] grid grid-cols-2 gap-2">
                   <div className="space-y-1">
                     <div className="rounded overflow-hidden bg-white aspect-[4/3]">
-                      <img
+                      <OptimizedImage
                         src={FLOW_MEDIA.unityPromptExample}
                         alt="患者端训练界面示例：我的今日活动回忆任务"
-                        referrerPolicy="no-referrer"
+                        priority
+                        disableLoadFade
+                        placeholderTone="light"
+                        sizes="160px"
                         onClick={() =>
                           setZoomedMedia({
                             title: "03 回忆训练 · 患者端训练界面示例",
@@ -833,10 +897,13 @@ export function LifelogProject() {
 
                   <div className="space-y-1">
                     <div className="rounded overflow-hidden bg-white aspect-[4/3]">
-                      <img
+                      <OptimizedImage
                         src={FLOW_MEDIA.patientTabletPhoto}
                         alt="患者使用平板进行回忆训练实拍"
-                        referrerPolicy="no-referrer"
+                        priority
+                        disableLoadFade
+                        placeholderTone="light"
+                        sizes="160px"
                         onClick={() =>
                           setZoomedMedia({
                             title: "03 回忆训练 · 患者使用平板训练实拍",
@@ -957,13 +1024,13 @@ export function LifelogProject() {
             <figcaption className="pt-2 border-t border-[#e2e8f0] text-xs text-[#334155] leading-snug">
               根据回忆任务需要筛选、组织生活信息，并生成与真实经历相关的训练问题。
             </figcaption>
-          </figure>
+          </Reveal>
         </section>
 
         {/* Main Case Study Content */}
         <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-14 space-y-14">
           {/* 01 · 用户需求与产品机会 */}
-          <section className="space-y-6">
+          <section id="opportunities" className="space-y-6 scroll-mt-20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#e2e8f0]">
               <div>
                 <div className="flex items-center gap-2 text-xs font-medium text-[#0284c7] mb-1.5">
@@ -981,7 +1048,7 @@ export function LifelogProject() {
             </div>
 
             {/* Region 1: 目标用户与现有干预方式（左右双栏连续区域） */}
-            <div className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)] grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#e2e8f0]">
+            <Reveal className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)] grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#e2e8f0]">
               {/* Left: Scannable Target Audience & Significance */}
               <div className="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-5">
                 <div className="space-y-3">
@@ -1086,10 +1153,10 @@ export function LifelogProject() {
                   生活化干预利用真实经历中的场景、行为和物品作为回忆线索，使日常生活本身成为认知干预的材料。
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Region 2: 连续推导链（用户洞察 → 核心痛点 → 产品机会 → 设计方向 → 理论依据） */}
-            <div className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+            <Reveal delayMs={60} className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
               {/* Sub-region A: 用户洞察（标题与访谈规模同区 + 三角色横向矩阵） */}
               <div className="p-5 sm:p-6 space-y-4">
                 <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-2 pb-3 border-b border-[#e2e8f0]">
@@ -1406,11 +1473,11 @@ export function LifelogProject() {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </section>
 
           {/* 02 · 产品方案与协作流程 */}
-          <section className="pt-12 border-t border-[#e2e8f0] space-y-5">
+          <section id="workflow" className="pt-12 border-t border-[#e2e8f0] space-y-5 scroll-mt-20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
                 <div className="flex items-center gap-2 text-xs font-medium text-[#0284c7] mb-1.5">
@@ -1427,7 +1494,7 @@ export function LifelogProject() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+            <Reveal className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
               {/* Connected 5-Stage Horizontal Flow */}
               <div className="grid grid-cols-1 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[#e2e8f0]">
                 {COLLABORATION_FLOW.map((item, idx) => {
@@ -1493,11 +1560,11 @@ export function LifelogProject() {
                   康复师／实验员完成「训练准备」配置，患者经「生活记录」与「回忆训练」后，答题结果与提示交互记录自动回传至「表现回顾」。
                 </span>
               </div>
-            </div>
+            </Reveal>
           </section>
 
           {/* 03 · 双端交互设计与实现 */}
-          <section className="pt-12 border-t border-[#e2e8f0] space-y-8">
+          <section id="interaction" className="pt-12 border-t border-[#e2e8f0] space-y-8 scroll-mt-20">
             <div>
               <div className="flex items-center gap-2 text-xs font-medium text-[#0284c7] mb-1.5">
                 <span className="font-mono font-semibold tabular-nums">03</span>
@@ -1510,7 +1577,7 @@ export function LifelogProject() {
             </div>
 
             {/* Subsystem A: 医生端 Web */}
-            <div className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+            <Reveal className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
               <div className="bg-[#f0f9ff] border-b border-[#bae6fd]/80 px-5 sm:px-6 py-5 space-y-2.5">
                 <h3 className="text-lg sm:text-xl font-editorial-cn font-bold text-[#0f172a]">
                   医生端 Web｜围绕训练任务组织管理流程
@@ -1545,6 +1612,7 @@ export function LifelogProject() {
                     <div className="lg:col-span-7">
                       <AnnotatedScreenshot
                         image={doctorTaskSetupImg}
+                        webpSrcSet={DOCTOR_TASK_SETUP_WEBP_SET}
                         alt="Lifelog 医生端 Web：任务配置与视频上传界面"
                         annotations={TASK_SETUP_ANNOTATIONS}
                         activeIndex={hoveredTaskAnn}
@@ -1553,6 +1621,7 @@ export function LifelogProject() {
                             title: "01 任务配置与视频上传",
                             subtitle: "医生端 Web 管理平台",
                             image: doctorTaskSetupImg,
+                            webpSrcSet: DOCTOR_TASK_SETUP_WEBP_SET,
                             alt: "Lifelog 医生端 Web：任务配置与视频上传界面",
                           })
                         }
@@ -1636,6 +1705,7 @@ export function LifelogProject() {
                     <div className="lg:col-span-7">
                       <AnnotatedScreenshot
                         image={doctorProcessingImg}
+                        webpSrcSet={DOCTOR_PROCESSING_WEBP_SET}
                         alt="Lifelog 医生端 Web：任务处理进度与活动概览界面"
                         annotations={PROCESSING_OVERVIEW_ANNOTATIONS}
                         activeIndex={hoveredOverviewAnn}
@@ -1644,6 +1714,7 @@ export function LifelogProject() {
                             title: "02 任务处理与材料生成 · 处理状态与活动概览",
                             subtitle: "医生端 Web 管理平台",
                             image: doctorProcessingImg,
+                            webpSrcSet: DOCTOR_PROCESSING_WEBP_SET,
                             alt: "Lifelog 医生端 Web：任务处理进度与活动概览界面",
                           })
                         }
@@ -1683,6 +1754,7 @@ export function LifelogProject() {
                     <div className="lg:col-span-7">
                       <AnnotatedScreenshot
                         image={doctorProcessingEntityImg}
+                        webpSrcSet={DOCTOR_ENTITY_WEBP_SET}
                         alt="Lifelog 医生端 Web：交互实体追踪与生成问题明细"
                         annotations={PROCESSING_ENTITY_ANNOTATIONS}
                         activeIndex={hoveredEntityAnn}
@@ -1691,6 +1763,7 @@ export function LifelogProject() {
                             title: "02 任务处理与材料生成 · 交互实体与生成问题",
                             subtitle: "医生端 Web 管理平台",
                             image: doctorProcessingEntityImg,
+                            webpSrcSet: DOCTOR_ENTITY_WEBP_SET,
                             alt: "Lifelog 医生端 Web：交互实体追踪与生成问题明细",
                           })
                         }
@@ -1746,6 +1819,7 @@ export function LifelogProject() {
                     <div className="lg:col-span-7">
                       <AnnotatedScreenshot
                         image={doctorRecallReportImg}
+                        webpSrcSet={DOCTOR_REPORT_WEBP_SET}
                         alt="Lifelog 医生端 Web：用户回忆表现报告界面"
                         annotations={RECALL_REPORT_ANNOTATIONS}
                         activeIndex={hoveredReportAnn}
@@ -1754,6 +1828,7 @@ export function LifelogProject() {
                             title: "03 回忆表现报告",
                             subtitle: "医生端 Web 管理平台",
                             image: doctorRecallReportImg,
+                            webpSrcSet: DOCTOR_REPORT_WEBP_SET,
                             alt: "Lifelog 医生端 Web：用户回忆表现报告界面",
                           })
                         }
@@ -1789,10 +1864,10 @@ export function LifelogProject() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Subsystem B: 患者端 Unity */}
-            <div className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+            <Reveal className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
               <div className="bg-[#f0fdf4] border-b border-[#bbf7d0]/80 px-5 sm:px-6 py-5 space-y-2">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg sm:text-xl font-editorial-cn font-bold text-[#0f172a]">
@@ -1868,9 +1943,12 @@ export function LifelogProject() {
                   {/* Main High-Resolution Stage Preview */}
                   <div className="lg:col-span-8">
                     <div className="rounded-xl overflow-hidden border border-[#e2e8f0] bg-[#f8fafc]">
-                      <img
+                      <OptimizedImage
                         src={activeScreen.image}
                         alt={activeScreen.alt}
+                        disableLoadFade
+                        placeholderTone="light"
+                        sizes="(max-width: 1024px) 94vw, 720px"
                         onClick={() => setIsLightboxOpen(true)}
                         className="w-full aspect-[3/2] object-contain block cursor-zoom-in"
                       />
@@ -1941,10 +2019,11 @@ export function LifelogProject() {
                           }`}
                         >
                           <div className="aspect-[3/2] bg-[#f8fafc] overflow-hidden border-b border-[#e2e8f0]/70">
-                            <img
-                              src={item.image}
+                            <OptimizedImage
+                              src={item.thumbImage}
                               alt={item.shortTitle}
-                              loading="lazy"
+                              placeholderTone="light"
+                              sizes="(max-width: 640px) 46vw, 220px"
                               className="w-full h-full object-cover block"
                             />
                           </div>
@@ -2001,11 +2080,11 @@ export function LifelogProject() {
                 <span className="font-semibold text-[#0f172a]">我的工作：</span>
                 实现 Unity 交互界面与关卡逻辑，将 AI 生成的回忆材料转化为可执行的交互任务。
               </div>
-            </div>
+            </Reveal>
           </section>
 
           {/* 04 · AI 材料生成与质量控制 */}
-          <section className="pt-12 border-t border-[#e2e8f0] space-y-5">
+          <section id="pipeline" className="pt-12 border-t border-[#e2e8f0] space-y-5 scroll-mt-20">
             <div>
               <div className="flex items-center gap-2 text-xs font-medium text-[#0284c7] mb-1.5">
                 <span className="font-mono font-semibold tabular-nums">04</span>
@@ -2017,7 +2096,7 @@ export function LifelogProject() {
               </h2>
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+            <Reveal className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
               <div className="p-5 sm:p-6 space-y-4">
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-4xl">
                   真实生活视频包含短时物品交互、遮挡与模糊，实体识别的错误可能影响下游回忆问题。系统在全局理解的基础上增加局部视觉核验与事件结构修正，并使用 VLM 与阿里云图搜图支持实体身份核验。
@@ -2049,25 +2128,29 @@ export function LifelogProject() {
 
               {/* System Overview Diagram directly inside unified container */}
               <div className="border-t border-[#e2e8f0] bg-[#f8fafc]/40 p-4 sm:p-5">
-                <img
+                <OptimizedImage
                   src={lifelogOverviewImg}
+                  webpSrcSet={LIFELOG_OVERVIEW_WEBP_SET}
+                  sizes="(max-width: 1024px) 94vw, 1080px"
                   alt="Lifelog 记忆材料提取技术路线与系统交互结构图"
+                  placeholderTone="light"
                   onClick={() =>
                     setZoomedMedia({
                       title: "AI 材料生成与质量控制 · 系统数据流与回忆材料结构",
                       subtitle: "04 · 从整体理解到细节核验",
                       image: lifelogOverviewImg,
+                      webpSrcSet: LIFELOG_OVERVIEW_WEBP_SET,
                       alt: "Lifelog 记忆材料提取技术路线与系统交互结构图",
                     })
                   }
                   className="w-full h-auto rounded-lg object-contain block cursor-zoom-in"
                 />
               </div>
-            </div>
+            </Reveal>
           </section>
 
           {/* 05 · 后续改进方向 */}
-          <section className="pt-12 border-t border-[#e2e8f0] space-y-5">
+          <section id="future" className="pt-12 border-t border-[#e2e8f0] space-y-5 scroll-mt-20">
             <div>
               <div className="flex items-center gap-2 text-xs font-medium text-[#16a34a] mb-1.5">
                 <span className="font-mono font-semibold tabular-nums">05</span>
@@ -2079,7 +2162,7 @@ export function LifelogProject() {
               </h2>
             </div>
 
-            <div className="rounded-2xl border border-[#e2e8f0] overflow-hidden bg-[#e2e8f0] grid grid-cols-1 md:grid-cols-6 gap-px shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+            <Reveal className="rounded-2xl border border-[#e2e8f0] overflow-hidden bg-[#e2e8f0] grid grid-cols-1 md:grid-cols-6 gap-px shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
               {FUTURE_DIRECTIONS.map((item) => {
                 const DirectionIcon = item.icon;
                 return (
@@ -2105,7 +2188,7 @@ export function LifelogProject() {
                   </article>
                 );
               })}
-            </div>
+            </Reveal>
           </section>
         </div>
       </main>
@@ -2177,9 +2260,13 @@ export function LifelogProject() {
             </button>
 
             <div className="max-h-full max-w-full rounded-xl overflow-hidden bg-white shadow-2xl">
-              <img
+              <OptimizedImage
                 src={activeScreen.image}
                 alt={activeScreen.alt}
+                priority
+                disableLoadFade
+                placeholderTone="light"
+                sizes="(max-width: 1024px) 95vw, 1100px"
                 className="max-h-[75vh] w-auto object-contain block"
               />
             </div>
@@ -2241,9 +2328,14 @@ export function LifelogProject() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="max-h-full max-w-full rounded-xl overflow-hidden bg-white shadow-2xl">
-              <img
+              <OptimizedImage
                 src={zoomedMedia.image}
+                webpSrcSet={zoomedMedia.webpSrcSet}
                 alt={zoomedMedia.alt}
+                priority
+                disableLoadFade
+                placeholderTone="light"
+                sizes="(max-width: 1024px) 95vw, 1100px"
                 className="max-h-[80vh] w-auto object-contain block"
               />
             </div>

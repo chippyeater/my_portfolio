@@ -1,7 +1,6 @@
 import { publicAssetUrl } from "../lib/assets";
 import { useEffect, useState } from "react";
 import {
-  ArrowLeft,
   ArrowRight,
   Camera,
   Check,
@@ -25,6 +24,23 @@ import {
   Zap,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import {
+  ProjectNavItem,
+  ProjectStickyNav,
+  PROJECT_NAV_THEMES,
+} from "../components/ProjectStickyNav";
+import { OptimizedImage } from "../components/OptimizedImage";
+import { Reveal } from "../components/Reveal";
+
+const POPBOX_NAV_ITEMS: ProjectNavItem[] = [
+  { id: "insights", label: "01 用户洞察" },
+  { id: "positioning", label: "02 产品定位" },
+  { id: "architecture", label: "03 产品架构" },
+  { id: "interaction", label: "04 核心交互" },
+  { id: "iteration", label: "05 设计迭代" },
+  { id: "implementation", label: "06 技术实现" },
+  { id: "reflection", label: "07 产品反思" },
+];
 
 /**
  * PopBox 素材路径集中配置（复用现有路径，不修改资源位置）
@@ -174,7 +190,7 @@ export function PopBoxProject() {
   const hasFlowShot = Boolean(POPBOX_MEDIA.interactionFlowShot);
 
   return (
-    <div className="w-full bg-[#f8f6f0] text-[#161719] min-h-screen pt-10 md:pt-14 selection:bg-[#ffe600] selection:text-[#161719] relative overflow-x-hidden flex flex-col">
+    <div className="w-full bg-[#f8f6f0] text-[#161719] min-h-screen selection:bg-[#ffe600] selection:text-[#161719] relative overflow-x-clip flex flex-col">
       {/* Subtle Neo-Brutalist Halftone Dot Background */}
       <div
         className="fixed inset-0 pointer-events-none opacity-[0.35] z-0"
@@ -184,25 +200,13 @@ export function PopBoxProject() {
         }}
       />
 
-      <div className="max-w-6xl w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10 pb-16 sm:pb-20">
-        {/* Top Navigation Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-10 pb-5 border-b-2 border-[#161719]">
-          <Link
-            to="/#work-popbox"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border-2 border-[#161719] shadow-[3px_3px_0px_#161719] hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0px_#161719] hover:bg-[#ffe600] text-xs font-bold text-[#161719] transition-all"
-          >
-            <ArrowLeft size={14} /> 返回作品列表
-          </Link>
+      <ProjectStickyNav
+        backTo="/#work-popbox"
+        items={POPBOX_NAV_ITEMS}
+        theme={PROJECT_NAV_THEMES.popbox}
+      />
 
-          <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-            <span className="px-2.5 py-1 bg-[#161719] text-[#ccff00] rounded-sm font-mono">
-              档案 01
-            </span>
-            <span className="px-2.5 py-1 bg-[#ffe600] border-2 border-[#161719] rounded-sm">
-              实体交互 + AI
-            </span>
-          </div>
-        </div>
+      <div className="max-w-6xl w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10 pt-8 sm:pt-12 pb-16 sm:pb-20">
 
         {/* ═════════════════════════════════════════════════════════════
             HERO: PopBox · 实体潮玩与数字交互融合的角色互动体验设计 + 概念宣传片
@@ -289,9 +293,13 @@ export function PopBoxProject() {
                     </span>
                   </div>
                   <div className="rounded-xl overflow-hidden border border-white/20 bg-black">
-                    <img
+                    <OptimizedImage
                       src={POPBOX_MEDIA.playGuidePoster}
                       alt="PopBox 玩法指引海报"
+                      priority
+                      disableLoadFade
+                      placeholderTone="dark"
+                      sizes="(max-width: 1024px) 84vw, 340px"
                       className="w-full max-h-[450px] object-contain mx-auto block"
                     />
                   </div>
@@ -301,9 +309,13 @@ export function PopBoxProject() {
               {/* RIGHT (7/12): Direct 3D Breakout Physical Prototype */}
               <div className="lg:col-span-7 relative z-20 flex flex-col justify-between overflow-visible">
                 <div className="relative flex items-center justify-center overflow-visible">
-                  <img
+                  <OptimizedImage
                     src={POPBOX_MEDIA.physicalPrototype}
                     alt="PopBox 真实实体装置原型（Physical Prototype）"
+                    priority
+                    disableLoadFade
+                    placeholderTone="transparent"
+                    sizes="(max-width: 1024px) 96vw, 620px"
                     className="relative z-20 w-[100%] lg:w-[106%] max-w-none h-auto max-h-[340px] lg:max-h-[410px] -mt-2 lg:-mt-10 lg:-mb-2 object-contain drop-shadow-[0_28px_36px_rgba(22,23,25,0.34)] pointer-events-none select-none"
                   />
                 </div>
@@ -339,7 +351,7 @@ export function PopBoxProject() {
 
           {/* Concept Promo Video moved below Hero */}
           {POPBOX_MEDIA.promoVideoUrl && (
-            <div className="rounded-3xl border-2 border-[#161719] bg-[#161719] text-white p-4 sm:p-6 shadow-[8px_8px_0px_#ffe600]">
+            <Reveal className="rounded-3xl border-2 border-[#161719] bg-[#161719] text-white p-4 sm:p-6 shadow-[8px_8px_0px_#ffe600]">
               <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#ffe600] text-[#161719] text-[10px] font-bold rounded-sm">
@@ -361,14 +373,14 @@ export function PopBoxProject() {
                 preload="metadata"
                 className="w-full aspect-video rounded-2xl border border-white/20 bg-black"
               />
-            </div>
+            </Reveal>
           )}
         </section>
 
         {/* ═════════════════════════════════════════════════════════════
             01 · 用户洞察 / User Insights
            ═════════════════════════════════════════════════════════════ */}
-        <section className="mb-16 sm:mb-20 pt-10 border-t-2 border-[#161719] space-y-14">
+        <section id="insights" className="mb-16 sm:mb-20 pt-10 border-t-2 border-[#161719] space-y-14 scroll-mt-20">
           <div className="space-y-3 max-w-4xl">
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#ffe600] border-2 border-[#161719] shadow-[3px_3px_0px_#161719] text-xs font-mono font-black">
               01 · 用户洞察 / User Insights
@@ -394,7 +406,7 @@ export function PopBoxProject() {
             </p>
 
             {/* Two Separate Research Studies with Distinct Visual Treatments */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Study A: iResearch Bar Charts (8 cols) */}
               <div className="lg:col-span-8 p-5 sm:p-6 rounded-2xl bg-white border-2 border-[#161719] shadow-[6px_6px_0px_#161719] flex flex-col justify-between gap-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -502,7 +514,7 @@ export function PopBoxProject() {
                   </a>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Desk Research Conclusion */}
             <div className="pl-4 border-l-4 border-[#161719] py-1 space-y-1.5">
@@ -531,7 +543,7 @@ export function PopBoxProject() {
             </p>
 
             {/* 4 Editorial Rows: Sticky-Note Verbatim Quotes + Prominent Discovery Headings (no harsh divider lines) */}
-            <div className="space-y-4">
+            <Reveal className="space-y-4">
               {/* 发现 01 */}
               <div className="p-4 sm:p-5 rounded-2xl bg-white/80 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
                 <div className="lg:col-span-5 flex flex-wrap gap-3">
@@ -634,7 +646,7 @@ export function PopBoxProject() {
                   </p>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             <div className="text-[11px] font-mono text-[#5e626b]">
               来源说明：以上原话摘自小红书公开帖文与评论，作为探索性用户行为观察（未虚构用户身份与社交平台截图）。
@@ -657,7 +669,7 @@ export function PopBoxProject() {
             </p>
 
             {/* Compact Responsive Comparison Table */}
-            <div className="rounded-2xl border-2 border-[#161719] bg-white shadow-[6px_6px_0px_#161719] overflow-hidden">
+            <Reveal className="rounded-2xl border-2 border-[#161719] bg-white shadow-[6px_6px_0px_#161719] overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[720px] text-left border-collapse">
                   <thead>
@@ -751,10 +763,10 @@ export function PopBoxProject() {
                   Character.AI ↗
                 </a>
               </div>
-            </div>
+            </Reveal>
 
             {/* Form-Factor Trade-off: 便携式 AI 挂件 vs. 主题桌面装置 */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#f3ecd8]/70 border-2 border-[#161719] space-y-5">
+            <Reveal className="p-5 sm:p-6 rounded-2xl bg-[#f3ecd8]/70 border-2 border-[#161719] space-y-5">
               <div className="space-y-2 max-w-4xl">
                 <h4 className="text-base sm:text-lg font-editorial-cn font-black text-[#161719]">
                   产品形态的取舍：为什么选择桌面装置？
@@ -832,7 +844,7 @@ export function PopBoxProject() {
                   </ul>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
 
           {/* ── 4. 产品机会 / Opportunity ────────────────────────────── */}
@@ -851,7 +863,7 @@ export function PopBoxProject() {
             </p>
 
             {/* Clear 3-Column Relationship Diagram */}
-            <div className="rounded-2xl border-2 border-[#161719] bg-white shadow-[6px_6px_0px_#161719] p-4 sm:p-6 space-y-3">
+            <Reveal className="rounded-2xl border-2 border-[#161719] bg-white shadow-[6px_6px_0px_#161719] p-4 sm:p-6 space-y-3">
               {/* Column Headers (Desktop) */}
               <div className="hidden md:grid md:grid-cols-12 gap-3 pb-2.5 border-b-2 border-dashed border-[#161719]/20 text-[11px] font-mono font-black text-[#5e626b]">
                 <div className="col-span-4">用户行为与问题</div>
@@ -923,24 +935,24 @@ export function PopBoxProject() {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
 
             {/* Target Users Callout */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#161719] text-white border-2 border-[#161719] shadow-[6px_6px_0px_#ffe600] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <Reveal className="p-5 sm:p-6 rounded-2xl bg-[#161719] text-white border-2 border-[#161719] shadow-[6px_6px_0px_#ffe600] flex flex-col md:flex-row md:items-center justify-between gap-4">
               <span className="inline-block w-fit px-3 py-1 bg-[#ffe600] text-[#161719] font-mono text-xs font-black rounded-sm shrink-0">
                 目标用户
               </span>
               <p className="text-sm sm:text-base font-editorial-cn font-bold text-white leading-relaxed flex-1">
                 已拥有实体角色收藏品，对角色具有情感投入，并愿意围绕角色创造生活体验的用户。
               </p>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* ═════════════════════════════════════════════════════════════
             02 · 产品定位 / Product Positioning (Clean Brand-Forward Editorial Typography)
            ═════════════════════════════════════════════════════════════ */}
-        <section className="mb-16 sm:mb-20 pt-10 border-t-2 border-[#161719]">
+        <section id="positioning" className="mb-16 sm:mb-20 pt-10 border-t-2 border-[#161719] scroll-mt-20">
           <div className="mb-8 space-y-3">
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#c084fc] border-2 border-[#161719] shadow-[3px_3px_0px_#161719] text-xs font-mono font-black">
               02 · 产品定位 / Product Positioning
@@ -950,7 +962,7 @@ export function PopBoxProject() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch py-6 border-y-2 border-dashed border-[#161719]/20">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch py-6 border-y-2 border-dashed border-[#161719]/20">
             <div className="lg:col-span-7 flex flex-col justify-between gap-5">
               {/* Paragraph 1: Product Definition */}
               <div className="space-y-2">
@@ -1045,13 +1057,13 @@ export function PopBoxProject() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* ═════════════════════════════════════════════════════════════
             03 · 产品架构 / Product Architecture
            ═════════════════════════════════════════════════════════════ */}
-        <section className="mb-16 sm:mb-20 pt-10 border-t-2 border-[#161719]">
+        <section id="architecture" className="mb-16 sm:mb-20 pt-10 border-t-2 border-[#161719] scroll-mt-20">
           <div className="mb-8 space-y-3 max-w-4xl">
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#67e8f9] border-2 border-[#161719] shadow-[3px_3px_0px_#161719] text-xs font-mono font-black">
               03 · 产品架构 / Product Architecture
@@ -1065,7 +1077,7 @@ export function PopBoxProject() {
           </div>
 
           {/* Hub-and-Spoke Neo-Brutalist Product Architecture Diagram */}
-          <div className="rounded-3xl border-2 border-[#161719] bg-white shadow-[8px_8px_0px_#161719] p-5 sm:p-8 space-y-7">
+          <Reveal className="rounded-3xl border-2 border-[#161719] bg-white shadow-[8px_8px_0px_#161719] p-5 sm:p-8 space-y-7">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b-2 border-dashed border-[#161719]/20">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-0.5 bg-[#161719] text-[#ffe600] text-[11px] font-mono font-bold rounded-sm">
@@ -1173,13 +1185,13 @@ export function PopBoxProject() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* ═════════════════════════════════════════════════════════════
             04 · 核心交互 / Interaction Design
            ═════════════════════════════════════════════════════════════ */}
-        <section className="mb-16 sm:mb-20 pt-10 border-t-2 border-[#161719] space-y-12">
+        <section id="interaction" className="mb-16 sm:mb-20 pt-10 border-t-2 border-[#161719] space-y-12 scroll-mt-20">
           <div className="space-y-3 max-w-4xl">
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#c084fc] border-2 border-[#161719] shadow-[3px_3px_0px_#161719] text-xs font-mono font-black">
               04 · 核心交互 / Interaction Design
@@ -1193,7 +1205,7 @@ export function PopBoxProject() {
           </div>
 
           {/* 01 出行照片墙 (Text Left, Screenshot Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 space-y-3.5">
               <div className="inline-flex items-center gap-2 text-xs font-mono font-black text-[#161719] pb-1 border-b-[3px] border-[#ffe600]">
                 <Camera size={13} className="text-[#5e626b]" />
@@ -1228,10 +1240,11 @@ export function PopBoxProject() {
             <div className="lg:col-span-7">
               <div className="p-3 sm:p-4 rounded-2xl bg-white border-2 border-[#161719] shadow-[6px_6px_0px_#161719]">
                 <div className="rounded-xl overflow-hidden border border-[#161719] bg-[#f8f6f0]">
-                  <img
+                  <OptimizedImage
                     src={POPBOX_MEDIA.webGalleryShot}
                     alt="Web 端出行照片墙界面截图"
-                    loading="lazy"
+                    placeholderTone="warm"
+                    sizes="(max-width: 1024px) 92vw, 600px"
                     className="w-full h-auto object-contain block"
                   />
                 </div>
@@ -1241,17 +1254,18 @@ export function PopBoxProject() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* 02 小纸条 (Screenshot Left, Text Right — Staggered) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-8 border-t-2 border-dashed border-[#161719]/20">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-8 border-t-2 border-dashed border-[#161719]/20">
             <div className="lg:col-span-7 order-2 lg:order-1">
               <div className="p-3 sm:p-4 rounded-2xl bg-white border-2 border-[#161719] shadow-[6px_6px_0px_#67e8f9]">
                 <div className="rounded-xl overflow-hidden border border-[#161719] bg-[#f8f6f0]">
-                  <img
+                  <OptimizedImage
                     src={POPBOX_MEDIA.webNotesShot}
                     alt="Web 端小纸条留言板界面截图"
-                    loading="lazy"
+                    placeholderTone="warm"
+                    sizes="(max-width: 1024px) 92vw, 600px"
                     className="w-full h-auto object-contain block"
                   />
                 </div>
@@ -1274,7 +1288,7 @@ export function PopBoxProject() {
                 桌面装置通常留在家中，用户外出后仍可以在网页上给角色留下小纸条并收到回应。留言板以轻量、异步的交流方式承载远程陪伴，让角色拥有自己的生活节奏。
               </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* 03 角色日常故事 + 概念探索 PopBox Daily */}
           <div className="pt-8 border-t-2 border-dashed border-[#161719]/20 space-y-6">
@@ -1303,7 +1317,7 @@ export function PopBoxProject() {
             </div>
 
             {/* Dark Editorial Spread: PopBox Daily Front & Back */}
-            <div className="relative p-4 sm:p-6 rounded-3xl bg-[#161719]/85 backdrop-blur-md text-white border-2 border-[#161719] shadow-[8px_8px_0px_#c084fc] overflow-hidden">
+            <Reveal className="relative p-4 sm:p-6 rounded-3xl bg-[#161719]/85 backdrop-blur-md text-white border-2 border-[#161719] shadow-[8px_8px_0px_#c084fc] overflow-hidden">
               <div className="absolute -top-16 -right-12 w-56 h-56 rounded-full bg-[#c084fc]/15 blur-3xl pointer-events-none" />
               <div className="absolute -bottom-16 -left-12 w-56 h-56 rounded-full bg-[#ffe600]/10 blur-3xl pointer-events-none" />
 
@@ -1330,10 +1344,11 @@ export function PopBoxProject() {
                     </span>
                   </div>
                   <div className="w-fit mx-auto rounded-lg overflow-hidden border border-white/25 bg-white/10">
-                    <img
+                    <OptimizedImage
                       src={POPBOX_MEDIA.dailyFront}
                       alt="PopBox Daily 正面玩法概念图"
-                      loading="lazy"
+                      placeholderTone="dark"
+                      sizes="(max-width: 640px) 46vw, 320px"
                       className="w-auto max-h-[240px] sm:max-h-[340px] object-contain mx-auto block"
                     />
                   </div>
@@ -1350,10 +1365,11 @@ export function PopBoxProject() {
                     </span>
                   </div>
                   <div className="w-fit mx-auto rounded-lg overflow-hidden border border-white/25 bg-white/10">
-                    <img
+                    <OptimizedImage
                       src={POPBOX_MEDIA.dailyBack}
                       alt="PopBox Daily 反面故事续页概念图"
-                      loading="lazy"
+                      placeholderTone="dark"
+                      sizes="(max-width: 640px) 46vw, 320px"
                       className="w-auto max-h-[240px] sm:max-h-[340px] object-contain mx-auto block"
                     />
                   </div>
@@ -1362,14 +1378,14 @@ export function PopBoxProject() {
                   </p>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* ═════════════════════════════════════════════════════════════
             05 · 设计迭代 / Design Iteration
            ═════════════════════════════════════════════════════════════ */}
-        <section className="mb-16 sm:mb-20 pt-10 border-t-2 border-[#161719] space-y-10">
+        <section id="iteration" className="mb-16 sm:mb-20 pt-10 border-t-2 border-[#161719] space-y-10 scroll-mt-20">
           <div className="space-y-3 max-w-4xl">
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#161719] text-[#ccff00] border-2 border-[#161719] shadow-[3px_3px_0px_#ccff00] text-xs font-mono font-black">
               05 · 设计迭代 / Design Iteration
@@ -1380,7 +1396,7 @@ export function PopBoxProject() {
           </div>
 
           {/* V1 -> 迭代依据 -> V2 Progression */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* V1 */}
             <div className="lg:col-span-4 p-6 rounded-2xl bg-white border-2 border-dashed border-[#161719] flex flex-col justify-between gap-4">
               <div className="space-y-3">
@@ -1434,10 +1450,10 @@ export function PopBoxProject() {
                 最终实体原型 · 即时互动价值
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Side-by-Side Equal-Height Media: Real Interaction Video & CoreS3 UI Flow */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             {POPBOX_MEDIA.coreS3InteractionVideoUrl && (
               <div className="h-full p-4 rounded-2xl bg-white border-2 border-[#161719] shadow-[6px_6px_0px_#161719] flex flex-col justify-between gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 min-h-[28px]">
@@ -1480,10 +1496,11 @@ export function PopBoxProject() {
                   onClick={() => setIsFlowZoomed(true)}
                   className="w-full aspect-video rounded-xl overflow-hidden border-2 border-[#161719] bg-[#fff8e8] cursor-zoom-in group flex items-center justify-center p-2"
                 >
-                  <img
+                  <OptimizedImage
                     src={POPBOX_MEDIA.interactionFlowShot}
                     alt="M5Stack CoreS3 实体端 UI 交互图"
-                    loading="lazy"
+                    placeholderTone="warm"
+                    sizes="(max-width: 1024px) 92vw, 520px"
                     className="w-full h-full object-contain block transition-transform duration-300 group-hover:scale-[1.015]"
                   />
                 </div>
@@ -1492,9 +1509,10 @@ export function PopBoxProject() {
                 </p>
               </div>
             )}
-          </div>
+          </Reveal>
 
           {/* 实体端交互流程：五步动态交互演示模块（完整保留动画、分支、状态与烟花效果） */}
+          <Reveal className="overflow-visible">
           <aside
             onMouseEnter={() => setIsStepPaused(true)}
             onMouseLeave={() => setIsStepPaused(false)}
@@ -2010,12 +2028,13 @@ export function PopBoxProject() {
               </div>
             </div>
           </aside>
+          </Reveal>
         </section>
 
         {/* ═════════════════════════════════════════════════════════════
             06 · 技术实现 / Implementation + 个人贡献 / My Role
            ═════════════════════════════════════════════════════════════ */}
-        <section className="mb-16 sm:mb-20 pt-10 border-t-2 border-[#161719] space-y-12">
+        <section id="implementation" className="mb-16 sm:mb-20 pt-10 border-t-2 border-[#161719] space-y-12 scroll-mt-20">
           <div className="space-y-3 max-w-4xl">
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#67e8f9] border-2 border-[#161719] shadow-[3px_3px_0px_#161719] text-xs font-mono font-black">
               06 · 技术实现 / Implementation
@@ -2029,7 +2048,7 @@ export function PopBoxProject() {
           </div>
 
           {/* Two Core Technical Explanations */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Reveal className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl bg-white border-2 border-[#161719] shadow-[5px_5px_0px_#161719] space-y-3">
               <div className="flex items-center gap-2">
                 <span className="w-8 h-8 rounded-lg bg-[#ffe600] border-2 border-[#161719] flex items-center justify-center shrink-0">
@@ -2057,10 +2076,10 @@ export function PopBoxProject() {
                 对话历史与照片记忆按角色分别保存。照片经多模态模型提取客观描述、角色感想与感受标签；单角色对话时将角色档案、近期对话和近期照片记忆共同注入模型上下文。
               </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* Concise System Mechanism Diagram */}
-          <div className="rounded-3xl border-2 border-[#161719] bg-[#161719] text-white p-5 sm:p-7 shadow-[8px_8px_0px_#ffe600] space-y-6">
+          <Reveal className="rounded-3xl border-2 border-[#161719] bg-[#161719] text-white p-5 sm:p-7 shadow-[8px_8px_0px_#ffe600] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-dashed border-white/20">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-0.5 bg-[#ccff00] text-[#161719] text-[10px] font-mono font-black rounded-sm">
@@ -2138,7 +2157,7 @@ export function PopBoxProject() {
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* 个人贡献 / My Role (No collaboration prompt box) */}
           <div className="pt-4 space-y-6">
@@ -2151,7 +2170,7 @@ export function PopBoxProject() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Reveal className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="p-6 rounded-2xl bg-white border-2 border-[#161719] shadow-[5px_5px_0px_#161719] space-y-2.5">
                 <div className="text-xs font-mono font-black px-2 py-0.5 bg-[#ffe600] border border-[#161719] inline-block">
                   Product & Interaction｜产品与交互设计
@@ -2178,14 +2197,14 @@ export function PopBoxProject() {
                   使用 PlatformIO 与 VS Code，在 M5Stack CoreS3 上完成单角色语音对话的基础 API 接入与联调。
                 </p>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* ═════════════════════════════════════════════════════════════
             07 · 产品反思 / Reflection (Restrained Editorial Typography)
            ═════════════════════════════════════════════════════════════ */}
-        <section className="pt-10 border-t-2 border-[#161719] space-y-10">
+        <section id="reflection" className="pt-10 border-t-2 border-[#161719] space-y-10 scroll-mt-20">
           <div className="space-y-3 max-w-4xl">
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-white border-2 border-[#161719] shadow-[3px_3px_0px_#161719] text-xs font-mono font-black">
               07 · 产品反思 / Reflection
@@ -2199,7 +2218,7 @@ export function PopBoxProject() {
           </div>
 
           {/* Three Open Product Validation Questions (Clean Editorial Ledger, No Fake Charts) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 border-y-2 border-dashed border-[#161719]/20 divide-y md:divide-y-0 md:divide-x divide-dashed divide-[#161719]/20">
+          <Reveal className="grid grid-cols-1 md:grid-cols-3 border-y-2 border-dashed border-[#161719]/20 divide-y md:divide-y-0 md:divide-x divide-dashed divide-[#161719]/20">
             <article className="py-6 md:px-6 first:md:pl-0 space-y-2.5">
               <div className="font-mono text-xs font-black text-[#161719] flex items-center gap-2">
                 <span className="px-1.5 py-0.5 bg-[#ffe600] border border-[#161719]">01</span>
@@ -2229,7 +2248,7 @@ export function PopBoxProject() {
                 在真实体验后结合明确的硬件配置与价格验证购买意愿，并评估不同使用频率下的积分与订阅方案。
               </p>
             </article>
-          </div>
+          </Reveal>
 
           {/* 后续设计方向 / What's Next */}
           <div className="pt-2 space-y-5">
@@ -2242,7 +2261,7 @@ export function PopBoxProject() {
               </span>
             </div>
 
-            <div className="space-y-4">
+            <Reveal className="space-y-4">
               {[
                 {
                   num: "01",
@@ -2280,7 +2299,7 @@ export function PopBoxProject() {
                   </p>
                 </div>
               ))}
-            </div>
+            </Reveal>
           </div>
         </section>
       </div>
@@ -2355,9 +2374,13 @@ export function PopBoxProject() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="max-h-full max-w-full rounded-2xl overflow-hidden border-[3px] border-[#161719] bg-[#fff8e8] shadow-[10px_10px_0px_#ffe600]">
-              <img
+              <OptimizedImage
                 src={POPBOX_MEDIA.interactionFlowShot}
                 alt="M5Stack CoreS3 实体端 UI 交互图"
+                priority
+                disableLoadFade
+                placeholderTone="warm"
+                sizes="(max-width: 1024px) 95vw, 1100px"
                 className="max-h-[80vh] w-auto object-contain block"
               />
             </div>

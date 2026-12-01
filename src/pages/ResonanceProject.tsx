@@ -2,6 +2,19 @@ import { publicAssetUrl } from "../lib/assets";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Expand, X } from "lucide-react";
 import { Link } from "react-router-dom";
+import { OptimizedImage } from "../components/OptimizedImage";
+import { Reveal } from "../components/Reveal";
+import {
+  ProjectNavItem,
+  ProjectStickyNav,
+  PROJECT_NAV_THEMES,
+} from "../components/ProjectStickyNav";
+
+const RESONANCE_NAV_ITEMS: ProjectNavItem[] = [
+  { id: "hero", label: "01 概览" },
+  { id: "interaction", label: "02 交互体验" },
+  { id: "architecture", label: "03 系统实现" },
+];
 
 const RESONANCE_MEDIA = {
   mainWorkspace: publicAssetUrl("assets/aistudio/2_218f39fc.png"),
@@ -75,41 +88,17 @@ export function ResonanceProject() {
 
   return (
     <div className="w-full min-h-screen flex flex-col bg-[#F7F4EC] text-[#3B2014] selection:bg-[#D33A2C]/15 selection:text-[#3B2014] overflow-x-clip">
-      {/* Top Quiet Editorial Navigation */}
-      <header className="w-full border-b border-[#3B2014]/12 bg-[#F7F4EC]/92 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-6">
-          <Link
-            to="/#work-resonance"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#6B4E3D] hover:text-[#D33A2C] transition-colors whitespace-nowrap shrink-0"
-          >
-            <ArrowLeft size={15} />
-            <span>返回精选作品列表</span>
-          </Link>
-
-          <nav
-            aria-label="页面章节导览"
-            className="hidden sm:flex items-center gap-6 text-xs font-medium text-[#7C5E4D]"
-          >
-            <a href="#hero" className="hover:text-[#3B2014] transition-colors whitespace-nowrap shrink-0">
-              01 概览
-            </a>
-            <a href="#interaction" className="hover:text-[#3B2014] transition-colors whitespace-nowrap shrink-0">
-              02 交互体验
-            </a>
-            <a href="#architecture" className="hover:text-[#3B2014] transition-colors whitespace-nowrap shrink-0">
-              03 系统实现
-            </a>
-          </nav>
-
-          <span className="text-xs font-mono tabular-nums text-[#8A7263] whitespace-nowrap shrink-0">
-            2026.03—2026.06
-          </span>
-        </div>
-      </header>
+      {/* Top Sticky Anchor Navigation */}
+      <ProjectStickyNav
+        backTo="/#work-resonance"
+        maxWidthClass="max-w-5xl"
+        items={RESONANCE_NAV_ITEMS}
+        theme={PROJECT_NAV_THEMES.resonance}
+      />
 
       <main className="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 pb-16 sm:pb-20">
         {/* ==================== 01｜HERO ==================== */}
-        <section id="hero" className="pt-10 sm:pt-14 pb-14 sm:pb-16 border-b border-[#3B2014]/12 scroll-mt-16">
+        <section id="hero" className="pt-10 sm:pt-14 pb-14 sm:pb-16 border-b border-[#3B2014]/12 scroll-mt-20">
           <div className="max-w-3xl space-y-5">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#7C5E4D] font-medium">
               <span className="font-display font-bold tracking-tight text-[#3B2014]">
@@ -163,9 +152,12 @@ export function ResonanceProject() {
               className="group relative block w-full border border-[#3B2014]/15 bg-[#FAF7F0] p-2 sm:p-3 transition-colors duration-200 hover:border-[#3B2014]/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D33A2C] cursor-zoom-in"
               aria-label="放大查看 Resonance 系统主界面"
             >
-              <img
+              <OptimizedImage
                 src={RESONANCE_MEDIA.mainWorkspace}
                 alt="Resonance 系统主界面：左侧尺寸参数滑杆、中央 Three.js 三维桌子模型、右侧 Design Notes 自然语言交互与底部实时报价栏"
+                priority
+                sizes="(max-width: 1024px) 94vw, 960px"
+                placeholderTone="warm"
                 className="w-full h-auto aspect-[1280/595] object-contain mx-auto"
               />
               <span className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1.5 px-3 py-1 bg-[#F7F4EC]/95 text-[#3B2014] border border-[#3B2014]/20 text-[11px] font-medium">
@@ -181,7 +173,7 @@ export function ResonanceProject() {
         </section>
 
         {/* ==================== 02｜交互体验 ==================== */}
-        <section id="interaction" className="py-14 sm:py-16 border-b border-[#3B2014]/12 scroll-mt-16">
+        <section id="interaction" className="py-14 sm:py-16 border-b border-[#3B2014]/12 scroll-mt-20">
           <div className="max-w-3xl mb-10 space-y-4">
             <p className="text-xs font-mono tracking-[0.12em] text-[#D33A2C] font-semibold">
               02 / INTERACTION EXPERIENCE
@@ -197,44 +189,49 @@ export function ResonanceProject() {
           {/* Left-Right Split: Manual Sliders vs Natural Language */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
             {/* Left: 手动调节 */}
-            <article className="space-y-3.5">
-              <div className="flex items-baseline justify-between gap-3 border-b border-[#3B2014]/12 pb-2.5">
-                <h3 className="text-lg sm:text-xl font-editorial-cn font-bold text-[#3B2014]">
-                  手动调节
-                </h3>
-                <span className="text-xs text-[#8A7263]">底座 · 框架 · 桌腿</span>
-              </div>
-              <p className="text-sm text-[#593E31] leading-relaxed">
-                在左侧底座、框架与桌腿分页中直接拖动滑杆，精确设定长宽高尺寸，并同步刷新三维桌子模型与参考工期。
-              </p>
+            <Reveal delayMs={0}>
+              <article className="space-y-3.5">
+                <div className="flex items-baseline justify-between gap-3 border-b border-[#3B2014]/12 pb-2.5">
+                  <h3 className="text-lg sm:text-xl font-editorial-cn font-bold text-[#3B2014]">
+                    手动调节
+                  </h3>
+                  <span className="text-xs text-[#8A7263]">底座 · 框架 · 桌腿</span>
+                </div>
+                <p className="text-sm text-[#593E31] leading-relaxed">
+                  在左侧底座、框架与桌腿分页中直接拖动滑杆，精确设定长宽高尺寸，并同步刷新三维桌子模型与参考工期。
+                </p>
 
-              <button
-                type="button"
-                onClick={() =>
-                  setZoomTarget({
-                    src: RESONANCE_MEDIA.manualSliders,
-                    alt: "Resonance 手动调节界面截图：参数滑杆设置长 140cm、宽 65cm、高 73cm，并同步展示三维长桌模型",
-                    title: "手动调节 · 参数滑杆与三维桌子预览",
-                    subtitle: "02 交互体验 · 140 × 65 × 73 cm 参数同步视图",
-                  })
-                }
-                className="group relative block w-full border border-[#3B2014]/15 bg-[#FAF7F0] p-2 transition-colors duration-200 hover:border-[#3B2014]/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D33A2C] cursor-zoom-in"
-                aria-label="放大查看手动调节截图"
-              >
-                <img
-                  src={RESONANCE_MEDIA.manualSliders}
-                  alt="Resonance 手动调节界面截图：参数滑杆设置长 140cm、宽 65cm、高 73cm，并同步展示三维长桌模型"
-                  className="w-full h-auto aspect-[1280/598] object-contain mx-auto"
-                />
-                <span className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1 px-2.5 py-1 bg-[#F7F4EC]/95 text-[#3B2014] border border-[#3B2014]/20 text-[11px] font-medium">
-                  <Expand size={10} className="text-[#D33A2C]" />
-                  <span>放大</span>
-                </span>
-              </button>
-            </article>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setZoomTarget({
+                      src: RESONANCE_MEDIA.manualSliders,
+                      alt: "Resonance 手动调节界面截图：参数滑杆设置长 140cm、宽 65cm、高 73cm，并同步展示三维长桌模型",
+                      title: "手动调节 · 参数滑杆与三维桌子预览",
+                      subtitle: "02 交互体验 · 140 × 65 × 73 cm 参数同步视图",
+                    })
+                  }
+                  className="group relative block w-full border border-[#3B2014]/15 bg-[#FAF7F0] p-2 transition-colors duration-200 hover:border-[#3B2014]/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D33A2C] cursor-zoom-in"
+                  aria-label="放大查看手动调节截图"
+                >
+                  <OptimizedImage
+                    src={RESONANCE_MEDIA.manualSliders}
+                    alt="Resonance 手动调节界面截图：参数滑杆设置长 140cm、宽 65cm、高 73cm，并同步展示三维长桌模型"
+                    sizes="(max-width: 1024px) 92vw, 480px"
+                    placeholderTone="warm"
+                    className="w-full h-auto aspect-[1280/598] object-contain mx-auto"
+                  />
+                  <span className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1 px-2.5 py-1 bg-[#F7F4EC]/95 text-[#3B2014] border border-[#3B2014]/20 text-[11px] font-medium">
+                    <Expand size={10} className="text-[#D33A2C]" />
+                    <span>放大</span>
+                  </span>
+                </button>
+              </article>
+            </Reveal>
 
             {/* Right: 自然语言调整 */}
-            <article className="space-y-3.5">
+            <Reveal delayMs={65}>
+              <article className="space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3B2014]/12 pb-2.5">
                 <h3 className="text-lg sm:text-xl font-editorial-cn font-bold text-[#3B2014]">
                   自然语言调整
@@ -275,9 +272,11 @@ export function ResonanceProject() {
                 className="group relative block w-full border border-[#3B2014]/15 bg-[#FAF7F0] p-2 transition-colors duration-200 hover:border-[#3B2014]/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D33A2C] cursor-zoom-in"
                 aria-label={`放大查看${activeNlImage.title}`}
               >
-                <img
+                <OptimizedImage
                   src={activeNlImage.src}
                   alt={activeNlImage.alt}
+                  sizes="(max-width: 1024px) 92vw, 480px"
+                  placeholderTone="warm"
                   className="w-full h-auto aspect-[1280/598] object-contain mx-auto"
                 />
                 <span className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1 px-2.5 py-1 bg-[#F7F4EC]/95 text-[#3B2014] border border-[#3B2014]/20 text-[11px] font-medium">
@@ -285,13 +284,15 @@ export function ResonanceProject() {
                   <span>放大</span>
                 </span>
               </button>
-            </article>
+              </article>
+            </Reveal>
           </div>
 
           {/* Below Split: Quote & Structural Feedback + Interactive Demo Video */}
           <div className="mt-12 pt-10 border-t border-[#3B2014]/12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Quote Summary Screenshot */}
-            <article className="lg:col-span-6 space-y-3.5">
+            <Reveal delayMs={0} className="lg:col-span-6">
+              <article className="space-y-3.5">
               <div className="flex items-baseline justify-between gap-3 border-b border-[#3B2014]/12 pb-2.5">
                 <h3 className="text-lg font-editorial-cn font-bold text-[#3B2014]">
                   报价与结构反馈
@@ -315,9 +316,11 @@ export function ResonanceProject() {
                 className="group relative block w-full border border-[#3B2014]/15 bg-[#FAF7F0] p-2 transition-colors duration-200 hover:border-[#3B2014]/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D33A2C] cursor-zoom-in"
                 aria-label="放大查看报价与结构反馈截图"
               >
-                <img
+                <OptimizedImage
                   src={RESONANCE_MEDIA.quoteSummary}
                   alt="Resonance Quote Summary 报价与结构反馈界面：展示稳定评分 93、结构等级高、桌面偏大提示及分项成本估算"
+                  sizes="(max-width: 1024px) 92vw, 480px"
+                  placeholderTone="warm"
                   className="w-full h-auto aspect-[1280/598] object-contain mx-auto"
                 />
                 <span className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1 px-2.5 py-1 bg-[#F7F4EC]/95 text-[#3B2014] border border-[#3B2014]/20 text-[11px] font-medium">
@@ -325,38 +328,41 @@ export function ResonanceProject() {
                   <span>放大</span>
                 </span>
               </button>
-            </article>
+              </article>
+            </Reveal>
 
             {/* Real Interaction Video */}
-            <article className="lg:col-span-6 space-y-3.5">
-              <div className="flex items-baseline justify-between gap-3 border-b border-[#3B2014]/12 pb-2.5">
-                <h3 className="text-lg font-editorial-cn font-bold text-[#3B2014]">
-                  实机操作演示视频
-                </h3>
-                <span className="text-xs text-[#D33A2C]">实机操作录像</span>
-              </div>
-              <p className="text-sm text-[#593E31] leading-relaxed">
-                完整记录滑杆调参、自然语言修改参数、方案预览切换与报价反馈的真实运行过程。
-              </p>
+            <Reveal delayMs={65} className="lg:col-span-6">
+              <article className="space-y-3.5">
+                <div className="flex items-baseline justify-between gap-3 border-b border-[#3B2014]/12 pb-2.5">
+                  <h3 className="text-lg font-editorial-cn font-bold text-[#3B2014]">
+                    实机操作演示视频
+                  </h3>
+                  <span className="text-xs text-[#D33A2C]">实机操作录像</span>
+                </div>
+                <p className="text-sm text-[#593E31] leading-relaxed">
+                  完整记录滑杆调参、自然语言修改参数、方案预览切换与报价反馈的真实运行过程。
+                </p>
 
-              <div className="border border-[#3B2014]/15 bg-[#FAF7F0] p-2">
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={RESONANCE_MEDIA.manualSliders}
-                  className="w-full h-auto aspect-[1280/598] object-contain bg-[#F7F4EC] block"
-                >
-                  <source src={RESONANCE_MEDIA.demoVideo} type="video/mp4" />
-                  您的浏览器暂不支持内嵌视频播放。
-                </video>
-              </div>
-            </article>
+                <div className="border border-[#3B2014]/15 bg-[#FAF7F0] p-2">
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={RESONANCE_MEDIA.manualSliders}
+                    className="w-full h-auto aspect-[1280/598] object-contain bg-[#F7F4EC] block"
+                  >
+                    <source src={RESONANCE_MEDIA.demoVideo} type="video/mp4" />
+                    您的浏览器暂不支持内嵌视频播放。
+                  </video>
+                </div>
+              </article>
+            </Reveal>
           </div>
         </section>
 
         {/* ==================== 03｜系统实现 ==================== */}
-        <section id="architecture" className="pt-14 sm:pt-16 scroll-mt-16">
+        <section id="architecture" className="pt-14 sm:pt-16 scroll-mt-20">
           <div className="max-w-3xl mb-10 space-y-4">
             <p className="text-xs font-mono tracking-[0.12em] text-[#D33A2C] font-semibold">
               03 / SYSTEM ARCHITECTURE
@@ -370,34 +376,36 @@ export function ResonanceProject() {
           </div>
 
           {/* Concise Architecture Flow Strip */}
-          <div className="border border-[#3B2014]/18 bg-[#FAF7F0] p-5 sm:p-7">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4">
-              {SYSTEM_FLOW.map((node, index) => (
-                <div
-                  key={node.step}
-                  className={`relative space-y-2 ${
-                    index < SYSTEM_FLOW.length - 1
-                      ? "lg:pr-5 lg:border-r lg:border-[#3B2014]/14"
-                      : ""
-                  }`}
-                >
-                  <span className="text-xs font-mono font-bold text-[#D33A2C] tabular-nums block">
-                    {node.step}
-                  </span>
-                  <h3 className="text-base font-editorial-cn font-bold text-[#3B2014]">
-                    {node.title}
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-[#6B4E3D] leading-relaxed">
-                    {node.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
+          <Reveal>
+            <div className="border border-[#3B2014]/18 bg-[#FAF7F0] p-5 sm:p-7">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4">
+                {SYSTEM_FLOW.map((node, index) => (
+                  <div
+                    key={node.step}
+                    className={`relative space-y-2 ${
+                      index < SYSTEM_FLOW.length - 1
+                        ? "lg:pr-5 lg:border-r lg:border-[#3B2014]/14"
+                        : ""
+                    }`}
+                  >
+                    <span className="text-xs font-mono font-bold text-[#D33A2C] tabular-nums block">
+                      {node.step}
+                    </span>
+                    <h3 className="text-base font-editorial-cn font-bold text-[#3B2014]">
+                      {node.title}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-[#6B4E3D] leading-relaxed">
+                      {node.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
 
-            <div className="mt-6 pt-4 border-t border-[#3B2014]/12 text-xs text-[#7C5E4D] leading-relaxed">
-              系统说明：基础 Grasshopper 参数化桌子模型由课程教师提供；Web 端基于该模型完成自然语言交互、三维联动预览，以及依预设规则生成的参考报价与结构提示。
+              <div className="mt-6 pt-4 border-t border-[#3B2014]/12 text-xs text-[#7C5E4D] leading-relaxed">
+                系统说明：基础 Grasshopper 参数化桌子模型由课程教师提供；Web 端基于该模型完成自然语言交互、三维联动预览，以及依预设规则生成的参考报价与结构提示。
+              </div>
             </div>
-          </div>
+          </Reveal>
         </section>
       </main>
 
@@ -457,9 +465,12 @@ export function ResonanceProject() {
             </div>
 
             <div className="border border-[#3B2014]/15 bg-[#FAF7F0] p-2 sm:p-3 flex items-center justify-center">
-              <img
+              <OptimizedImage
                 src={zoomTarget.src}
                 alt={zoomTarget.alt}
+                priority
+                sizes="(max-width: 1024px) 95vw, 1400px"
+                placeholderTone="warm"
                 className="w-auto max-w-full max-h-[80vh] h-auto object-contain"
               />
             </div>
