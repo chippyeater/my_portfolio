@@ -26,7 +26,7 @@ const LOGICWEAVER_NAV_ITEMS: ProjectNavItem[] = [
   { id: "user-problem", label: "01 用户场景" },
   { id: "competitive", label: "02 竞品分析" },
   { id: "concept", label: "03 信息架构" },
-  { id: "interaction", label: "04 交互设计" },
+  { id: "interaction", label: "04 人机协同" },
   { id: "mvp", label: "05 MVP 范围" },
   { id: "prototype", label: "06 原型迭代" },
   { id: "role", label: "07 个人贡献" },
@@ -220,51 +220,13 @@ const COMPETITIVE_MATRIX = [
   },
 ] as const;
 
-const INFO_MODEL_OBJECTS = [
-  {
-    id: "material",
-    name: "案件材料",
-    definition: "原始合同、沟通记录、流水及陈述，为信息提供出处",
-    tone: "text-[#EDF0F2]",
-  },
-  {
-    id: "infounit",
-    name: "InfoUnit",
-    definition: "基于案件主题的最小可独立操作、引用的信息单位",
-    tone: "text-[#A8D56C]",
-  },
-  {
-    id: "relation",
-    name: "Relation",
-    definition: "表达信息之间的支持、冲突、时序及关联关系",
-    tone: "text-[#A8D56C]",
-  },
-  {
-    id: "issue",
-    name: "Issue",
-    definition: "组织当前调查目标及相关信息",
-    tone: "text-[#EDF0F2]",
-  },
-  {
-    id: "hypothesis",
-    name: "Hypothesis",
-    definition: "保存需要检验的命题",
-    tone: "text-[#A79AF4]",
-  },
-  {
-    id: "gap",
-    name: "Evidence Gap",
-    definition: "标记仍需取得的关键材料或核验条件",
-    tone: "text-[#E5A85F]",
-  },
-] as const;
-
 interface IaNodeSpec {
   id: string;
   label: string;
   sublabel: string;
   tone: "green" | "purple" | "amber" | "neutral";
   roleNote: string;
+  example: string;
 }
 
 const IA_NODES: IaNodeSpec[] = [
@@ -274,20 +236,23 @@ const IA_NODES: IaNodeSpec[] = [
     sublabel: "原始合同 · 沟通记录 · 流水 · 陈述",
     tone: "neutral",
     roleNote: "原始合同、沟通记录、流水及陈述，为信息提供出处与原文位置定位。",
+    example: "接租相关记录与双方陈述",
   },
   {
     id: "infounit",
     label: "InfoUnit / 信息单元",
     sublabel: "基于案件主题的最小可独立操作、引用的信息单位",
     tone: "green",
-    roleNote: "保留原文溯源定位；当事人的主张本身也可以作为有来源的信息记录，再结合证据核验。",
+    roleNote: "基于案件主题的最小可独立操作、引用的信息单位，保留来源定位与核验状态；当事人的主张本身也可以作为有来源的信息记录，再结合证据核验。",
+    example: "找到接租者、接租者入住、另签合同分别形成信息单元",
   },
   {
     id: "relation",
     label: "Relation / 信息关系",
     sublabel: "支持 · 冲突 · 时序 · 关联",
     tone: "green",
-    roleNote: "表达信息之间的支持、冲突、时序及关联关系，在画布与三种推理视图间共享同步。",
+    roleNote: "表达信息之间的支持、冲突、时序及关联关系，在高保真交互方案中由画布与三种任务视图共享。",
+    example: "比较入住时间与所主张的空置期间",
   },
   {
     id: "issue",
@@ -295,6 +260,7 @@ const IA_NODES: IaNodeSpec[] = [
     sublabel: "组织当前调查目标及相关信息",
     tone: "neutral",
     roleNote: "锚定当前调查目标，组织相关 InfoUnit、待检验命题与证据缺口。",
+    example: "房屋空置是否造成实际损失？",
   },
   {
     id: "hypothesis",
@@ -302,6 +268,7 @@ const IA_NODES: IaNodeSpec[] = [
     sublabel: "保存需要检验的命题",
     tone: "purple",
     roleNote: "保存需要检验的命题，其是否成立须结合支持、反证与缺失材料进行核验。",
+    example: "相关空置期间未造成实际损失",
   },
   {
     id: "gap",
@@ -309,6 +276,7 @@ const IA_NODES: IaNodeSpec[] = [
     sublabel: "标记仍需取得的关键材料或核验条件",
     tone: "amber",
     roleNote: "标记当前论证链中仍需取得的关键材料或核验条件，指引下一步调查。",
+    example: "缺少能够说明实际租赁收入或损失的材料",
   },
 ];
 
@@ -317,36 +285,36 @@ const WORKSPACE_ANNOTATIONS = [
     num: "01",
     area: "顶部导航区",
     description: "切换当前调查的争议问题，并查看当前调查状态。",
-    posClass: "left-[56%] top-[4.2%]",
-    lineClass: "right-full top-1/2 -translate-y-1/2 w-4 sm:w-6 h-px",
+    rectClass: "left-[18%] top-[0.5%] w-[81.5%] h-[6%]",
+    badgeClass: "left-3 top-full mt-2",
   },
   {
     num: "02",
     area: "案件材料区",
     description: "搜索、浏览和上传案件原始材料，为信息提取与证据核验提供来源。",
-    posClass: "left-[9%] top-[73.5%]",
-    lineClass: "bottom-full left-1/2 -translate-x-1/2 w-px h-3 sm:h-4",
+    rectClass: "left-[0.5%] top-[7%] w-[17%] h-[92%]",
+    badgeClass: "left-3 top-3",
   },
   {
     num: "03",
     area: "自由推理画布",
     description: "在同一空间中组织 InfoUnit、信息关系与待验证判断，查看案件事实之间的联系及 AI 调查结果。",
-    posClass: "left-[61%] top-[27%]",
-    lineClass: "right-full top-1/2 -translate-y-1/2 w-4 sm:w-6 h-px",
+    rectClass: "left-[18%] top-[7%] w-[58%] h-[92%]",
+    badgeClass: "right-3 top-3",
   },
   {
     num: "04",
     area: "信息节点详情卡",
     description: "查看单条信息的结构化字段、案件角色、陈述类型及原文引文，支持定位来源并核验。",
-    posClass: "left-[49.5%] top-[74%]",
-    lineClass: "right-full top-1/2 -translate-y-1/2 w-3 sm:w-5 h-px",
+    rectClass: "left-[21%] top-[46%] w-[26.5%] h-[45%]",
+    badgeClass: "left-3 top-3",
   },
   {
     num: "05",
     area: "右侧详情与 Agent 调查面板",
     description: "在对象详情与 Agent 调查之间切换；查看对象信息、调查结论、证据缺口、假设状态、工具调用及变更记录，并可撤销本轮更新。",
-    posClass: "left-[73.5%] top-[18%]",
-    lineClass: "left-full top-1/2 -translate-y-1/2 w-3 sm:w-5 h-px",
+    rectClass: "left-[76.5%] top-[7%] w-[23%] h-[92%]",
+    badgeClass: "right-3 top-3",
   },
 ] as const;
 
@@ -358,26 +326,26 @@ const COLLAB_WORKFLOW_STAGES = [
     tone: "text-[#EDF0F2]",
   },
   {
-    stage: "02 整理信息",
+    stage: "02 组织信息",
     userTask: "阅读、筛选、核对并在画布组织信息",
     aiSupport: "提取 InfoUnit、建立来源定位及候选关系",
     tone: "text-[#A8D56C]",
   },
   {
-    stage: "03 推进分析",
+    stage: "03 提出调查目标",
     userTask: "围绕争议问题提出调查目标",
     aiSupport: "检索证据，提出候选关联、冲突及证据缺口",
     tone: "text-[#A79AF4]",
   },
   {
-    stage: "04 检查与修正",
-    userTask: "查看论证依据，修改信息、关系或判断",
+    stage: "04 生成调查结果",
+    userTask: "查看 Agent 的结构化提案与依据",
     aiSupport: "将调查结果写入工作区，保留来源与变更记录",
     tone: "text-[#E5A85F]",
   },
   {
-    stage: "05 继续调查",
-    userTask: "基于当前分析提出下一轮问题",
+    stage: "05 核验与继续调查",
+    userTask: "检查来源、修正或撤销本轮变更，再提出下一轮问题",
     aiSupport: "读取更新后的工作区继续分析",
     tone: "text-[#A8D56C]",
   },
@@ -389,8 +357,35 @@ type ConflictStatus = "pending" | "staged" | "rejected" | "confirmed";
 type HypothesisCandidateStatus = "proposed" | "accepted" | "revised";
 
 export function LogicWeaverProject() {
-  const [selectedIaId, setSelectedIaId] = useState<string>("infounit");
+  const [selectedIaId, setSelectedIaId] = useState<string>("material");
+  const [iaPlaying, setIaPlaying] = useState(true);
+  const [iaReducedMotion, setIaReducedMotion] = useState(false);
+  const [iaVisible, setIaVisible] = useState(false);
+  const [iaHovered, setIaHovered] = useState(false);
+  const iaRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => { setIaReducedMotion(media.matches); if (media.matches) setIaPlaying(false); };
+    sync(); media.addEventListener("change", sync);
+    const observer = new IntersectionObserver(([entry]) => setIaVisible(entry.isIntersecting), { threshold: 0.25 });
+    if (iaRef.current) observer.observe(iaRef.current);
+    return () => { media.removeEventListener("change", sync); observer.disconnect(); };
+  }, []);
+  useEffect(() => {
+    if (!iaPlaying || iaReducedMotion || !iaVisible || iaHovered) return;
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      setSelectedIaId(current => IA_NODES[(IA_NODES.findIndex(node => node.id === current) + 1) % IA_NODES.length].id);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [iaPlaying, iaReducedMotion, iaVisible, iaHovered]);
+  const selectIa = (id: string) => { setSelectedIaId(id); setIaPlaying(false); };
   const [activeAnnotationNum, setActiveAnnotationNum] = useState<string | null>(null);
+  const workspaceImageRef = useRef<HTMLDivElement | null>(null);
+  const selectAnnotation = (num: string) => {
+    setActiveAnnotationNum(num);
+    workspaceImageRef.current?.querySelector<HTMLButtonElement>(`[data-region="${num}"]`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
+  };
   const [zoomLevel, setZoomLevel] = useState<ZoomLevel>(2);
   const [activeView, setActiveView] = useState<ReasoningViewId>("timeline");
   const [conflictStatus, setConflictStatus] = useState<ConflictStatus>("pending");
@@ -670,7 +665,7 @@ export function LogicWeaverProject() {
                       <p className="text-sm sm:text-[15px] text-[#A0AAB4] leading-relaxed">
                         {item.body}
                       </p>
-                      {item.quote && (
+                      {item.num === "03" && item.quote && (
                         <blockquote className="pl-3.5 border-l-2 border-white/25 space-y-1 py-0.5">
                           <div className="text-[11px] font-mono text-[#D4DAE2]">
                             {item.quote.speaker}
@@ -687,6 +682,10 @@ export function LogicWeaverProject() {
                   </article>
                 ))}
               </div>
+              <blockquote className="md:w-2/3 pl-3.5 border-l-2 border-[#A8D56C]/60 space-y-2">
+                <div className="text-xs font-mono text-[#A8D56C]">访谈原声 · 01 / 02 共同引用 · 小张（实习律师）</div>
+                <p className="text-sm text-[#EDF0F2]/90 leading-relaxed">{USER_PROBLEMS[1].quote.text}</p>
+              </blockquote>
             </Reveal>
 
             {/* 用户的推理行为与习惯 */}
@@ -704,7 +703,7 @@ export function LogicWeaverProject() {
                 {REASONING_HABITS.map((habit) => (
                   <div
                     key={habit.index}
-                    className="pt-3 border-t border-white/15 flex flex-col justify-between gap-3"
+                    className="flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-2">
                       <div className={`text-[11px] font-mono font-semibold ${habit.tone}`}>
@@ -717,7 +716,7 @@ export function LogicWeaverProject() {
                         {habit.detail}
                       </p>
                     </div>
-                    <div className="text-[11px] text-[#D4DAE2]/90 leading-relaxed pt-2 border-t border-white/8">
+                    <div className={`text-sm font-semibold leading-relaxed pt-2 ${habit.tone}`}>
                       {habit.implication}
                     </div>
                   </div>
@@ -894,13 +893,13 @@ export function LogicWeaverProject() {
                               {item.category}
                             </div>
                           </td>
-                          <td className="py-4 px-4 text-[#EDF0F2]/90 leading-relaxed">
+                          <td className={`py-4 px-4 leading-relaxed ${isLegal ? "text-[#A8D56C] font-bold bg-[#A8D56C]/[0.07]" : "text-[#EDF0F2]/90"}`}>
                             {item.positioning}
                           </td>
-                          <td className="py-4 px-4 text-[#A0AAB4] leading-relaxed">
+                          <td className={`py-4 px-4 leading-relaxed ${item.name === "Casefleet" || item.name === "Heptabase" ? "text-[#A8D56C] font-bold bg-[#A8D56C]/[0.07]" : "text-[#A0AAB4]"}`}>
                             {item.organization}
                           </td>
-                          <td className="py-4 px-4 text-[#A0AAB4] leading-relaxed">
+                          <td className={`py-4 px-4 leading-relaxed ${item.name === "iCourt Alpha" || item.name === "Miro" ? "text-[#A79AF4] font-bold bg-[#A79AF4]/[0.09]" : "text-[#A0AAB4]"}`}>
                             {item.aiCapability}
                           </td>
                           <td className="py-4 px-4 text-[#EDF0F2] font-medium leading-relaxed">
@@ -920,10 +919,10 @@ export function LogicWeaverProject() {
                 产品机会
               </div>
               <h3 className="text-xl sm:text-2xl font-editorial-cn font-bold text-[#090C11] leading-snug">
-                让画布成为人机共同推理的空间。
+                让画布成为人机共同推理的空间
               </h3>
               <p className="text-sm sm:text-[15px] text-[#1D2530] leading-relaxed pt-1">
-                用户通过自然语言、选择、排列和关联表达分析意图；AI 将检索结果、证据关系和待验证判断转化为可追溯、可编辑的信息结构。
+                <strong className="font-bold text-[#134222]">用户</strong>通过自然语言、选择、排列和关联表达分析意图；<br /><strong className="font-bold text-[#31237A]">AI</strong> 将检索结果、证据关系和待验证判断转化为可追溯、可编辑的信息结构。
               </p>
             </Reveal>
           </section>
@@ -933,43 +932,28 @@ export function LogicWeaverProject() {
           {/* ═════════════════════════════════════════════════════════════
               03 ｜ 产品结构与信息架构
              ═════════════════════════════════════════════════════════════ */}
-          <section id="concept" className="space-y-12 scroll-mt-20">
+          <section id="concept" ref={interactionRef} className="space-y-12 scroll-mt-20">
             <div className="max-w-3xl space-y-4">
               <div className="font-mono text-xs tracking-wider text-[#A8D56C]">
                 03 / CONCEPT & INFORMATION ARCHITECTURE
               </div>
               <h2 className="text-2xl sm:text-4xl font-editorial-cn font-bold text-[#EDF0F2] leading-tight">
-                将案件材料转化为可操作、可追溯的推理对象
+                产品结构和信息架构
               </h2>
               <p className="text-base sm:text-[17px] text-[#A0AAB4] leading-[1.75]">
-                原始材料经拆解形成 <span className="text-[#A8D56C] font-medium">InfoUnit</span>，保留来源定位；通过 <span className="text-[#A8D56C] font-medium">Relation</span> 建立事实关联，再围绕 <span className="text-[#EDF0F2] font-medium">Issue</span> 组织 <span className="text-[#A79AF4] font-medium">Hypothesis</span> 与 <span className="text-[#E5A85F] font-medium">Evidence Gap</span>。
+                <strong className="block font-bold text-[#EDF0F2] mb-2">将案件材料转化为可操作、可追溯的推理对象</strong>
+                信息模型定义可操作对象，自由画布承载共同工作空间，语义缩放控制信息粒度，任务视图根据推理目标组织信息。原始材料经拆解形成 <span className="text-[#A8D56C] font-medium">InfoUnit</span>，保留来源定位；通过 <span className="text-[#A8D56C] font-medium">Relation</span> 建立事实关联，再围绕 <span className="text-[#EDF0F2] font-medium">Issue</span> 组织 <span className="text-[#A79AF4] font-medium">Hypothesis</span> 与 <span className="text-[#E5A85F] font-medium">Evidence Gap</span>。
               </p>
             </div>
-
-            {/* 统一 6 对象定义矩阵 */}
-            <Reveal className="border-y border-white/12 divide-y divide-white/10">
-              {INFO_MODEL_OBJECTS.map((obj) => (
-                <div
-                  key={obj.id}
-                  className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
-                >
-                  <div className={`sm:col-span-3 font-mono text-xs sm:text-sm font-semibold ${obj.tone}`}>
-                    {obj.name}
-                  </div>
-                  <div className="sm:col-span-9 text-xs sm:text-sm text-[#EDF0F2]/88 leading-relaxed">
-                    {obj.definition}
-                  </div>
-                </div>
-              ))}
-            </Reveal>
 
             {/* InfoUnit 信息模型交互图 + 信息节点详情图 */}
             <Reveal delayMs={60} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left 8 cols: Interactive Information Architecture Diagram */}
-              <div className="lg:col-span-8 space-y-4">
+              <div ref={iaRef} className="lg:col-span-8 space-y-4" onMouseEnter={() => setIaHovered(true)} onMouseLeave={() => setIaHovered(false)} onFocusCapture={(event) => { if (!(event.target as HTMLElement).closest('[data-ia-playback]')) setIaPlaying(false); }}>
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/12 text-xs font-mono">
                   <span className="text-[#EDF0F2]">信息架构关系图</span>
-                  <span className="text-[#A0AAB4]">点击任意对象查看语义定位</span>
+                  <span className="text-[#A0AAB4]">依次浏览 · 点击节点查看定义与案例</span>
+                  <button type="button" data-ia-playback onClick={() => setIaPlaying(value => !value)} disabled={iaReducedMotion} aria-pressed={iaPlaying && !iaReducedMotion} className="min-h-11 px-3 rounded-lg border border-white/20 text-[#EDF0F2] focus-visible:outline-2 focus-visible:outline-[#A8D56C] disabled:opacity-60">{iaReducedMotion ? "已遵循减少动态效果设置" : iaPlaying ? "暂停轮播" : "继续轮播"}</button>
                 </div>
 
                 <div className="rounded-2xl lw-silver-frame lw-grid-sub p-4 sm:p-6 space-y-5">
@@ -977,7 +961,9 @@ export function LogicWeaverProject() {
                   <div className="grid grid-cols-1 sm:grid-cols-11 gap-3 items-center">
                     <button
                       type="button"
-                      onClick={() => setSelectedIaId("material")}
+                      onClick={() => selectIa("material")}
+                      aria-pressed={selectedIaId === "material"}
+                      aria-controls="ia-node-detail"
                       className={`sm:col-span-3 text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
                         selectedIaId === "material"
                           ? "bg-[#1D242D] border-[#EDF0F2]"
@@ -998,7 +984,9 @@ export function LogicWeaverProject() {
 
                     <button
                       type="button"
-                      onClick={() => setSelectedIaId("infounit")}
+                      onClick={() => selectIa("infounit")}
+                      aria-pressed={selectedIaId === "infounit"}
+                      aria-controls="ia-node-detail"
                       className={`sm:col-span-3 text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
                         selectedIaId === "infounit"
                           ? "bg-[#1D242D] border-[#A8D56C]"
@@ -1019,7 +1007,9 @@ export function LogicWeaverProject() {
 
                     <button
                       type="button"
-                      onClick={() => setSelectedIaId("relation")}
+                      onClick={() => selectIa("relation")}
+                      aria-pressed={selectedIaId === "relation"}
+                      aria-controls="ia-node-detail"
                       className={`sm:col-span-3 text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
                         selectedIaId === "relation"
                           ? "bg-[#1D242D] border-[#A8D56C]"
@@ -1044,7 +1034,9 @@ export function LogicWeaverProject() {
                   <div className="flex justify-center">
                     <button
                       type="button"
-                      onClick={() => setSelectedIaId("issue")}
+                      onClick={() => selectIa("issue")}
+                      aria-pressed={selectedIaId === "issue"}
+                      aria-controls="ia-node-detail"
                       className={`w-full sm:w-3/4 p-3.5 rounded-xl border text-center transition-colors cursor-pointer ${
                         selectedIaId === "issue"
                           ? "bg-[#1D242D] border-[#EDF0F2]"
@@ -1064,7 +1056,9 @@ export function LogicWeaverProject() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                     <button
                       type="button"
-                      onClick={() => setSelectedIaId("hypothesis")}
+                      onClick={() => selectIa("hypothesis")}
+                      aria-pressed={selectedIaId === "hypothesis"}
+                      aria-controls="ia-node-detail"
                       className={`text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
                         selectedIaId === "hypothesis"
                           ? "bg-[#1D242D] border-[#A79AF4]"
@@ -1081,7 +1075,9 @@ export function LogicWeaverProject() {
 
                     <button
                       type="button"
-                      onClick={() => setSelectedIaId("gap")}
+                      onClick={() => selectIa("gap")}
+                      aria-pressed={selectedIaId === "gap"}
+                      aria-controls="ia-node-detail"
                       className={`text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
                         selectedIaId === "gap"
                           ? "bg-[#1D242D] border-[#E5A85F]"
@@ -1098,7 +1094,7 @@ export function LogicWeaverProject() {
                   </div>
 
                   {/* Selected Node Inspector Strip */}
-                  <div className="pt-3.5 border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                  <div id="ia-node-detail" aria-live={iaPlaying ? "off" : "polite"} aria-atomic="true" className="pt-3.5 border-t border-white/12 space-y-3 text-sm min-h-[180px]">
                     <span
                       className={`font-mono font-semibold shrink-0 ${
                         selectedIaNode.tone === "green"
@@ -1112,9 +1108,8 @@ export function LogicWeaverProject() {
                     >
                       {selectedIaNode.label}
                     </span>
-                    <span className="text-[#A0AAB4] leading-relaxed">
-                      {selectedIaNode.roleNote}
-                    </span>
+                    <p className="text-[#A0AAB4] leading-relaxed">{selectedIaNode.roleNote}</p>
+                    <p className="text-[#EDF0F2] leading-relaxed"><span className="text-[#A8D56C] font-semibold">案例示意 · </span>{selectedIaNode.example}</p>
                   </div>
                 </div>
               </div>
@@ -1150,180 +1145,18 @@ export function LogicWeaverProject() {
                 </div>
               </div>
             </Reveal>
-          </section>
-
-          <div className="lw-silver-divider w-full" />
-
-          {/* ═════════════════════════════════════════════════════════════
-              04 ｜ 交互设计
-             ═════════════════════════════════════════════════════════════ */}
-          <section id="interaction" ref={interactionRef} className="space-y-14 scroll-mt-20">
-            <div className="max-w-3xl space-y-4">
-              <div className="font-mono text-xs tracking-wider text-[#A8D56C]">
-                04 / INTERACTION DESIGN
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-editorial-cn font-bold text-[#EDF0F2] leading-tight">
-                让界面适应用户当前的推理任务
-              </h2>
-              <p className="text-base sm:text-[17px] text-[#A0AAB4] leading-[1.75]">
-                围绕主工作台空间布局与五阶段人机协同流程，交互设计依次解决「如何浏览不同密度的信息」「如何按任务主动切换推理视图」以及「如何核验、修正与撤销 AI 更新」。
-              </p>
-            </div>
-
-            {/* 第一部分：主工作台｜功能区域标注 */}
-            <Reveal className="space-y-6 pt-6 border-t border-white/12">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div className="space-y-1">
-                  <div className="font-mono text-xs text-[#A8D56C]">
-                    第一部分 · 主工作台｜功能区域标注
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-display font-bold text-[#EDF0F2]">
-                    工作台结构与五区职责分工
-                  </h3>
-                </div>
-                <span className="text-xs text-[#A0AAB4]">
-                  基于高保真主界面设计稿标注（点击编号或列表可联动高亮）
-                </span>
-              </div>
-
-              <div className="rounded-2xl lw-silver-frame overflow-hidden bg-[#090C11]">
-                <div className="px-4 py-2.5 bg-[#0B0E14] border-b border-white/12 flex items-center justify-between text-[11px] font-mono text-[#A0AAB4]">
-                  <span className="text-[#EDF0F2]">主工作台功能区域标注（01—05）</span>
-                  <span>界面设计</span>
-                </div>
-                <div className="relative select-none">
-                  <OptimizedImage
-                    src={LOGICWEAVER_MEDIA.heroWorkspace}
-                    alt="LogicWeaver 主工作台功能区域标注图"
-                    placeholderTone="dark"
-                    sizes="(max-width: 1024px) 94vw, 1120px"
-                    className="w-full h-auto block object-contain"
-                  />
-
-                  {/* 5 Callout Pins + Leader Lines */}
-                  {WORKSPACE_ANNOTATIONS.map((pin) => {
-                    const isActive = activeAnnotationNum === pin.num;
-                    return (
-                      <button
-                        key={pin.num}
-                        type="button"
-                        onClick={() =>
-                          setActiveAnnotationNum((prev) =>
-                            prev === pin.num ? null : pin.num
-                          )
-                        }
-                        onMouseEnter={() => setActiveAnnotationNum(pin.num)}
-                        onMouseLeave={() => setActiveAnnotationNum(null)}
-                        aria-label={`标注 ${pin.num}：${pin.area}`}
-                        className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group ${pin.posClass}`}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={`absolute bg-[#A8D56C]/85 pointer-events-none transition-opacity ${pin.lineClass} ${
-                            isActive ? "opacity-100" : "opacity-80"
-                          }`}
-                        />
-                        <span
-                          className={`relative w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center font-mono text-[10px] sm:text-[11px] font-bold tabular-nums transition-all shadow-[0_2px_10px_rgba(0,0,0,0.85)] ${
-                            isActive
-                              ? "bg-[#A8D56C] text-[#090C11] scale-110 ring-2 ring-white"
-                              : "bg-[#090C11]/95 text-[#A8D56C] border border-[#A8D56C] group-hover:bg-[#A8D56C] group-hover:text-[#090C11]"
-                          }`}
-                        >
-                          {pin.num}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 5-row Annotation Specification Table */}
-              <div className="border-y border-white/12 divide-y divide-white/10">
-                {WORKSPACE_ANNOTATIONS.map((item) => {
-                  const isActive = activeAnnotationNum === item.num;
-                  return (
-                    <div
-                      key={item.num}
-                      onMouseEnter={() => setActiveAnnotationNum(item.num)}
-                      onMouseLeave={() => setActiveAnnotationNum(null)}
-                      className={`py-3.5 px-2 -mx-2 rounded-lg grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline transition-colors ${
-                        isActive ? "bg-white/[0.04]" : ""
-                      }`}
-                    >
-                      <div className="sm:col-span-4 flex items-center gap-2.5">
-                        <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#A8D56C]/15 border border-[#A8D56C]/50 font-mono text-[11px] font-bold text-[#A8D56C] shrink-0">
-                          {item.num}
-                        </span>
-                        <span className="text-xs sm:text-sm font-semibold text-[#EDF0F2]">
-                          {item.area}
-                        </span>
-                      </div>
-                      <div className="sm:col-span-8 text-xs sm:text-[13px] text-[#A0AAB4] leading-relaxed">
-                        {item.description}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </Reveal>
-
-            {/* 第二部分：人机协同工作流 */}
-            <Reveal className="space-y-5 pt-6 border-t border-white/12">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div className="space-y-1">
-                  <div className="font-mono text-xs text-[#A79AF4]">
-                    第二部分 · 人机协同工作流
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-display font-bold text-[#EDF0F2]">
-                    五阶段人机协作闭环
-                  </h3>
-                </div>
-                <span className="text-xs text-[#A0AAB4]">
-                  材料输入 → 整理信息 → 推进分析 → 检查修正 → 继续调查
-                </span>
-              </div>
-
-              <div className="overflow-x-auto lw-silver-frame-subtle rounded-2xl bg-[#0B0E14]/90">
-                <table className="w-full min-w-[600px] text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-white/15 text-[11px] font-mono text-[#A0AAB4] bg-[#111620]">
-                      <th className="py-3 px-4 font-semibold w-[160px]">阶段</th>
-                      <th className="py-3 px-4 font-semibold w-[42%]">用户任务</th>
-                      <th className="py-3 px-4 font-semibold">AI 支持</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/10 text-xs sm:text-[13px]">
-                    {COLLAB_WORKFLOW_STAGES.map((row) => (
-                      <tr key={row.stage} className="align-top">
-                        <td className={`py-3.5 px-4 font-mono font-semibold ${row.tone}`}>
-                          {row.stage}
-                        </td>
-                        <td className="py-3.5 px-4 text-[#EDF0F2]/90 leading-relaxed">
-                          {row.userTask}
-                        </td>
-                        <td className="py-3.5 px-4 text-[#A0AAB4] leading-relaxed">
-                          {row.aiSupport}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </Reveal>
-
             {/* 第三部分：02 整理信息｜自由画布与语义缩放 */}
             <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-6 border-t border-white/12">
               <div className="lg:col-span-5 space-y-4">
                 <div className="flex items-center gap-2 text-xs font-mono text-[#A8D56C]">
                   <Layers size={14} />
-                  <span>第三部分 · 02 整理信息｜自由画布与语义缩放</span>
+                  <span>自由画布与语义缩放</span>
                 </div>
                 <h3 className="text-xl font-display font-bold text-[#EDF0F2]">
                   在整体关系与具体证据之间无缝切换
                 </h3>
                 <p className="text-sm sm:text-[15px] text-[#EDF0F2]/90 leading-relaxed">
-                  同一画布上的 InfoUnit 节点随缩放层级展示不同密度的内容：缩小时收敛为轻量标签以观察全局关系，放大时逐层展开类型摘要、结构化字段与原文引文，避免在大规模材料中同时铺开全部细节造成信息过载。
+                  自由画布将 InfoUnit 放在同一可编辑空间，用户围绕问题排列、比较和关联信息；AI 的候选关系与调查结果也进入共享工作区。例如，将入住记录与空置陈述放在一起核查时间关系。用户通过选择信息与明确提问指定调查上下文。同一画布上的 InfoUnit 节点随缩放层级展示不同密度的内容：缩小时收敛为轻量标签以观察全局关系，放大时逐层展开类型摘要、结构化字段与原文引文，避免在大规模材料中同时铺开全部细节造成信息过载。
                 </p>
 
                 {/* Level Switcher */}
@@ -1446,7 +1279,7 @@ export function LogicWeaverProject() {
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div className="space-y-1">
                   <div className="font-mono text-xs text-[#A79AF4]">
-                    第四部分 · 03 推进分析｜三种推理视图
+                    任务视图｜根据推理目标组织信息
                   </div>
                   <h3 className="text-xl sm:text-2xl font-display font-bold text-[#EDF0F2]">
                     自由画布中的三种任务视图（用户主动切换）
@@ -1538,7 +1371,7 @@ export function LogicWeaverProject() {
                       <div className="pt-4 border-t border-white/10 space-y-1.5">
                         <div className="text-[11px] font-mono text-[#A0AAB4]">适用任务</div>
                         <p className="text-xs sm:text-sm text-[#EDF0F2] leading-relaxed">
-                          还原案件经过，检查不同陈述中的时间信息是否一致。
+                          案例示意：对照原租赁关系结束、接租者入住、另签合同的先后关系，寻找仍需核查的时间区间。
                         </p>
                       </div>
                     </div>
@@ -1612,7 +1445,7 @@ export function LogicWeaverProject() {
                       <div className="pt-4 border-t border-white/10 space-y-1.5">
                         <div className="text-[11px] font-mono text-[#E5A85F]">适用任务</div>
                         <p className="text-xs sm:text-sm text-[#EDF0F2] leading-relaxed">
-                          比较不同证词与材料中的矛盾，检查冲突是否真实成立。
+                          案例示意：对比双方关于房屋空置的陈述及相关记录，核查差异是否构成实质冲突。
                         </p>
                       </div>
                     </div>
@@ -1775,7 +1608,7 @@ export function LogicWeaverProject() {
                       <div className="pt-4 border-t border-white/10 space-y-1.5">
                         <div className="text-[11px] font-mono text-[#A79AF4]">适用任务</div>
                         <p className="text-xs sm:text-sm text-[#EDF0F2] leading-relaxed">
-                          建立论证、检查反证，并识别尚未解决的证据缺口。
+                          案例示意：围绕“相关空置期间未造成实际损失”整理支持材料、反向证据与尚待补充的记录。
                         </p>
                       </div>
                     </div>
@@ -1906,88 +1739,166 @@ export function LogicWeaverProject() {
 
               {/* Concise Summary */}
               <p className="text-xs text-[#A0AAB4] leading-relaxed">
-                Timeline（时间排序、重叠与空窗核查）、Conflict（并列陈述比较与候选冲突暂存/驳回/确认）与 Hypothesis（围绕命题组织支持/反对/待确认关系并人工核验修正）均共享同一底层 InfoUnit、Relation 与 Hypothesis 结构，修改同步回写自由画布。
+                Timeline（时间排序、重叠与空窗核查）、Conflict（并列陈述比较与候选冲突暂存/驳回/确认）与 Hypothesis（围绕命题组织支持/反对/待确认关系并人工核验修正）均共享同一底层 InfoUnit、Relation 与 Hypothesis 结构，在高保真交互方案中，确认、驳回或修正会更新共享信息结构，并反映在自由画布的节点、连线与状态中；动态生成与自动布局尚未进入当前 MVP。
               </p>
             </Reveal>
 
-            {/* 第五部分：04 检查与修正 */}
+          </section>
+
+          <div className="lw-silver-divider w-full" />
+
+          {/* ═════════════════════════════════════════════════════════════
+              04 ｜ 交互设计
+             ═════════════════════════════════════════════════════════════ */}
+          <section id="interaction" className="space-y-14 scroll-mt-20">
+            <div className="max-w-3xl space-y-4">
+              <div className="font-mono text-xs tracking-wider text-[#A8D56C]">
+                04 / INTERACTION DESIGN
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-editorial-cn font-bold text-[#EDF0F2] leading-tight">
+                人机协同交互
+              </h2>
+              <p className="text-base sm:text-[17px] text-[#A0AAB4] leading-[1.75]">
+                用户选择 Issue、浏览材料并提出调查目标；Agent 检索信息与证据，形成结构化提案并写入共享工作区。用户核验、修正或撤销，再基于更新后的内容继续调查。核心设计思路是让 AI 的论证过程可见、可核验、可修改。
+              </p>
+            </div>
+
+            {/* 第一部分：主工作台｜功能区域标注 */}
             <Reveal className="space-y-6 pt-6 border-t border-white/12">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="space-y-1">
-                  <div className="font-mono text-xs text-[#E5A85F]">
-                    第五部分 · 04 检查与修正
+                  <div className="font-mono text-xs text-[#A8D56C]">
+                    主工作台｜功能区域标注
                   </div>
                   <h3 className="text-xl sm:text-2xl font-display font-bold text-[#EDF0F2]">
-                    基于真实工作区核验来源、修改关系与整批撤销
+                    工作台结构与五区职责分工
                   </h3>
                 </div>
                 <span className="text-xs text-[#A0AAB4]">
-                  真实运行原型展示
+                  点击区域或下方说明联动高亮；手机可横向滑动查看全图
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-5 space-y-4">
-                  <p className="text-sm sm:text-[15px] text-[#EDF0F2]/90 leading-relaxed">
-                    Agent 完成一轮调查后会将结果统一写入工作区。用户无需在写入前逐条点击确认，而是直接在工作区中开展三项核验与修正动作：
-                  </p>
-                  <div className="border-y border-white/12 divide-y divide-white/10 text-xs sm:text-[13px]">
-                    <div className="py-3.5 space-y-1">
-                      <div className="font-mono text-xs font-semibold text-[#A8D56C]">
-                        01｜检查 AI 判断与定位原文
-                      </div>
-                      <p className="text-[#A0AAB4] leading-relaxed">
-                        在右侧「调查变更记录」点击「查看变更依据」，或在画布点击节点展开「来源引文」，直接对照原始材料条款与发言人信息进行核对。
-                      </p>
-                    </div>
-                    <div className="py-3.5 space-y-1">
-                      <div className="font-mono text-xs font-semibold text-[#A79AF4]">
-                        02｜直接修改信息与关系
-                      </div>
-                      <p className="text-[#A0AAB4] leading-relaxed">
-                        在画布或「对象详情」面板中直接编辑、删除或补充 InfoUnit、Relation 与 Hypothesis 状态，修正后的结构成为下一轮调查的上下文。
-                      </p>
-                    </div>
-                    <div className="py-3.5 space-y-1">
-                      <div className="font-mono text-xs font-semibold text-[#E5A85F]">
-                        03｜整批撤销本轮更新
-                      </div>
-                      <p className="text-[#A0AAB4] leading-relaxed">
-                        每轮调查作为一次原子变更记录在案，可点击撤销整批回退本轮写入的全部对象与状态更新。
-                      </p>
-                    </div>
-                  </div>
+              <div className="rounded-2xl lw-silver-frame overflow-x-auto bg-[#090C11]">
+                <div className="px-4 py-2.5 bg-[#0B0E14] border-b border-white/12 flex items-center justify-between text-[11px] font-mono text-[#A0AAB4]">
+                  <span className="text-[#EDF0F2]">主工作台功能区域标注（01—05）</span>
+                  <span>界面设计</span>
                 </div>
+                <div ref={workspaceImageRef} className="relative select-none min-w-[680px]">
+                  <OptimizedImage
+                    src={LOGICWEAVER_MEDIA.heroWorkspace}
+                    alt="LogicWeaver 主工作台功能区域标注图"
+                    placeholderTone="dark"
+                    sizes="(max-width: 1024px) 94vw, 1120px"
+                    className="w-full h-auto block object-contain"
+                  />
 
-                <div className="lg:col-span-7 space-y-2.5">
-                  <div className="rounded-2xl lw-silver-frame overflow-hidden bg-[#090C11]">
-                    <div className="px-3.5 py-2 bg-[#0B0E14] border-b border-white/12 flex items-center justify-between text-[11px] font-mono text-[#A0AAB4]">
-                      <span className="text-[#EDF0F2]">原型工作区 · 来源引文与变更记录</span>
-                      <span className="text-[#D4DAE2]">MVP 运行原型</span>
-                    </div>
-                    {LOGICWEAVER_MEDIA.prototypeWorkspace && !prototypeImgFailed ? (
-                      <OptimizedImage
-                        src={LOGICWEAVER_MEDIA.prototypeWorkspace}
-                        alt="LogicWeaver 运行原型中的来源引文核验、画布编辑与调查变更记录"
-                        width={2538}
-                        height={1311}
-                        aspectRatio="2538 / 1311"
-                        placeholderTone="dark"
-                        sizes="(max-width: 1024px) 94vw, 640px"
-                        className="w-full h-auto object-contain block"
-                        onError={() => setPrototypeImgFailed(true)}
-                      />
-                    ) : (
-                      <div className="p-6 text-xs text-[#A0AAB4]">
-                        工作区来源核验与变更记录截图
-                      </div>
-                    )}
-                  </div>
-                  <p className="text-xs text-[#A0AAB4] leading-relaxed">
-                    真实原型中，中央节点展开「来源引文」定位合同原文片段，右侧「调查变更记录」展示统一写入结果、查看变更依据及撤销入口。
-                  </p>
+                  {/* Rectangles follow the actual image regions; detail card stays above the canvas hit area. */}
+                  {WORKSPACE_ANNOTATIONS.map((pin) => {
+                    const isActive = activeAnnotationNum === pin.num;
+                    return (
+                      <button key={pin.num} type="button"
+                        data-region={pin.num}
+                        onClick={() => setActiveAnnotationNum(pin.num)}
+                        onFocus={() => setActiveAnnotationNum(pin.num)}
+                        aria-label={`标注 ${pin.num}：${pin.area}`}
+                        aria-pressed={isActive}
+                        aria-describedby={`workspace-description-${pin.num}`}
+                        className={`absolute rounded-md border cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EDF0F2] ${pin.rectClass} ${pin.num === "04" ? "z-20" : "z-10"} ${isActive ? "border-[#A8D56C] bg-[#A8D56C]/[0.08]" : "border-[#A8D56C]/50 bg-[#A8D56C]/[0.02] hover:bg-[#A8D56C]/[0.06]"}`}
+                      >
+                        <span aria-hidden="true" className={`absolute flex items-center ${pin.badgeClass}`}>
+                          <span className="w-3 h-px bg-[#A8D56C]" />
+                          <span className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-bold border border-[#A8D56C] shadow-lg ${isActive ? "bg-[#A8D56C] text-[#090C11]" : "bg-[#090C11] text-[#A8D56C]"}`}>{pin.num}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
+
+              {/* 5-row Annotation Specification Table */}
+              <div className="border-y border-white/12 divide-y divide-white/10">
+                {WORKSPACE_ANNOTATIONS.map((item) => {
+                  const isActive = activeAnnotationNum === item.num;
+                  return (
+                    <button
+                      type="button"
+                      key={item.num}
+                      onClick={() => selectAnnotation(item.num)}
+                      onFocus={() => selectAnnotation(item.num)}
+                      aria-pressed={isActive}
+                      id={`workspace-description-${item.num}`}
+                      className={`w-full min-h-11 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A8D56C] py-3.5 px-2 rounded-lg grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline transition-colors ${
+                        isActive ? "bg-white/[0.04]" : ""
+                      }`}
+                    >
+                      <div className="sm:col-span-4 flex items-center gap-2.5">
+                        <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#A8D56C]/15 border border-[#A8D56C]/50 font-mono text-[11px] font-bold text-[#A8D56C] shrink-0">
+                          {item.num}
+                        </span>
+                        <span className="text-xs sm:text-sm font-semibold text-[#EDF0F2]">
+                          {item.area}
+                        </span>
+                      </div>
+                      <div className="sm:col-span-8 text-xs sm:text-[13px] text-[#A0AAB4] leading-relaxed">
+                        {item.description}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </Reveal>
+
+            {/* 第二部分：人机协同工作流 */}
+            <Reveal className="space-y-5 pt-6 border-t border-white/12">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div className="space-y-1">
+                  <div className="font-mono text-xs text-[#A79AF4]">
+                    人机协同工作流｜从材料输入到持续调查
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-display font-bold text-[#EDF0F2]">
+                    五阶段人机协作闭环
+                  </h3>
+                </div>
+                <span className="text-xs text-[#A0AAB4]">
+                  输入材料 → 组织信息 → 提出目标 → 生成结果 → 核验与继续调查
+                </span>
+              </div>
+
+              <div className="overflow-x-auto lw-silver-frame-subtle rounded-2xl bg-[#0B0E14]/90">
+                <table className="w-full min-w-[600px] text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-white/15 text-[11px] font-mono text-[#A0AAB4] bg-[#111620]">
+                      <th className="py-3 px-4 font-semibold w-[160px]">阶段</th>
+                      <th className="py-3 px-4 font-semibold w-[42%]">用户任务</th>
+                      <th className="py-3 px-4 font-semibold">AI 支持</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/10 text-xs sm:text-[13px]">
+                    {COLLAB_WORKFLOW_STAGES.map((row) => (
+                      <tr key={row.stage} className="align-top">
+                        <td className={`py-3.5 px-4 font-mono font-semibold ${row.tone}`}>
+                          {row.stage}
+                        </td>
+                        <td className="py-3.5 px-4 text-[#EDF0F2]/90 leading-relaxed">
+                          {row.userTask}
+                        </td>
+                        <td className="py-3.5 px-4 text-[#A0AAB4] leading-relaxed">
+                          {row.aiSupport}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Reveal>
+
+            <Reveal className="space-y-5 pt-6 border-t border-white/12">
+              <div className="font-mono text-xs text-[#E5A85F]">结果核验与用户控制</div>
+              <h3 className="text-xl sm:text-2xl font-display font-bold text-[#EDF0F2]">检查与修正｜让调查结果进入可编辑的工作区</h3>
+              <p className="text-sm sm:text-[15px] text-[#A0AAB4] leading-relaxed">Agent 将候选判断关联到具体 InfoUnit、证据来源和信息关系。用户从整体判断进入原文核验，修改信息或关系，必要时整批撤销本轮更新；更新后的工作区成为下一轮调查的基础。</p>
+              <p className="text-sm text-[#A0AAB4] leading-relaxed">例如，入住记录的时间或来源不准确时，用户定位原始材料并修正信息，再检查它与空置陈述的关系，Agent 基于更新后的结构继续调查。</p>
+              <a href="#prototype" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#A8D56C] underline underline-offset-4">在 06 原型迭代中查看真实运行截图、来源依据与撤销入口 <ArrowRight size={14} /></a>
             </Reveal>
           </section>
 
