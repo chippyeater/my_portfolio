@@ -254,7 +254,7 @@ const IA_NODES: IaNodeSpec[] = [
     label: "Relation / 信息关系",
     sublabel: "支持 · 冲突 · 时序 · 关联",
     tone: "green",
-    roleNote: "表达信息之间的支持、冲突、时序及关联关系，在高保真交互方案中由画布与三种任务视图共享。",
+    roleNote: "表达信息之间的支持、冲突、时序及关联关系，由画布与三种任务视图共享。",
     example: "比较入住时间与所主张的空置期间",
   },
   {
@@ -543,7 +543,7 @@ export function LogicWeaverProject() {
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="space-y-1">
                   <div className="font-mono text-xs text-[#A8D56C]">
-                    典型案例 · 案例示意
+                    案例示意
                   </div>
                   <h3 className="text-lg sm:text-xl font-editorial-cn font-bold text-[#EDF0F2]">
                     租赁押金争议
@@ -559,9 +559,6 @@ export function LogicWeaverProject() {
                   <p className="text-sm sm:text-[15px] text-[#EDF0F2]/90 leading-relaxed">
                     一位实习律师正在整理租赁纠纷材料。租客要求退还押金，并认为房东没有实际损失；另一方则主张存在房屋空置及相关损失。材料中还涉及寻找接租者、接租者入住和另签合同等信息。
                   </p>
-                  <div className="text-[11px] font-mono text-[#A0AAB4]">
-                    案例示意：仅呈现材料梳理结构，不含具体金额、日期或法律结论
-                  </div>
                 </div>
 
                 <div className="lg:col-span-7 border-y border-white/12 divide-y divide-white/10">
@@ -1069,7 +1066,7 @@ export function LogicWeaverProject() {
                       {selectedIaNode.label}
                     </span>
                     <p className="text-[#A0AAB4] leading-relaxed">{selectedIaNode.roleNote}</p>
-                    <p className="text-[#EDF0F2] leading-relaxed"><span className="text-[#A8D56C] font-semibold">案例示意 · </span>{selectedIaNode.example}</p>
+                    <p className="text-[#EDF0F2] leading-relaxed"><span className="text-[#A8D56C] font-semibold">例如 · </span>{selectedIaNode.example}</p>
                   </div>
                 </div>
               </div>
@@ -1079,7 +1076,6 @@ export function LogicWeaverProject() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs font-mono pb-2 border-b border-white/12">
                     <span className="text-[#A8D56C]">InfoUnit 节点详情</span>
-                    <span className="text-[#A0AAB4]">设计稿</span>
                   </div>
                   <div className="rounded-xl lw-silver-frame-subtle p-3.5 flex items-center justify-center bg-[#1B222B]">
                     <OptimizedImage
@@ -1228,8 +1224,7 @@ export function LogicWeaverProject() {
                 </div>
 
                 <div className="text-[11px] text-[#A0AAB4] flex items-center justify-between">
-                  <span>信息节点三级语义缩放设计稿（含常规态与灰置态）</span>
-                  <span>语义缩放设计</span>
+                  <span>信息节点的三级语义缩放</span>
                 </div>
               </div>
             </Reveal>
@@ -1321,7 +1316,7 @@ export function LogicWeaverProject() {
                       <div className="pt-4 border-t border-white/10 space-y-1.5">
                         <div className="text-[11px] font-mono text-[#A0AAB4]">适用任务</div>
                         <p className="text-xs sm:text-sm text-[#EDF0F2] leading-relaxed">
-                          案例示意：对照原租赁关系结束、接租者入住、另签合同的先后关系，寻找仍需核查的时间区间。
+                          对照原租赁关系结束、接租者入住、另签合同的先后关系，寻找仍需核查的时间区间。
                         </p>
                       </div>
                     </div>
@@ -1395,7 +1390,7 @@ export function LogicWeaverProject() {
                       <div className="pt-4 border-t border-white/10 space-y-1.5">
                         <div className="text-[11px] font-mono text-[#E5A85F]">适用任务</div>
                         <p className="text-xs sm:text-sm text-[#EDF0F2] leading-relaxed">
-                          案例示意：对比双方关于房屋空置的陈述及相关记录，核查差异是否构成实质冲突。
+                          对比双方关于房屋空置的陈述及相关记录，核查差异是否构成实质冲突。
                         </p>
                       </div>
                     </div>
@@ -1558,7 +1553,7 @@ export function LogicWeaverProject() {
                       <div className="pt-4 border-t border-white/10 space-y-1.5">
                         <div className="text-[11px] font-mono text-[#A79AF4]">适用任务</div>
                         <p className="text-xs sm:text-sm text-[#EDF0F2] leading-relaxed">
-                          案例示意：围绕“相关空置期间未造成实际损失”整理支持材料、反向证据与尚待补充的记录。
+                          围绕“相关空置期间未造成实际损失”整理支持材料、反向证据与尚待补充的记录。
                         </p>
                       </div>
                     </div>
@@ -1689,7 +1684,7 @@ export function LogicWeaverProject() {
 
               {/* Concise Summary */}
               <p className="text-xs text-[#A0AAB4] leading-relaxed">
-                Timeline（时间排序、重叠与空窗核查）、Conflict（并列陈述比较与候选冲突暂存/驳回/确认）与 Hypothesis（围绕命题组织支持/反对/待确认关系并人工核验修正）均共享同一底层 InfoUnit、Relation 与 Hypothesis 结构，在高保真交互方案中，确认、驳回或修正会更新共享信息结构，并反映在自由画布的节点、连线与状态中。
+                Timeline（时间排序、重叠与空窗核查）、Conflict（并列陈述比较与候选冲突暂存/驳回/确认）与 Hypothesis（围绕命题组织支持/反对/待确认关系并人工核验修正）均共享同一底层 InfoUnit、Relation 与 Hypothesis 结构，确认、驳回或修正会更新共享信息结构，并反映在自由画布的节点、连线与状态中。
               </p>
             </Reveal>
 
@@ -1819,9 +1814,6 @@ export function LogicWeaverProject() {
               </h2>
               <div className="space-y-4 text-base sm:text-[17px] text-[#A0AAB4] leading-[1.75]">
                 <p>
-                  第 03 节展示的三种推理视图属于已完成的高保真交互设计；但动态视图生成、自动布局及自动选择视图尚未进入当前 MVP。
-                </p>
-                <p>
                   产品取舍的核心在于：<span className="text-[#A8D56C] font-medium">先让用户能够核验、修改和撤回 AI 的判断</span>，确保底层信息结构、证据溯源与工作区状态变更可靠，再扩展更丰富的生成式界面和主动协作能力。
                 </p>
               </div>
@@ -1836,7 +1828,7 @@ export function LogicWeaverProject() {
                     当前 MVP
                   </div>
                   <h3 className="text-lg font-semibold text-[#090C11]">
-                    已跑通的基础证据与调查闭环
+                    基础证据与调查闭环
                   </h3>
                 </div>
 
@@ -1861,6 +1853,10 @@ export function LogicWeaverProject() {
                     <span className="font-mono text-xs text-[#134222] font-bold mt-1 tabular-nums">05</span>
                     <span>证据溯源、人工修正与原子撤销</span>
                   </li>
+                  <li className="flex items-start gap-3">
+                    <span className="font-mono text-xs text-[#134222] font-bold mt-1 tabular-nums">06</span>
+                    <span>离线 ZIP 归档</span>
+                  </li>
                 </ul>
               </div>
 
@@ -1871,7 +1867,7 @@ export function LogicWeaverProject() {
                     后续开发
                   </div>
                   <h3 className="text-lg font-semibold text-[#A0AAB4]">
-                    尚未进入当前 MVP 的延展能力
+                    动态视图与主动协作
                   </h3>
                 </div>
 
@@ -1900,12 +1896,6 @@ export function LogicWeaverProject() {
               </div>
             </Reveal>
 
-            {/* Design Decision Summary */}
-            <Reveal delayMs={70} className="lw-silver-frame lw-silver-shimmer rounded-2xl px-6 sm:px-8 py-6 text-center">
-              <p className="text-lg sm:text-xl font-editorial-cn font-semibold text-[#EDF0F2] leading-relaxed">
-                先让用户能够<span className="text-[#A8D56C]">核验、修改和撤回 AI 的判断</span>，再扩展更复杂的生成式界面和主动协作能力。
-              </p>
-            </Reveal>
           </section>
 
           <div className="lw-silver-divider w-full" />
@@ -2058,7 +2048,7 @@ export function LogicWeaverProject() {
                 </div>
 
                 <p className="text-xs text-[#A0AAB4] leading-relaxed">
-                  上图为当前可运行原型实录：左侧管理原始材料与搜索，中央画布展示 InfoUnit、规则条款及来源引文，右侧呈现 Agent 调查变更记录——明确提示「已统一写入内部推理对象」，并支持查看变更依据、编辑、删除或撤销本轮更新。
+                  调查变更记录关联来源依据，支持编辑、删除或整批撤销本轮更新。
                 </p>
               </div>
 
@@ -2130,11 +2120,8 @@ export function LogicWeaverProject() {
                 07 / MY ROLE
               </div>
               <h2 className="text-2xl sm:text-4xl font-editorial-cn font-bold text-[#EDF0F2] leading-tight">
-                团队协作与个人贡献边界
+                团队协作与个人贡献
               </h2>
-              <p className="text-base sm:text-[17px] text-[#A0AAB4] leading-[1.75]">
-                前期产品构思、信息架构与三种推理视图方案由团队协作完成；进入原型阶段后，我主要负责前端工作区原型搭建、Agent 工作流实现与运行调试。
-              </p>
             </div>
 
             {/* Dual Column Structural Breakdown */}
@@ -2198,9 +2185,6 @@ export function LogicWeaverProject() {
               <h2 className="text-2xl sm:text-4xl font-editorial-cn font-bold text-[#EDF0F2] leading-tight">
                 后续探索方向
               </h2>
-              <div className="text-xs font-mono text-[#E5A85F]">
-                后续规划｜以下三个方向均未在当前原型中实现，属于下一阶段研究与设计计划
-              </div>
               <p className="text-base sm:text-[17px] text-[#A0AAB4] leading-[1.75]">
                 在当前可追溯的证据组织与原子调查闭环之上，下一步重点探索 Agent 如何理解用户在画布操作中的思考转向、以低打扰方式介入协同，并将画布分析延伸至法律交付环节。
               </p>
@@ -2209,7 +2193,7 @@ export function LogicWeaverProject() {
             {/* Three future directions */}
             <Reveal className="grid grid-cols-1 md:grid-cols-3 border-y border-white/12 divide-y md:divide-y-0 md:divide-x divide-white/10">
               <div className="py-6 md:px-6 first:md:pl-0 space-y-2.5">
-                <div className="font-mono text-xs font-semibold text-[#A8D56C]">01｜意图感知与转向跟随（后续规划）</div>
+                <div className="font-mono text-xs font-semibold text-[#A8D56C]">01</div>
                 <h3 className="text-base font-editorial-cn font-semibold text-[#EDF0F2]">
                   理解画布操作中的隐含意图
                 </h3>
@@ -2218,7 +2202,7 @@ export function LogicWeaverProject() {
                 </p>
               </div>
               <div className="py-6 md:px-6 space-y-2.5">
-                <div className="font-mono text-xs font-semibold text-[#A79AF4]">02｜低打扰交互（后续规划）</div>
+                <div className="font-mono text-xs font-semibold text-[#A79AF4]">02</div>
                 <h3 className="text-base font-editorial-cn font-semibold text-[#EDF0F2]">
                   位置相关的轻量线索呈现
                 </h3>
@@ -2227,7 +2211,7 @@ export function LogicWeaverProject() {
                 </p>
               </div>
               <div className="py-6 md:px-6 last:md:pr-0 space-y-2.5">
-                <div className="font-mono text-xs font-semibold text-[#E5A85F]">03｜工作流延伸（后续规划）</div>
+                <div className="font-mono text-xs font-semibold text-[#E5A85F]">03</div>
                 <h3 className="text-base font-editorial-cn font-semibold text-[#EDF0F2]">
                   延伸至法律适用与交付
                 </h3>
@@ -2237,26 +2221,7 @@ export function LogicWeaverProject() {
               </div>
             </Reveal>
 
-            <Reveal delayMs={70} className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs pb-2 border-b border-white/12">
-                <span className="text-[#EDF0F2]">成果导出的现状与后续规划</span>
-                <span className="text-[#A0AAB4]">已实现能力 vs 后续规划</span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 border-b border-white/12 divide-y md:divide-y-0 md:divide-x divide-white/10 pb-6">
-                <div className="py-3 md:pr-6 space-y-2">
-                  <div className="text-xs font-mono text-[#A8D56C]">当前原型已实现｜离线 ZIP 归档</div>
-                  <p className="text-sm text-[#A0AAB4] leading-relaxed">
-                    当前原型已支持离线 ZIP 归档，包含六章节 HTML、manifest 清单及原始文件。
-                  </p>
-                </div>
-                <div className="py-3 md:pl-6 space-y-2">
-                  <div className="text-xs font-mono text-[#E5A85F]">后续规划｜法律适用映射与结构化导出</div>
-                  <p className="text-sm text-[#A0AAB4] leading-relaxed">
-                    法律适用映射、结构化证据清单及可复核材料导出属于后续规划，尚未进入当前原型。
-                  </p>
-                </div>
-              </div>
-            </Reveal>
+
           </section>
         </div>
       </main>

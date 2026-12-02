@@ -1572,7 +1572,7 @@ export function LifelogProject() {
                 <span>双端交互设计与实现</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-editorial-cn font-bold tracking-tight text-[#0f172a]">
-                双端交互设计与实现
+                贯通任务准备、训练与回顾
               </h2>
             </div>
 
@@ -2158,7 +2158,7 @@ export function LifelogProject() {
                 <span>后续改进方向</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-editorial-cn font-bold tracking-tight text-[#0f172a]">
-                后续改进方向
+                提升材料质量与训练体验
               </h2>
             </div>
 

@@ -107,7 +107,7 @@ const REAL_PROJECTS: ProjectItem[] = [
     keywords: ["聊天待办识别", "任务记忆增强", "情境主动提醒", "记忆回溯画布"],
     categoryLabel: "Human–AI Interaction · Mobile UX · Interaction Design",
     year: "2025.09—11",
-    whatItIs: "以任务为核心的记忆增强 Agent 概念设计。探索如何从聊天等日常信息中识别待办，在合适的时机提供提醒，并通过记忆画布帮助用户重新找到相关信息。",
+    whatItIs: "探索从聊天等日常信息中识别待办，在合适的时机提供提醒，并通过记忆画布帮助用户找回上下文。",
     claraContribution: "参与团队产品定义、信息架构、交互流程及低保真、高保真设计。",
     image: publicAssetUrl("assets/mesee/mesee_showcase_board.png"),
     link: "/project/mesee",
@@ -856,9 +856,6 @@ export function Home() {
                   Selected Work · 精选作品
                 </h2>
               </div>
-              <p className="text-xs sm:text-sm text-[#4A4E58] leading-relaxed">
-                聚焦代表性项目入口；具体实现细节、时序流与技术推演可点击进入项目详情。
-              </p>
             </div>
 
             {/* Crisp High-Contrast Filter Tabs (Zero muddy gray well) */}

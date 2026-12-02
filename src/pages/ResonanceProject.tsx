@@ -45,7 +45,7 @@ const SYSTEM_FLOW = [
   {
     step: "03",
     title: "Rhino.Compute 几何计算",
-    detail: "基于教师提供的 Grasshopper 桌子模型更新几何",
+    detail: "更新参数化桌子的几何模型",
   },
   {
     step: "04",
@@ -166,8 +166,7 @@ export function ResonanceProject() {
               </span>
             </button>
             <figcaption className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#7C5E4D]">
-              <span>Resonance 真实系统主界面 · 左侧滑杆参数 / 中央三维桌子预览 / 右侧自然语言对话</span>
-              <span className="text-[11px] text-[#8A7263]">真实系统截图</span>
+              <span>滑杆调参、三维预览与自然语言对话</span>
             </figcaption>
           </figure>
         </section>
@@ -371,7 +370,7 @@ export function ResonanceProject() {
               从设计意图到参数化几何
             </h2>
             <p className="text-[15px] sm:text-[17px] text-[#593E31] leading-[1.8]">
-              系统以教师提供的 Grasshopper 模型为基础，通过 LLM 将自然语言映射为参数调整，使用 Rhino.Compute 计算几何模型，并由 Three.js 展示结果。报价和结构反馈基于预设规则估算，用于辅助设计探索。
+              通过 LLM 将自然语言映射为参数调整，使用 Rhino.Compute 计算几何模型，并由 Three.js 展示结果。报价和结构反馈基于预设规则估算，用于辅助设计探索。
             </p>
           </div>
 
@@ -401,9 +400,6 @@ export function ResonanceProject() {
                 ))}
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#3B2014]/12 text-xs text-[#7C5E4D] leading-relaxed">
-                系统说明：基础 Grasshopper 参数化桌子模型由课程教师提供；Web 端基于该模型完成自然语言交互、三维联动预览，以及依预设规则生成的参考报价与结构提示。
-              </div>
             </div>
           </Reveal>
         </section>

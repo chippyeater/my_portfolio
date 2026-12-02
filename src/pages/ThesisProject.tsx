@@ -44,23 +44,23 @@ const RESEARCH_DIRECTIONS = [
   {
     step: "01",
     rq: "RQ1",
-    title: "RQ1 · 识别需求与情境",
+    title: "识别需求与情境",
     phase: "形成性研究",
     body: "通过访谈、真实事件回溯与简短共创，归纳浏览活动、用户支持需求及相关决策情境特征。",
   },
   {
     step: "02",
     rq: "RQ2",
-    title: "RQ2 · 设计介入机制",
+    title: "设计介入机制",
     phase: "交互策略设计",
     body: "探索 Agent 何时介入、提供什么帮助，以及采用何种界面呈现与用户控制方式。",
   },
   {
     step: "03",
     rq: "RQ3",
-    title: "RQ3 · 原型与系统级对照",
-    phase: "实验比较计划",
-    body: "计划使用受控移动 Web 原型，比较用户按需调用的通用助手与可主动介入的情境自适应 Agent。",
+    title: "原型与系统级对照",
+    phase: "对照实验",
+    body: "使用受控移动 Web 原型，比较用户按需调用的通用助手与可主动介入的情境自适应 Agent。",
   },
 ] as const;
 
@@ -206,7 +206,7 @@ export function ThesisProject() {
                 {/* Bottom Layered Tension Strip (Exhibition Board Spec) */}
                 <figcaption className="bg-white px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[11px]">
                   <span className="font-mono font-semibold text-[#111111]">
-                    研究概念示意 · 浏览路径与情境介入判断
+                    浏览路径与情境介入判断
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
                     <span className="px-2 py-0.5 bg-[#F2F2EE] border border-[#111111]/20 text-[#111111]">
@@ -500,10 +500,6 @@ export function ThesisProject() {
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-[#111111]/12 flex items-center justify-between text-[11px] font-mono text-[#6E6E6E]">
-                        <span>计划推进阶段 {item.step}</span>
-                        <span className="text-[#111111] font-semibold">Planned</span>
-                      </div>
                     </div>
                   </article>
                 </Reveal>

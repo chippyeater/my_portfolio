@@ -248,13 +248,13 @@ export function MeseeProject() {
                   日常生活中，很多重要事项分散在微信消息、群聊@和临时念头里，当时看到了，转头却忘记了。
                 </p>
                 <p>
-                  Mesee 是一套以任务为核心的记忆增强 Agent 交互概念设计：它尝试从零散信息中识别待办，在合适的时机主动提醒，并通过记忆画布帮助用户随时找回上下文。
+                  Mesee 围绕任务组织零散信息，探索待办识别、适时提醒与记忆回溯，让用户在需要时找回上下文。
                 </p>
               </div>
 
               <div className="pt-4 border-t border-[#292B35]/[0.08]">
                 <p className="text-xs sm:text-[13px] text-[#737786] tracking-wide leading-relaxed">
-                  2025.09—2025.11 &nbsp;·&nbsp; 交互设计课程团队项目
+                  2025.09—2025.11
                 </p>
               </div>
             </div>
@@ -268,7 +268,7 @@ export function MeseeProject() {
                       src: MESEE_MEDIA.showcaseBoard,
                       alt: "Mesee 以任务为核心的记忆增强 Agent 高保真展示展板",
                       title: "Mesee 课程高保真设计展板",
-                      subtitle: "点击空白处或按 Esc 关闭大图",
+                      subtitle: "",
                     })
                   }
                   className="group relative block w-full rounded-[18px] overflow-hidden bg-[#EEF4FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D77E8] cursor-zoom-in"
@@ -290,7 +290,7 @@ export function MeseeProject() {
                 </button>
 
                 <div className="mt-2.5 px-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#737786]">
-                  <span>核心展示展板 · 概念定位 / 任务卡片 / 记忆回溯与画布概览</span>
+                  <span>任务卡片、记忆回溯与画布概览</span>
                 </div>
               </div>
             </div>
@@ -419,7 +419,7 @@ export function MeseeProject() {
                   src: MESEE_MEDIA.diagrams.journeyMap,
                   alt: "Mesee 典型用户一日任务旅程图：覆盖上午学习、处理杂务、打印简历、汇报准备、面试准备、任务收尾与睡前复盘七个时间节点的痛点与设计机会",
                   title: "典型用户的一日任务旅程与设计机会点",
-                  subtitle: "点击空白处或按 Esc 关闭",
+                  subtitle: "",
                 })
               }
               className="group relative block w-full rounded-[18px] overflow-hidden bg-[#F7F9FE] border border-[#4D77E8]/15 p-2 sm:p-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D77E8] cursor-zoom-in"
@@ -455,13 +455,13 @@ export function MeseeProject() {
             </h2>
             <div className="space-y-3 text-sm sm:text-[16px] text-[#4B4F5C] leading-[1.75]">
               <p>
-                在系统概念设计中，我们将 Mesee 的工作过程划分为信息输入、记忆存储、Agent 处理与交互输出。
+                Mesee 的工作过程分为信息输入、记忆存储、Agent 处理与交互输出。
               </p>
               <p>
                 用户输入、设备与事件线索共同提供任务相关信息；Agent 通过语义理解和情境判断，组织任务并选择相应的交互策略；任务卡片、提醒通知与记忆画布则负责向用户呈现结果。
               </p>
               <p>
-                架构同时规划了根据用户反馈调整交互策略、更新记忆关联的机制，构成课程阶段的完整系统概念方案。
+                用户反馈用于调整交互策略和记忆关联，形成持续更新的反馈闭环。
               </p>
             </div>
           </div>
@@ -474,7 +474,7 @@ export function MeseeProject() {
                   src: MESEE_MEDIA.diagrams.systemConcept,
                   alt: "Mesee 系统概念架构图：展示 Input（Sensors、User Input、Event Listener）、Data（User Graph、Memory Database）、Agent（Perception、Decision、Execution、Self-reflection）与 Output（My Canvas、Notification、Task Dealer、Popup / Dialog）之间的工作链路",
                   title: "Mesee 系统概念架构",
-                  subtitle: "Input / Data / Agent / Output · 点击空白处或按 Esc 关闭",
+                  subtitle: "Input / Data / Agent / Output",
                 })
               }
               className="group relative block w-full rounded-[18px] overflow-hidden bg-white border border-[#292B35]/[0.06] p-2 sm:p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D77E8] cursor-zoom-in"
@@ -513,7 +513,7 @@ export function MeseeProject() {
                 大量待办隐藏在聊天对话、文档转发和语音通知里，手动记录的成本很高，不记又很容易遗漏。
               </p>
               <p>
-                在设计方案中，任务创建支持「用户主动拖入创建」与「Agent 自动识别提取」两条并列入口；无论从哪种入口进入，最终都交由用户确认或修正任务细节。
+                任务创建支持「用户主动拖入创建」与「Agent 自动识别提取」两条并列入口；无论从哪种入口进入，最终都交由用户确认或修正任务细节。
               </p>
             </div>
           </div>
@@ -573,7 +573,7 @@ export function MeseeProject() {
           </Reveal>
 
           <p className="max-w-4xl mx-auto mt-3.5 text-xs text-[#737786]">
-            任务创建与修正高保真交互设计
+            任务创建与修正
           </p>
         </section>
 
@@ -842,7 +842,7 @@ export function MeseeProject() {
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-5 space-y-3">
               <p className="text-xs tracking-[0.12em] text-[#4D77E8] font-medium">
-                个人职责与参与范围
+                个人贡献
               </p>
               <h2 className="text-2xl sm:text-3xl font-editorial-cn font-bold text-[#292B35] leading-snug">
                 从产品构想到高保真设计
@@ -852,9 +852,6 @@ export function MeseeProject() {
             <div className="lg:col-span-7 space-y-4 text-[15px] sm:text-[17px] text-[#4B4F5C] leading-[1.8]">
               <p>
                 Mesee 是交互设计课程中的团队项目。我在团队中参与了前期产品定义与方向讨论，共同梳理信息架构与关键交互流程，并推进低保真与高保真界面的设计呈现。
-              </p>
-              <p>
-                整个项目聚焦于日常记忆痛点洞察、人机协作边界与移动端交互体验推敲，完成了从概念设定到高保真界面的交互设计方案。
               </p>
             </div>
           </Reveal>

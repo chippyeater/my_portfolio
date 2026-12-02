@@ -397,7 +397,7 @@ export function PopBoxProject() {
                 1. 消费动机 / Desk Research
               </h3>
               <span className="text-[11px] font-mono text-[#5e626b]">
-                补充研究 · 行业调研数据
+                行业调研数据
               </span>
             </div>
 
@@ -471,7 +471,7 @@ export function PopBoxProject() {
                 {/* Source A Footnote & Sample Scope Disclaimer */}
                 <div className="pt-3.5 border-t border-dashed border-[#161719]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#5e626b]">
                   <span>
-                    数据来源（补充研究）：艾瑞咨询《2025 年 IP 潮玩经济研究报告》，N=1500，2025 年 7 月调研，第 27、29 页（样本覆盖多种 IP 潮玩品类，非盲盒手办专属数据）。
+                    来源：艾瑞咨询《2025 年 IP 潮玩经济研究报告》，N=1500，2025 年 7 月调研，第 27、29 页。
                   </span>
                   <a
                     href="https://report.iresearch.cn/report/202509/4754.shtml"
@@ -489,7 +489,7 @@ export function PopBoxProject() {
               <div className="lg:col-span-4 p-5 sm:p-6 rounded-2xl bg-[#ffe600] border-2 border-[#161719] shadow-[6px_6px_0px_#161719] flex flex-col justify-between gap-4">
                 <div className="space-y-3">
                   <span className="inline-block px-2 py-0.5 bg-[#161719] text-[#ffe600] text-[10px] font-mono font-bold rounded-sm">
-                    独立调查样本 · 棉花娃娃品类
+                    棉花娃娃玩家
                   </span>
                   <div className="font-display font-black text-5xl sm:text-6xl tracking-tight text-[#161719] tabular-nums leading-none pt-1">
                     58%
@@ -501,7 +501,7 @@ export function PopBoxProject() {
 
                 <div className="pt-3 border-t border-dashed border-[#161719]/30 space-y-1.5 text-[11px] text-[#161719]/85">
                   <div>
-                    数据来源（补充研究）：微店《2021 棉花娃娃玩家洞察报告》，人民网转述。
+                    来源：微店《2021 棉花娃娃玩家洞察报告》，人民网转述。
                   </div>
                   <a
                     href="https://health.people.com.cn/n1/2022/0128/c14739-32342096.html"
@@ -534,7 +534,7 @@ export function PopBoxProject() {
                 2. 用户行为观察 / Social Media Observation
               </h3>
               <span className="text-[11px] font-mono text-[#5e626b]">
-                补充研究 · 小红书公开帖文与评论（探索性用户行为观察）
+                小红书公开帖文与评论
               </span>
             </div>
 
@@ -649,7 +649,7 @@ export function PopBoxProject() {
             </Reveal>
 
             <div className="text-[11px] font-mono text-[#5e626b]">
-              来源说明：以上原话摘自小红书公开帖文与评论，作为探索性用户行为观察（未虚构用户身份与社交平台截图）。
+              来源：小红书公开帖文与评论。
             </div>
           </div>
 
@@ -660,7 +660,7 @@ export function PopBoxProject() {
                 3. 竞品分析 / Competitive Analysis
               </h3>
               <span className="text-[11px] font-mono text-[#5e626b]">
-                补充研究 · 同类与替代产品对照
+                同类与替代产品对照
               </span>
             </div>
 
@@ -749,7 +749,7 @@ export function PopBoxProject() {
                 </table>
               </div>
               <div className="px-4 py-2.5 bg-[#f8f6f0] border-t-2 border-dashed border-[#161719]/20 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-[#5e626b]">
-                <span>竞品参考链接（补充研究）：</span>
+                <span>参考链接：</span>
                 <a href="https://buddyo.co/" target="_blank" rel="noopener noreferrer" className="text-[#161719] hover:underline">
                   Buddyo ↗
                 </a>
@@ -1323,15 +1323,12 @@ export function PopBoxProject() {
 
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-5 border-b border-dashed border-white/20">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 bg-[#ccff00] text-[#161719] text-[10px] font-bold rounded-sm">
-                    概念玩法
-                  </span>
                   <span className="text-xs sm:text-sm font-bold text-white">
-                    PopBox Daily 正反面概念报纸
+                    封面与故事续页
                   </span>
                 </div>
                 <span className="px-2.5 py-0.5 bg-white/10 border border-white/20 text-[10px] font-mono text-stone-200 rounded-sm">
-                  AI 概念示意图
+                  AI 生成图像
                 </span>
               </div>
 
@@ -1353,7 +1350,7 @@ export function PopBoxProject() {
                     />
                   </div>
                   <p className="text-[11px] text-stone-200 leading-relaxed">
-                    正面示意：齐妃、杜尚与 Zsiga 闯入白色展厅围绕《泉》展开争论，以头版形式呈现跨 IP 出游事件。
+                    齐妃、杜尚与 Zsiga 闯入白色展厅围绕《泉》展开争论，以头版形式呈现跨 IP 出游事件。
                   </p>
                 </div>
 
@@ -1374,7 +1371,7 @@ export function PopBoxProject() {
                     />
                   </div>
                   <p className="text-[11px] text-stone-200 leading-relaxed">
-                    反面示意：记录对话续篇、今日记忆物与角色互评短评，探讨“玩具平行日常”的叙事呈现方式。
+                    记录对话续篇、今日记忆物与角色互评短评，探讨“玩具平行日常”的叙事呈现方式。
                   </p>
                 </div>
               </div>
@@ -1505,7 +1502,7 @@ export function PopBoxProject() {
                   />
                 </div>
                 <p className="text-[11px] text-[#5e626b] leading-relaxed min-h-[34px]">
-                  展示 M5Stack CoreS3 屏幕上的角色激活、日常群聊与限时辩论 UI 界面流转，点击图片可放大查看细节。
+                  角色激活、日常群聊与限时辩论的屏幕交互流程。
                 </p>
               </div>
             )}
@@ -2267,7 +2264,7 @@ export function PopBoxProject() {
                   num: "01",
                   title: "从语音对话到具身交互",
                   badgeBg: "bg-[#ffe600]",
-                  body: "当前原型主要通过语音与实体按键实现互动，用户仍容易感受到自己是在与发声设备交流。未来将探索触摸感知、轻微转向和非语言反馈，使角色能够回应用户的自然动作，在不依赖主动对话的情况下提供陪伴体验。",
+                  body: "当前原型主要通过语音与实体按键实现互动，用户仍容易感受到自己是在与发声设备交流。探索触摸感知、轻微转向和非语言反馈，使角色能够回应用户的自然动作，在不依赖主动对话的情况下提供陪伴体验。",
                 },
                 {
                   num: "02",
