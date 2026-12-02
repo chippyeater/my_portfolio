@@ -55,12 +55,12 @@ const REAL_PROJECTS: ProjectItem[] = [
     shortName: "PopBox",
     badgeLabel: "实物原型",
     badgeTone: "terracotta",
-    title: "实体潮玩与数字交互融合的角色互动体验设计",
-    keywords: ["潮玩语音互动", "跨 IP 社交联动", "软硬件协同", "桌面舞台装置"],
+    title: "实体潮玩的 AI 互动与陪伴体验",
+    keywords: ["AI 角色互动", "软硬件交互", "Web 前端"],
     categoryLabel: "实体装置 · Web 前端 · CoreS3 单角色语音",
     year: "2026.5-2026.6",
-    whatItIs: "探索潮玩在摆放观赏之外的互动可能：通过实体舞台装置、M5Stack CoreS3 屏幕语音交互与 Web 端互动页面，让手办角色在对话与日常记录中被重新激活。",
-    claraContribution: "参与产品定位、功能讨论与整体交互方案，完成 Web 前端（留言墙、照片墙、静态小故事）及 M5Stack CoreS3 单角色语音对话基础 API 调用。",
+    whatItIs: "面向希望与收藏角色持续互动的潮玩用户，将实体舞台上的语音对话与网页端照片墙、留言结合，探索收藏之外的日常陪伴体验。",
+    claraContribution: "参与产品定位与交互方案，提出照片墙、小纸条和跨 IP 故事构想；独立完成 Web 前端，并完成 CoreS3 单角色语音对话 API 的接入与联调。",
     image: publicAssetUrl("assets/aistudio/popbox____b906b97a.png"),
     link: "/project/popbox",
     category: "product",
@@ -71,12 +71,12 @@ const REAL_PROJECTS: ProjectItem[] = [
     shortName: "LogicWeaver",
     badgeLabel: "团队课程项目 · 原型迭代",
     badgeTone: "ink",
-    title: "法律案件 AI 推理辅助工作台",
-    keywords: ["案件分析", "信息画布", "生成式界面", "Agent 调查"],
+    title: "法律案件 AI 协同推理工作台",
+    keywords: ["Agent 工作流", "信息架构", "人机协同"],
     categoryLabel: "Human–AI Interaction · 信息架构 · AI Agent · Vibe Coding",
     year: "2026.3—2026.4",
-    whatItIs: "将分散的案件材料转化为可追溯、可编辑的信息对象，让法律实务人员与 AI 在同一画布中组织证据、核查疑点并持续推进推理。",
-    claraContribution: "与团队共同制定产品定位、信息架构及推理视图方案，后期主要负责交互原型搭建、Agent 工作流与运行调试。",
+    whatItIs: "针对案件材料分散、跨材料核验费时的问题，将证据、关系与争点组织到可编辑画布，让法律实务人员与 Agent 在同一工作区中调查疑点、检查依据并修正判断。",
+    claraContribution: "与团队共同定义产品定位、信息架构与推理视图；主要负责 React 工作区原型、Agent 调查流程及前后端联调，接入 Langfuse 排查工具调用与结果写入问题。",
     image: LOGICWEAVER_WORKSPACE_COVER,
     link: "/project/logicweaver",
     category: "product",
@@ -87,12 +87,12 @@ const REAL_PROJECTS: ProjectItem[] = [
     shortName: "Lifelog",
     badgeLabel: "团队研究项目",
     badgeTone: "cobalt",
-    title: "基于第一人称生活影像的情景记忆训练系统",
-    keywords: ["记忆材料提取", "引导式回忆", "多模态事件核验", "医患双端系统"],
+    title: "基于生活影像的个性化记忆训练系统",
+    keywords: ["多模态理解", "渐进式回忆", "双端系统实现"],
     categoryLabel: "引导式回忆辅助 · 全链路系统搭建",
     year: "2025.11-2026.8",
-    whatItIs: "面向情景记忆障碍人群的辅助系统：从第一人称穿戴式生活音视频中，经全局多模态理解、交互帧实体视觉核验与事件仲裁提炼记忆材料；在 Unity 端结合答题历史逐级提供语言、图像及视频线索并由 LLM 动态引导，同时搭配医生端网页支持任务配置与回忆表现评估。",
-    claraContribution: "负责视频理解与后端实现 · 医生端管理与评估网页搭建 · Unity 用户端逻辑搭建（UI 界面修改调整）",
+    whatItIs: "面向情景记忆障碍人群，将第一人称生活视频转化为个性化回忆任务，连接专业人员的训练准备、患者端渐进式引导与训练表现回顾，减少人工整理材料的负担。",
+    claraContribution: "负责视频理解与后端流程，搭建医生端任务管理和表现评估网页；实现 Unity 患者端训练逻辑并调整交互界面，衔接材料生成、回忆训练与结果回传。",
     image: lifelogOverviewImg,
     link: "/project/lifelog",
     category: "research",
@@ -103,12 +103,12 @@ const REAL_PROJECTS: ProjectItem[] = [
     shortName: "Mesee",
     badgeLabel: "交互设计课程 · 高保真设计",
     badgeTone: "cobalt",
-    title: "任务记忆增强 Agent 概念设计",
-    keywords: ["聊天待办识别", "任务记忆增强", "情境主动提醒", "记忆回溯画布"],
+    title: "面向日常事务的任务记忆 Agent",
+    keywords: ["主动式 Agent", "任务管理", "移动端交互设计"],
     categoryLabel: "Human–AI Interaction · Mobile UX · Interaction Design",
     year: "2025.09—11",
-    whatItIs: "探索从聊天等日常信息中识别待办，在合适的时机提供提醒，并通过记忆画布帮助用户找回上下文。",
-    claraContribution: "参与团队产品定义、信息架构、交互流程及低保真、高保真设计。",
+    whatItIs: "针对聊天待办易遗漏、提醒缺乏上下文的问题，设计任务捕捉、情境提醒与记忆回溯机制，让分散在消息与日常活动中的信息成为可持续跟进的行动。",
+    claraContribution: "参与团队产品定义，共同梳理任务创建、提醒与回溯流程，推进信息架构及低保真、高保真界面设计。",
     image: publicAssetUrl("assets/mesee/mesee_showcase_board.png"),
     link: "/project/mesee",
     category: "exploration",
@@ -119,12 +119,12 @@ const REAL_PROJECTS: ProjectItem[] = [
     shortName: "Resonance",
     badgeLabel: "个人课程作品",
     badgeTone: "terracotta",
-    title: "对话式参数化家具定制体验设计",
-    keywords: ["对话式家具定制", "参数化设计", "自然语言交互", "实时报价反馈"],
+    title: "对话式参数化家具定制原型",
+    keywords: ["自然语言交互", "三维可视化", "系统集成"],
     categoryLabel: "个人课程作品 · 参数化设计 · 自然语言交互",
     year: "2026.03—2026.06",
-    whatItIs: "基于参数化桌子模型，打造可通过自然语言和可视化参数调节进行家具定制的交互原型，让非专业用户也能直观探索不同的设计方案。",
-    claraContribution: "独立完成 Web 交互原型，以及 LLM、Rhino.Compute 几何计算与规则反馈的系统整合。",
+    whatItIs: "面向不熟悉专业建模工具的用户，通过自然语言和参数滑杆表达尺寸、造型偏好，实时查看三维方案与参考报价，降低参与家具定制的门槛。",
+    claraContribution: "独立完成 Web 交互原型，整合 LLM、Rhino.Compute 与 Three.js，串联自然语言调参、几何计算、方案预览和规则反馈。",
     image: publicAssetUrl("assets/aistudio/2_218f39fc.png"),
     link: "/project/resonance",
     category: "product",
@@ -136,12 +136,12 @@ const REAL_PROJECTS: ProjectItem[] = [
     badgeLabel: "在研课题 · 硕士毕业设计",
     badgeTone: "sage",
     statusLabel: "文献研究阶段",
-    title: "移动信息流中的情境自适应 Agent 交互研究",
-    keywords: ["移动信息流", "情境自适应", "主动式 Agent", "介入时机决策"],
+    title: "移动信息流中的情境自适应 Agent 研究",
+    keywords: ["人机交互研究", "情境理解", "Agent 介入机制"],
     categoryLabel: "Human–AI Interaction · Proactive Agent · UX Research",
     year: "2026.11 — Present",
-    whatItIs: "探索个人 Agent 如何理解移动信息流中不断变化的浏览活动与支持需求，并在帮助价值、打扰成本和用户自主感之间做出适当的介入决策。",
-    claraContribution: "围绕移动信息流使用、主动式 Agent 情境理解与介入机制开展文献调研，梳理关键研究问题及后续交互设计方向。",
+    whatItIs: "针对浏览目标不断变化、主动提醒容易造成打扰的问题，研究 Agent 如何识别用户当前的支持需求，并结合帮助价值、打扰成本与用户自主感选择介入方式。",
+    claraContribution: "开展移动信息流与主动式 Agent 的文献调研，收敛需求识别、介入策略及体验比较三个研究问题，梳理形成性研究与原型对照的推进路径。",
     image: thesisConceptImg,
     link: "/project/thesis",
     category: "research",
@@ -1016,7 +1016,7 @@ export function Home() {
                           <div className="px-4 py-3.5 rounded-xl bg-[#121720] border border-[#26303E] shadow-[inset_0_1px_4px_rgba(0,0,0,0.45)] transition-all duration-200 group-hover:bg-[#EDF0F2] group-hover:border-white group-hover:shadow-[inset_0_2px_5px_rgba(9,12,17,0.18)] group-hover:scale-[1.015]">
                             <p className="text-[13px] text-[#E2E8F0] leading-relaxed transition-colors group-hover:text-[#0B0E14]">
                               <span className="font-bold text-[#A8D56C] mr-1.5 transition-colors group-hover:text-[#166534]">
-                                我做了什么：
+                                个人贡献：
                               </span>
                               {project.claraContribution}
                             </p>
@@ -1123,7 +1123,7 @@ export function Home() {
                             }`}
                             style={{ color: accentColor }}
                           >
-                            我做了什么：
+                            个人贡献：
                           </span>
                           {project.claraContribution}
                         </p>
