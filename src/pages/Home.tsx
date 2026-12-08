@@ -1,5 +1,5 @@
 import { publicAssetUrl } from "../lib/assets";
-import { useState, useRef, useEffect, useLayoutEffect, MouseEvent } from "react";
+import { useState, useLayoutEffect } from "react";
 import { 
   ArrowRight, ArrowUpRight, ChevronDown, ChevronRight
 } from "lucide-react";
@@ -7,14 +7,6 @@ import { Link, useLocation } from "react-router-dom";
 
 import { OptimizedImage, type PlaceholderTone } from "../components/OptimizedImage";
 import { Reveal } from "../components/Reveal";
-
-// Photographic & Architectural Spatial Background
-import spatialBg from "../assets/images/studio_bokeh_dark_1791717182726.jpg";
-import spatialBg768 from "../assets/images/opt/studio_bokeh_dark_1791717182726-768w.webp";
-import spatialBg1376 from "../assets/images/opt/studio_bokeh_dark_1791717182726-1376w.webp";
-import spatialDesk from "../assets/images/spatial_desk_plane_1791717198835.jpg";
-import spatialDesk768 from "../assets/images/opt/spatial_desk_plane_1791717198835-768w.webp";
-import spatialDesk1376 from "../assets/images/opt/spatial_desk_plane_1791717198835-1376w.webp";
 
 // Project visuals
 import lifelogOverviewImg from "../assets/images/lifelog/lifelog_overview_diagram.webp";
@@ -211,20 +203,7 @@ const CHI_PAPERS: ChiPaperItem[] = [
 export function Home() {
   const [filter, setFilter] = useState<ProjectCategory>("all");
   const [isPapersOpen, setIsPapersOpen] = useState(false);
-  
-  // 2.5D Spatial Mouse Coordinates for Parallax Layers
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [scrollY, setScrollY] = useState(0);
-  const heroRef = useRef<HTMLDivElement>(null);
   const { hash } = useLocation();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useLayoutEffect(() => {
     if (!hash) return;
@@ -245,235 +224,96 @@ export function Home() {
     };
   }, [hash]);
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!heroRef.current) return;
-    const rect = heroRef.current.getBoundingClientRect();
-    // Normalize coordinates from -1 to 1 based on center of hero
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    setMousePos({ x, y });
-  };
-
-  const handleMouseLeave = () => {
-    // Smoothly return toward center
-    setMousePos({ x: 0, y: 0 });
-  };
-
   const filteredProjects = filter === "all" 
     ? REAL_PROJECTS 
     : REAL_PROJECTS.filter(p => p.category === filter);
-
-  // Parallax Layer Calculations (GSAP/2.5D Multi-depth Formula)
-  // Layer 0: Deep Background (-20px to +20px, subtle scroll shift)
-  const bgTransform = `translate3d(${mousePos.x * 12}px, ${mousePos.y * 10 + scrollY * 0.15}px, 0px) scale(1.08)`;
-  
-  // Layer 1: Midground Atmospheric Lights & Desk Surface
-  const midTransform = `translate3d(${mousePos.x * -16}px, ${mousePos.y * -14 + scrollY * -0.05}px, 0px)`;
-  
-  // Layer 2: Main Floating Editorial Typographic Plane
-  const floatCardTransform = `perspective(1000px) rotateY(${mousePos.x * 3.5}deg) rotateX(${-mousePos.y * 3}deg) translate3d(${mousePos.x * -8}px, ${mousePos.y * -8}px, 20px)`;
-  
-  // Layer 3: Foreground Floating Physical Artifact (Highest depth & lift)
-  const artifactTransform = `perspective(1000px) rotateY(${mousePos.x * 6 + 1}deg) rotateX(${-mousePos.y * 5}deg) translate3d(${mousePos.x * -24}px, ${mousePos.y * -20 - scrollY * 0.08}px, 50px)`;
 
   return (
     <div className="w-full text-[#161719] overflow-x-clip selection:bg-[#ccff00] selection:text-black relative">
       
       {/* ─────────────────────────────────────────────────────────────
-          SECTION 1: SPATIAL HERO / 2.5D CINEMATIC WORKSPACE
-          High contrast Charcoal & Electric Neon Lime Palette (#ccff00)
-          Photographic Bokeh Depth, Floating Layered Paper Artifacts
+          SECTION 1: EDITORIAL PORTFOLIO HERO
+          Clean Matte Obsidian Canvas, Architectural Grid & Left-Aligned Typography
          ───────────────────────────────────────────────────────────── */}
-      <section 
-        ref={heroRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="relative w-full min-h-[92vh] lg:min-h-[96vh] flex flex-col justify-center px-6 md:px-12 lg:px-16 overflow-hidden bg-[#0d0e12] select-none"
-        style={{ perspective: "1200px" }}
-      >
+      <section className="relative w-full flex flex-col bg-[#0d0e12] text-[#f5f6f8] overflow-hidden">
         
-        {/* ── LAYER 0: Deep Photographic Bokeh Background (Heavily Blurred Architectural Interior) ── */}
-        <div 
-          className="absolute inset-0 pointer-events-none transition-transform duration-700 ease-out z-0 overflow-hidden"
-          style={{ transform: bgTransform }}
-        >
-          <OptimizedImage 
-            src={spatialBg}
-            webpSrcSet={`${spatialBg768} 768w, ${spatialBg1376} 1376w`}
-            sizes="100vw"
-            alt="Atmospheric Studio Bokeh Background"
-            priority
-            disableLoadFade
-            placeholderTone="dark"
-            width={1376}
-            height={768}
-            className="w-full h-full object-cover opacity-60 filter blur-[1px] brightness-90"
-          />
-          {/* Spatial vignette & dark graphite wash */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0d0e12] via-[#0d0e12]/60 to-[#0d0e12]/80" />
-        </div>
+        {/* Subtle Architectural Hairline Grid & Quiet Peripheral Ambient Glow */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+            maskImage: "radial-gradient(ellipse 85% 75% at 50% 45%, black 30%, transparent 100%)",
+            WebkitMaskImage: "radial-gradient(ellipse 85% 75% at 50% 45%, black 30%, transparent 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -top-40 -right-24 w-[520px] h-[520px] rounded-full bg-[#ccff00]/[0.045] blur-[160px] pointer-events-none"
+        />
 
-        {/* ── LAYER 1: Electric Neon Lime Ambient Rays ── */}
-        <div 
-          className="absolute inset-0 pointer-events-none transition-transform duration-500 ease-out z-1"
-          style={{ transform: midTransform }}
-        >
-          {/* High-energy Neon Lime Ambient Orbs */}
-          <div className="absolute top-1/4 -left-20 w-[480px] h-[480px] bg-[#ccff00]/10 blur-[140px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-1/4 -right-20 w-[550px] h-[550px] bg-[#ccff00]/8 blur-[160px] rounded-full pointer-events-none" />
-          
-          {/* Subtle warm incandescent counter-glow from physical lamp */}
-          <div className="absolute top-1/3 right-1/4 w-[360px] h-[360px] bg-[#ffaa44]/10 blur-[130px] rounded-full pointer-events-none" />
-          
-          {/* Bottom Desk Surface Plane with Soft Top Feathering */}
-          <div
-            className="absolute -bottom-8 -left-6 -right-6 h-72 overflow-hidden pointer-events-none opacity-35"
-            style={{
-              maskImage:
-                "linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.95) 82%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.95) 82%, transparent 100%)",
-            }}
-          >
-            <OptimizedImage
-              src={spatialDesk}
-              webpSrcSet={`${spatialDesk768} 768w, ${spatialDesk1376} 1376w`}
-              sizes="100vw"
-              alt="Desk Plane Perspective"
-              priority
-              disableLoadFade
-              placeholderTone="dark"
-              width={1376}
-              height={768}
-              className="w-full h-full object-cover object-center filter brightness-75 contrast-125"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0d0e12] via-[#0d0e12]/25 to-transparent" />
+        {/* Editorial Grid Frame Aligned with Navbar & Page Content (max-w-7xl) */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 pt-8 pb-8 md:pt-12 md:pb-10">
+
+          {/* Core Editorial Typographic Statement */}
+          <div className="max-w-4xl pb-12 md:pb-14">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.75rem] font-editorial-cn font-bold tracking-tight leading-[1.2] text-[#f5f6f8] mb-7 sm:mb-8 text-balance">
+              在人工智能与交互设计之间，
+              <br className="hidden sm:block" />
+              探索
+              <span className="text-[#ccff00] mx-1">技术、人与真实体验</span>
+              的连接。
+            </h1>
+
+            <div className="text-base sm:text-[17px] text-stone-400 max-w-2xl font-light leading-[1.85] mb-9 space-y-2.5">
+              <p className="text-stone-300">
+                Hi！我是 <span className="text-[#ccff00] font-semibold">Clara</span>，欢迎来到我的个人网站。
+              </p>
+              <p>
+                如果你也对人与技术如何相互影响、彼此塑造感兴趣，不妨继续向下看看！这里会持续记录我的研究、项目与个人探索，希望其中有一些内容能让你产生共鸣。
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-5 sm:gap-7 text-xs">
+              <a 
+                href="#works" 
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("works")?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#ccff00] text-[#0d0e12] font-bold hover:bg-white transition-colors duration-200 whitespace-nowrap shrink-0"
+              >
+                <span>Selected Work</span>
+                <ArrowRight size={14} className="text-[#0d0e12]" />
+              </a>
+              <a 
+                href="#about" 
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/20 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/35 text-stone-100 font-medium transition-colors duration-200 whitespace-nowrap shrink-0"
+              >
+                <span>About Me</span>
+                <ChevronRight size={14} className="text-[#ccff00]" />
+              </a>
+            </div>
           </div>
-        </div>
 
-        {/* ── LAYER 2 & 3: Floating Foreground Spatial Content Container ── */}
-        <div className="relative max-w-7xl mx-auto w-full z-10 py-12 md:py-16">
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-            
-            {/* Left Spatial Column: Hero Headline & Floating Editorial Glass Card */}
-            <div 
-              className="lg:col-span-7 flex flex-col items-start transition-transform duration-300 ease-out"
-              style={{ transform: floatCardTransform }}
-            >
-              
-              {/* Main Expressive Headline: Charcoal Black / Crisp White with Neon Lime Accent */}
-              <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-editorial-cn font-black tracking-tight leading-[1.18] text-white">
-                一些关于
-                <span className="font-editorial-cn font-black text-[#ccff00] neon-lime-text-glow mx-1.5 inline-block">
-                  技术、人与体验
-                </span>
-                的探索。
-              </h1>
-
-              {/* Refined Spatial Divider Line between Headline and Clara Introduction */}
-              <div className="w-full my-6 border-t border-white/15" />
-
-              {/* Spatial Editorial Subtext */}
-              <div className="text-base sm:text-lg text-stone-300 max-w-2xl font-light leading-relaxed mb-8 space-y-3">
-                <p>
-                  Hi！我是 <strong className="text-white font-medium">Clara</strong>，欢迎来到我的个人网站！
-                </p>
-                <p>
-                  如果你也对人与技术如何相互影响、彼此塑造感兴趣，不妨继续向下看看！这里会持续记录我的研究、项目与个人探索，希望其中有一些内容能让你产生共鸣。
-                </p>
-              </div>
-
-              {/* High Contrast Action Anchors */}
-              <div className="flex flex-wrap items-center gap-4 text-xs">
-                <a 
-                  href="#works" 
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById("works")?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#ccff00] text-[#0d0e12] font-bold hover:bg-white transition-all shadow-[0_0_30px_rgba(204,255,0,0.4)] hover:shadow-[0_0_35px_rgba(255,255,255,0.6)] hover:translate-y-[-2px]"
-                >
-                  <span>Selected Work · 精选作品</span>
-                  <ArrowRight size={14} className="text-[#0d0e12]" />
-                </a>
-                <a 
-                  href="#about" 
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-white font-medium transition-all backdrop-blur-md"
-                >
-                  <span>About · 了解我的背景</span>
-                  <ChevronRight size={14} className="text-[#ccff00]" />
-                </a>
-              </div>
-
+          {/* Bottom Architectural Portfolio Index Strip */}
+          <div className="pt-5 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stone-400">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="text-stone-300 font-medium">同济大学设计创意学院 · 交互设计硕士在读</span>
+              <span className="text-white/20" aria-hidden="true">·</span>
+              <span>人机协同 · 主动式智能体 · 交互原型</span>
             </div>
-
-            {/* Right Spatial Column: Floating Tactile Paper Postcard & Photographic Artifact */}
-            <div 
-              className="lg:col-span-5 relative mt-6 lg:mt-0 transition-transform duration-200 ease-out"
-              style={{ transform: artifactTransform }}
-            >
-              
-              {/* Backing Depth Glow & Ambient Occlusion */}
-              <div className="absolute inset-0 bg-[#ccff00]/15 blur-3xl rounded-3xl transform scale-95 pointer-events-none" />
-
-              {/* Floating Tangible Paper Card (High contrast crisp white paper hovering against dark void) */}
-              <div className="relative p-6 sm:p-7 rounded-3xl bg-[#ffffff] border border-white/90 spatial-card-depth transform rotate-[1.5deg] hover:rotate-0 transition-all duration-500 text-[#161719]">
-                
-                {/* LogicWeaver working prototype */}
-                <div className="aspect-[2538/1311] rounded-2xl overflow-hidden mb-5 border border-black/[0.08] bg-[#0b0b14] relative tactile-inset">
-                  <OptimizedImage
-                    src={LOGICWEAVER_WORKSPACE_COVER}
-                    alt="LogicWeaver 工作区与 Agent 调查运行原型"
-                    priority
-                    disableLoadFade
-                    placeholderTone="dark"
-                    width={2538}
-                    height={1311}
-                    sizes="(max-width: 1024px) 90vw, 480px"
-                    className="w-full h-full object-contain"
-                  />
-                  <div className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 text-white text-[10px] backdrop-blur-md font-sans flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ccff00]" />
-                    <span>LogicWeaver · Agent 调查原型</span>
-                  </div>
-                </div>
-
-                {/* Card Editorial Metadata */}
-                <div className="space-y-3 text-xs">
-                  <div className="flex justify-between items-center border-b border-black/[0.08] pb-2.5">
-                    <span className="font-bold text-sm text-[#161719]">Clara</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-[#ccff00] text-[#0d0e12] font-mono font-bold">
-                      AI × Interaction Design
-                    </span>
-                  </div>
-                  <p className="text-[#44474f] leading-relaxed text-xs font-light">
-                    从问题梳理、用户研究到交互原型，记录不同阶段的设计实践。
-                  </p>
-                  
-                  <div className="pt-2 border-t border-black/[0.06] flex items-center text-[11px] font-medium text-[#161719]">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-[#ccff00]" />
-                      <span className="font-semibold text-stone-700">状态：持续探索中</span>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Decorative Geometric Stamp (English, zero overflow) */}
-              <div className="hidden sm:flex absolute -bottom-6 -right-4 w-24 h-24 rounded-full border-2 border-dashed border-[#ccff00]/65 items-center justify-center text-center p-2 text-[10px] font-mono font-bold tracking-[0.12em] text-[#ccff00] rotate-[-12deg] pointer-events-none backdrop-blur-sm bg-black/45 leading-[1.45]">
-                <span>
-                  THINK<br />MAKE<br />EXPLORE
-                </span>
-              </div>
-
+            <div className="flex items-center gap-3 font-mono text-[11px] tabular-nums text-stone-400 shrink-0">
+              <span>06 SELECTED WORKS</span>
+              <span className="text-white/20" aria-hidden="true">/</span>
+              <span>03 ACM CHI PAPERS</span>
             </div>
-
           </div>
 
         </div>
