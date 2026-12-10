@@ -35,13 +35,6 @@ const NAV_WORK_ITEMS: NavProjectItem[] = [
     projectLabel: "Mesee · 任务记忆增强 Agent 概念设计",
     link: "/project/mesee",
   },
-  {
-    number: "05",
-    hookTitle: "硕士毕业设计 · 进行中",
-    projectLabel: "",
-    link: "",
-    nonClickable: true,
-  },
 ];
 
 export function MainLayout() {

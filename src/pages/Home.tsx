@@ -667,7 +667,7 @@ export function Home() {
                 onClick={() => setFilter("all")} 
                 className={`px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${filter === "all" ? "bg-[#111214] text-white font-semibold" : "text-[#4A4E58] hover:text-[#111214] hover:bg-[#F3F4F6]"}`}
               >
-                全部 ({REAL_PROJECTS.length + 1})
+                全部 ({REAL_PROJECTS.length})
               </button>
               <button 
                 onClick={() => setFilter("research")} 
@@ -1007,13 +1007,6 @@ export function Home() {
                 </Reveal>
               );
             })}
-            {(filter === "all" || filter === "research") && (
-              <Reveal>
-                <div id="work-thesis" className="scroll-mt-24 rounded-2xl bg-white text-[#111214] border border-[#DFE2E8] px-6 py-8 sm:px-8">
-                  <h3 className="text-xl sm:text-2xl font-editorial-cn font-bold leading-snug">硕士毕业设计 · 进行中</h3>
-                </div>
-              </Reveal>
-            )}
           </div>
 
         </section>
