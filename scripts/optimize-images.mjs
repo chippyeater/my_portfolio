@@ -11,7 +11,6 @@ const PAGES = [
   "src/pages/LifelogProject.tsx",
   "src/pages/MeseeProject.tsx",
   "src/pages/ResonanceProject.tsx",
-  "src/pages/ThesisProject.tsx",
 ];
 
 function getDims(buf, ext) {
@@ -145,7 +144,6 @@ fs.mkdirSync(srcOptDir, { recursive: true });
 const srcImageTargets = [
   { file: "src/assets/images/studio_bokeh_dark_1791717182726.jpg", widths: [768, 1376], q: "84" },
   { file: "src/assets/images/spatial_desk_plane_1791717198835.jpg", widths: [768, 1376], q: "84" },
-  { file: "src/assets/images/thesis_research_concept_1795349826933.jpg", widths: [720, 1200], q: "85" },
   { file: "src/assets/images/lifelog/lifelog_overview_diagram.webp", widths: [960, 1800], q: "88" },
   { file: "src/assets/images/lifelog/doctor_web_task_setup.png", widths: [800, 1440], q: "90" },
   { file: "src/assets/images/lifelog/doctor_web_processing_materials.png", widths: [800, 1434], q: "90" },

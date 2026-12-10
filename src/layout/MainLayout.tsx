@@ -37,15 +37,9 @@ const NAV_WORK_ITEMS: NavProjectItem[] = [
   },
   {
     number: "05",
-    hookTitle: "用自然语言，进行专业的家具定制",
-    projectLabel: "Resonance · 对话式参数化家具定制体验设计",
-    link: "/project/resonance",
-  },
-  {
-    number: "06",
-    hookTitle: "当你沉迷小地瓜，Agent 可以提供什么帮助？",
-    projectLabel: "硕士毕业设计 · 移动信息流中的情境自适应 Agent 交互研究",
-    link: "/project/thesis",
+    hookTitle: "硕士毕业设计 · 进行中",
+    projectLabel: "",
+    link: "",
     nonClickable: true,
   },
 ];
@@ -153,7 +147,7 @@ export function MainLayout() {
             >
               <div className="rounded-2xl bg-[#0d0e12]/95 backdrop-blur-2xl border border-white/12 shadow-[0_24px_60px_rgba(0,0,0,0.65)] overflow-hidden">
                 <div className="px-4 py-3 border-b border-white/[0.08] flex items-center justify-between text-[10px] font-mono tracking-widest">
-                  <span className="text-[#ccff00] font-bold">ARCHIVE INDEX · 06</span>
+                  <span className="text-[#ccff00] font-bold">ARCHIVE INDEX · {String(NAV_WORK_ITEMS.length).padStart(2, "0")}</span>
                   <Link
                     to="/#works"
                     onClick={(e) => handleAnchorClick(e, "works")}
@@ -239,7 +233,7 @@ export function MainLayout() {
             {isMobileWorksOpen && (
               <div className="fixed left-4 right-4 top-[68px] rounded-2xl bg-[#0d0e12]/96 backdrop-blur-2xl border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.75)] overflow-hidden z-50">
                 <div className="px-4 py-2.5 border-b border-white/[0.08] flex items-center justify-between text-[10px] font-mono tracking-widest">
-                  <span className="text-[#ccff00] font-bold">SELECTED WORK · 06</span>
+                  <span className="text-[#ccff00] font-bold">SELECTED WORK · {String(NAV_WORK_ITEMS.length).padStart(2, "0")}</span>
                   <Link
                     to="/#works"
                     onClick={(e) => handleAnchorClick(e, "works")}

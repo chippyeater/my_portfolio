@@ -12,9 +12,6 @@ import { Reveal } from "../components/Reveal";
 import lifelogOverviewImg from "../assets/images/lifelog/lifelog_overview_diagram.webp";
 import lifelogOverview960 from "../assets/images/opt/lifelog_overview_diagram-960w.webp";
 import lifelogOverview1800 from "../assets/images/opt/lifelog_overview_diagram-1800w.webp";
-import thesisConceptImg from "../assets/images/thesis_research_concept_1795349826933.jpg";
-import thesisConcept720 from "../assets/images/opt/thesis_research_concept_1795349826933-720w.webp";
-import thesisConcept1200 from "../assets/images/opt/thesis_research_concept_1795349826933-1200w.webp";
 
 // LogicWeaver 高保真工作台主界面设计稿
 const LOGICWEAVER_WORKSPACE_COVER = publicAssetUrl("assets/aistudio/____60210af4.png");
@@ -104,40 +101,6 @@ const REAL_PROJECTS: ProjectItem[] = [
     image: publicAssetUrl("assets/mesee/mesee_showcase_board.png"),
     link: "/project/mesee",
     category: "exploration",
-  },
-  {
-    id: "resonance",
-    number: "05",
-    shortName: "Resonance",
-    badgeLabel: "个人课程作品",
-    badgeTone: "terracotta",
-    title: "对话式参数化家具定制原型",
-    keywords: ["自然语言交互", "三维可视化", "系统集成"],
-    categoryLabel: "个人课程作品 · 参数化设计 · 自然语言交互",
-    year: "2026.03—2026.06",
-    whatItIs: "面向不熟悉专业建模工具的用户，通过自然语言和参数滑杆表达尺寸、造型偏好，实时查看三维方案与参考报价，降低参与家具定制的门槛。",
-    claraContribution: "独立完成 Web 交互原型，整合 LLM、Rhino.Compute 与 Three.js，串联自然语言调参、几何计算、方案预览和规则反馈。",
-    image: publicAssetUrl("assets/aistudio/2_218f39fc.png"),
-    link: "/project/resonance",
-    category: "product",
-  },
-  {
-    id: "thesis",
-    number: "06",
-    shortName: "硕士毕设",
-    badgeLabel: "在研课题 · 硕士毕业设计",
-    badgeTone: "sage",
-    statusLabel: "文献研究阶段",
-    title: "移动信息流中的情境自适应 Agent 研究",
-    keywords: ["人机交互研究", "情境理解", "Agent 介入机制"],
-    categoryLabel: "Human–AI Interaction · Proactive Agent · UX Research",
-    year: "2026.11 — Present",
-    whatItIs: "针对浏览目标不断变化、主动提醒容易造成打扰的问题，研究 Agent 如何识别用户当前的支持需求，并结合帮助价值、打扰成本与用户自主感选择介入方式。",
-    claraContribution: "开展移动信息流与主动式 Agent 的文献调研，收敛需求识别、介入策略及体验比较三个研究问题，梳理形成性研究与原型对照的推进路径。",
-    image: thesisConceptImg,
-    link: "/project/thesis",
-    category: "research",
-    nonClickable: true,
   },
 ];
 
@@ -671,7 +634,7 @@ export function Home() {
                     硕士毕业设计
                   </h3>
                   <p className="text-sm text-[#4A4E58] leading-relaxed">
-                    关注移动社交媒体信息流中的情境自适应 Agent 交互机制。
+                    进行中。
                   </p>
                 </div>
               </div>
@@ -681,7 +644,7 @@ export function Home() {
         </section>
 
         {/* ─────────────────────────────────────────────────────────────
-            SECTION 3: SELECTED WORK (6 Distinct Unboxed / Single-Surface Formats)
+            SECTION 3: SELECTED WORK
            ───────────────────────────────────────────────────────────── */}
         <section id="works" className="w-full py-16 md:py-24 px-6 md:px-12 lg:px-16 max-w-7xl mx-auto relative z-10 scroll-mt-20">
           
@@ -704,7 +667,7 @@ export function Home() {
                 onClick={() => setFilter("all")} 
                 className={`px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${filter === "all" ? "bg-[#111214] text-white font-semibold" : "text-[#4A4E58] hover:text-[#111214] hover:bg-[#F3F4F6]"}`}
               >
-                全部 ({REAL_PROJECTS.length})
+                全部 ({REAL_PROJECTS.length + 1})
               </button>
               <button 
                 onClick={() => setFilter("research")} 
@@ -739,32 +702,24 @@ export function Home() {
                 logicweaver: "dark",
                 lifelog: "light",
                 mesee: "blue",
-                resonance: "warm",
-                thesis: "warm",
               };
               const cardPlaceholderTone = placeholderToneMap[project.id] || "light";
 
               const customWebpSrcSet =
                 project.id === "lifelog"
                   ? `${lifelogOverview960} 960w, ${lifelogOverview1800} 1800w`
-                  : project.id === "thesis"
-                    ? `${thesisConcept720} 720w, ${thesisConcept1200} 1200w`
-                    : undefined;
+                  : undefined;
 
               const customDimensions =
                 project.id === "lifelog"
                   ? { width: 1800, height: 1013 }
-                  : project.id === "thesis"
-                    ? { width: 1200, height: 900 }
-                    : {};
+                  : {};
 
               const layoutColsMap: Record<string, { left: string; right: string }> = {
                 popbox: { left: "lg:col-span-6", right: "lg:col-span-6" },
                 logicweaver: { left: "lg:col-span-5", right: "lg:col-span-7" },
                 lifelog: { left: "lg:col-span-5", right: "lg:col-span-7" },
                 mesee: { left: "lg:col-span-4", right: "lg:col-span-8" },
-                resonance: { left: "lg:col-span-5", right: "lg:col-span-7" },
-                thesis: { left: "lg:col-span-7", right: "lg:col-span-5" },
               };
               const cols = layoutColsMap[project.id] || {
                 left: "lg:col-span-5",
@@ -776,8 +731,6 @@ export function Home() {
                 logicweaver: "#A8D56C",
                 lifelog: "#0369A1",
                 mesee: "#1D3E6D",
-                resonance: "#B34028",
-                thesis: "#C24E00",
               };
               const accentColor = accentMap[project.id] || "#1D3E6D";
 
@@ -786,7 +739,6 @@ export function Home() {
                 logicweaver: "group-hover:text-[#A8D56C]",
                 lifelog: "group-hover:text-[#0369A1]",
                 mesee: "group-hover:text-[#1D3E6D]",
-                resonance: "group-hover:text-[#B34028]",
               };
 
               const imageSurfaceBg: Record<string, string> = {
@@ -794,8 +746,6 @@ export function Home() {
                 logicweaver: "#07090D",
                 lifelog: "#FFFFFF",
                 mesee: "#3B59DC",
-                resonance: "#FAF7F0",
-                thesis: "#FAF8F4",
               };
 
               const ctaTextMap: Record<string, string> = {
@@ -803,7 +753,6 @@ export function Home() {
                 logicweaver: "进入 LogicWeaver 工作台推演",
                 lifelog: "进入 Lifelog 系统架构与推演",
                 mesee: "进入 Mesee 完整交互设计",
-                resonance: "进入 Resonance 参数化交互详情",
               };
 
               if (isDark) {
@@ -1058,6 +1007,13 @@ export function Home() {
                 </Reveal>
               );
             })}
+            {(filter === "all" || filter === "research") && (
+              <Reveal>
+                <div id="work-thesis" className="scroll-mt-24 rounded-2xl bg-white text-[#111214] border border-[#DFE2E8] px-6 py-8 sm:px-8">
+                  <h3 className="text-xl sm:text-2xl font-editorial-cn font-bold leading-snug">硕士毕业设计 · 进行中</h3>
+                </div>
+              </Reveal>
+            )}
           </div>
 
         </section>

@@ -57,14 +57,6 @@ export const PROJECT_NAV_THEMES = {
     itemActive: "text-[#D33A2C] bg-[#D33A2C]/[0.08] font-semibold",
     activeIndicator: "bg-[#D33A2C]",
   },
-  thesis: {
-    bar: "bg-[#F6F6F3]/95 border-[#111111]/15",
-    backLink: "text-[#4A4A4A] hover:text-[#111111]",
-    divider: "bg-[#111111]/15",
-    itemIdle: "text-[#525252] hover:text-[#111111] hover:bg-[#111111]/[0.05]",
-    itemActive: "text-[#111111] bg-[#FF7A00]/20 font-semibold",
-    activeIndicator: "bg-[#FF7A00]",
-  },
 } satisfies Record<string, ProjectNavTheme>;
 
 interface ProjectStickyNavProps {
