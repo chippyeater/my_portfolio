@@ -57,6 +57,14 @@ export const PROJECT_NAV_THEMES = {
     itemActive: "text-[#D33A2C] bg-[#D33A2C]/[0.08] font-semibold",
     activeIndicator: "bg-[#D33A2C]",
   },
+  thesis: {
+    bar: "bg-[#F6F6F3]/92 border-[#111111]/12",
+    backLink: "text-[#525252] hover:text-[#111111]",
+    divider: "bg-[#111111]/15",
+    itemIdle: "text-[#525252] hover:text-[#111111] hover:bg-[#111111]/[0.05]",
+    itemActive: "text-[#111111] bg-[#FF7A00]/20 font-semibold",
+    activeIndicator: "bg-[#FF7A00]",
+  },
 } satisfies Record<string, ProjectNavTheme>;
 
 interface ProjectStickyNavProps {
@@ -68,6 +76,8 @@ interface ProjectStickyNavProps {
 
 const STICKY_SCROLL_OFFSET = 72; // 56px header + 16px visual clearance
 const SCROLL_SPY_TRIGGER_Y = 128;
+const TOP_HOVER_REVEAL_PX = 72;
+const TOP_HOVER_RELEASE_PX = 92;
 
 export function ProjectStickyNav({
   backTo,
@@ -76,20 +86,46 @@ export function ProjectStickyNav({
   maxWidthClass = "max-w-6xl",
 }: ProjectStickyNavProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [isScrollHidden, setIsScrollHidden] = useState(false);
+  const [isMouseNearTop, setIsMouseNearTop] = useState(false);
+  const [isFocusWithin, setIsFocusWithin] = useState(false);
   const navRef = useRef<HTMLElement | null>(null);
   const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const lockSpyUntilRef = useRef<number>(0);
+  const lockAutoHideUntilRef = useRef<number>(0);
+  const lastScrollYRef = useRef<number>(0);
 
   useEffect(() => {
+    lastScrollYRef.current = window.scrollY;
     let rafId: number | null = null;
 
-    const updateActiveSection = () => {
+    const updateOnScroll = () => {
       rafId = null;
+      const currentY = Math.max(0, window.scrollY);
+      const delta = currentY - lastScrollYRef.current;
+
+      if (currentY <= 48) {
+        setIsScrollHidden(false);
+        lastScrollYRef.current = currentY;
+      } else if (Date.now() < lockAutoHideUntilRef.current) {
+        setIsScrollHidden(false);
+        lastScrollYRef.current = currentY;
+      } else {
+        if (delta > 6 && currentY > 72) {
+          setIsScrollHidden(true);
+        } else if (delta < -4) {
+          setIsScrollHidden(false);
+        }
+        if (Math.abs(delta) >= 2) {
+          lastScrollYRef.current = currentY;
+        }
+      }
+
       if (Date.now() < lockSpyUntilRef.current) return;
       if (items.length === 0) return;
 
       const doc = document.documentElement;
-      const isAtBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 16;
+      const isAtBottom = window.innerHeight + currentY >= doc.scrollHeight - 16;
 
       if (isAtBottom) {
         const lastExisting = [...items]
@@ -118,17 +154,35 @@ export function ProjectStickyNav({
 
     const handleScroll = () => {
       if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(updateActiveSection);
+      rafId = window.requestAnimationFrame(updateOnScroll);
     };
 
-    updateActiveSection();
+    const handleMouseMove = (event: globalThis.MouseEvent) => {
+      if (event.clientY <= TOP_HOVER_REVEAL_PX) {
+        setIsMouseNearTop(true);
+      } else if (event.clientY > TOP_HOVER_RELEASE_PX) {
+        setIsMouseNearTop(false);
+      }
+    };
+
+    const handleMouseLeave = (event: globalThis.MouseEvent) => {
+      if (event.clientY > TOP_HOVER_RELEASE_PX) {
+        setIsMouseNearTop(false);
+      }
+    };
+
+    updateOnScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll, { passive: true });
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
+      window.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, [items]);
 
@@ -166,13 +220,29 @@ export function ProjectStickyNav({
     );
 
     lockSpyUntilRef.current = Date.now() + 650;
+    lockAutoHideUntilRef.current = Date.now() + 750;
+    setIsScrollHidden(false);
     setActiveId(id);
     window.scrollTo({ top: targetTop, behavior: "smooth" });
   };
 
+  const isNavVisible = !isScrollHidden || isMouseNearTop || isFocusWithin;
+
   return (
     <header
-      className={`sticky top-0 z-40 w-full h-14 border-b backdrop-blur-md transition-colors ${theme.bar}`}
+      onFocus={() => setIsFocusWithin(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setIsFocusWithin(false);
+        }
+      }}
+      className={`sticky top-0 z-40 w-full h-14 border-b backdrop-blur-md transition-[transform,opacity,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        theme.bar
+      } ${
+        isNavVisible
+          ? "translate-y-0 opacity-100 pointer-events-auto"
+          : "-translate-y-full opacity-0 pointer-events-none"
+      }`}
     >
       <div
         className={`${maxWidthClass} mx-auto h-full px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-3 sm:gap-6`}

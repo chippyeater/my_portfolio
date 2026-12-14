@@ -90,14 +90,14 @@ const REAL_PROJECTS: ProjectItem[] = [
     id: "mesee",
     number: "04",
     shortName: "Mesee",
-    badgeLabel: "交互设计课程 · 高保真设计",
+    badgeLabel: "华为合作课程项目 · 概念设计",
     badgeTone: "cobalt",
-    title: "面向日常事务的任务记忆 Agent",
-    keywords: ["主动式 Agent", "任务管理", "移动端交互设计"],
-    categoryLabel: "Human–AI Interaction · Mobile UX · Interaction Design",
+    title: "Mesee｜跨 App 的个人记忆 Agent",
+    keywords: ["Personal Agent", "主动式交互", "移动端交互设计"],
+    categoryLabel: "AI 产品与交互设计 · 概念设计",
     year: "2025.09—11",
-    whatItIs: "针对聊天待办易遗漏、提醒缺乏上下文的问题，设计任务捕捉、情境提醒与记忆回溯机制，让分散在消息与日常活动中的信息成为可持续跟进的行动。",
-    claraContribution: "参与团队产品定义，共同梳理任务创建、提醒与回溯流程，推进信息架构及低保真、高保真界面设计。",
+    whatItIs: "针对个人信息分散、日常任务难以持续推进的问题，探索系统级 Agent 如何通过信息关联、情境化唤回与行动辅助，降低用户的个人事务管理负担。",
+    claraContribution: "参与前期需求分析、产品定义与信息架构梳理，推进关键交互流程及低保真、高保真方案设计与完善。",
     image: publicAssetUrl("assets/mesee/mesee_showcase_board.png"),
     link: "/project/mesee",
     category: "exploration",
@@ -273,9 +273,9 @@ export function Home() {
               <span>人机协同 · 主动式智能体 · 交互原型</span>
             </div>
             <div className="flex items-center gap-3 font-mono text-[11px] tabular-nums text-stone-400 shrink-0">
-              <span>06 SELECTED WORKS</span>
+              <span>{String(REAL_PROJECTS.length).padStart(2, "0")} SELECTED WORKS</span>
               <span className="text-white/20" aria-hidden="true">/</span>
-              <span>03 ACM CHI PAPERS</span>
+              <span>{String(CHI_PAPERS.length).padStart(2, "0")} ACM CHI PAPERS</span>
             </div>
           </div>
 

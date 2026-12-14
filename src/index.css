@@ -479,6 +479,8 @@ body {
   .mesee-float,
   .mesee-blink,
   .mesee-nudge,
+  .mesee-journey-forward,
+  .mesee-journey-backward,
   .popbox-firework-spark,
   .popbox-firework-star,
   .popbox-firework-core {
@@ -553,4 +555,34 @@ body {
 
 .mesee-nudge {
   animation: mesee-nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes mesee-journey-step-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mesee-journey-step-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mesee-journey-forward {
+  animation: mesee-journey-step-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mesee-journey-backward {
+  animation: mesee-journey-step-down 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
