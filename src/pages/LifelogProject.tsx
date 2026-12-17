@@ -603,7 +603,7 @@ export function LifelogProject() {
               <h3 className="text-base sm:text-lg font-editorial-cn font-bold text-[#0f172a] leading-snug">
                 从非结构化生活记录到结构化回忆训练
               </h3>
-              <div className="text-[11px] text-[#64748b] font-medium whitespace-nowrap">
+              <div className="text-[11px] text-[#64748b] font-medium flex flex-wrap items-center gap-y-0.5">
                 <span>生活记录</span>
                 <span aria-hidden="true" className="mx-1 text-[#cbd5e1]">→</span>
                 <span className="text-[#0284c7]">结构化理解</span>
@@ -857,12 +857,12 @@ export function LifelogProject() {
                   <p className="text-xs font-semibold text-[#0f172a] leading-snug">
                     你当时看到的这盒豆奶，包装是什么颜色？
                   </p>
-                  <div className="grid grid-cols-2 gap-1.5 text-[11px]">
-                    <div className="px-2 py-1 rounded bg-[#f0fdf4] border border-[#86efac] flex items-center gap-1 text-[#166534] font-medium whitespace-nowrap">
-                      <Check size={11} strokeWidth={2.5} aria-hidden="true" />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+                    <div className="px-2 py-1 rounded bg-[#f0fdf4] border border-[#86efac] flex items-center gap-1 text-[#166534] font-medium">
+                      <Check size={11} strokeWidth={2.5} aria-hidden="true" className="shrink-0" />
                       <span>正确选项：棕色</span>
                     </div>
-                    <div className="px-2 py-1 rounded bg-[#f8fafc] text-[#475569] flex items-center whitespace-nowrap">
+                    <div className="px-2 py-1 rounded bg-[#f8fafc] text-[#475569] flex items-center">
                       <span>混淆选项：白色</span>
                     </div>
                   </div>
@@ -1042,7 +1042,7 @@ export function LifelogProject() {
                   让日常生活成为持续的记忆训练材料
                 </h2>
               </div>
-              <div className="text-xs text-[#64748b] whitespace-nowrap shrink-0">
+              <div className="text-xs text-[#64748b] sm:whitespace-nowrap shrink-0">
                 来源：前期文献研究与用户访谈
               </div>
             </div>

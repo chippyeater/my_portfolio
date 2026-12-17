@@ -16,8 +16,6 @@ import lifelogOverview1800 from "../assets/images/opt/lifelog_overview_diagram-1
 // LogicWeaver 高保真工作台主界面设计稿
 const LOGICWEAVER_WORKSPACE_COVER = publicAssetUrl("assets/aistudio/____60210af4.png");
 
-type ProjectCategory = "all" | "research" | "product" | "exploration";
-
 interface ProjectItem {
   id: string;
   number: string;
@@ -33,7 +31,6 @@ interface ProjectItem {
   claraContribution: string;
   image: string;
   link: string;
-  category: Exclude<ProjectCategory, "all">;
   nonClickable?: boolean;
 }
 
@@ -52,7 +49,6 @@ const REAL_PROJECTS: ProjectItem[] = [
     claraContribution: "参与产品定位与交互方案，提出照片墙、小纸条和跨 IP 故事构想；独立完成 Web 前端，并完成 CoreS3 单角色语音对话 API 的接入与联调。",
     image: publicAssetUrl("assets/aistudio/popbox____b906b97a.png"),
     link: "/project/popbox",
-    category: "product",
   },
   {
     id: "logicweaver",
@@ -68,7 +64,6 @@ const REAL_PROJECTS: ProjectItem[] = [
     claraContribution: "与团队共同定义产品定位、信息架构与推理视图；主要负责 React 工作区原型、Agent 调查流程及前后端联调，接入 Langfuse 排查工具调用与结果写入问题。",
     image: LOGICWEAVER_WORKSPACE_COVER,
     link: "/project/logicweaver",
-    category: "product",
   },
   {
     id: "lifelog",
@@ -84,7 +79,6 @@ const REAL_PROJECTS: ProjectItem[] = [
     claraContribution: "负责视频理解与后端流程，搭建医生端任务管理和表现评估网页；实现 Unity 患者端训练逻辑并调整交互界面，衔接材料生成、回忆训练与结果回传。",
     image: lifelogOverviewImg,
     link: "/project/lifelog",
-    category: "research",
   },
   {
     id: "mesee",
@@ -100,7 +94,6 @@ const REAL_PROJECTS: ProjectItem[] = [
     claraContribution: "参与前期需求分析、产品定义与信息架构梳理，推进关键交互流程及低保真、高保真方案设计与完善。",
     image: publicAssetUrl("assets/mesee/mesee_showcase_board.png"),
     link: "/project/mesee",
-    category: "exploration",
   },
 ];
 
@@ -164,7 +157,6 @@ const CHI_PAPERS: ChiPaperItem[] = [
 ];
 
 export function Home() {
-  const [filter, setFilter] = useState<ProjectCategory>("all");
   const [isPapersOpen, setIsPapersOpen] = useState(false);
   const { hash } = useLocation();
 
@@ -186,10 +178,6 @@ export function Home() {
       window.clearTimeout(timerId);
     };
   }, [hash]);
-
-  const filteredProjects = filter === "all" 
-    ? REAL_PROJECTS 
-    : REAL_PROJECTS.filter(p => p.category === filter);
 
   return (
     <div className="w-full text-[#161719] overflow-x-clip selection:bg-[#ccff00] selection:text-black relative">
@@ -218,7 +206,7 @@ export function Home() {
         />
 
         {/* Editorial Grid Frame Aligned with Navbar & Page Content (max-w-7xl) */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 pt-8 pb-8 md:pt-12 md:pb-10">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 md:px-12 lg:px-16 pt-8 pb-8 md:pt-12 md:pb-10">
 
           {/* Core Editorial Typographic Statement */}
           <div className="max-w-4xl pb-12 md:pb-14">
@@ -266,13 +254,9 @@ export function Home() {
           </div>
 
           {/* Bottom Architectural Portfolio Index Strip */}
-          <div className="pt-5 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stone-400">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="text-stone-300 font-medium">同济大学设计创意学院 · 交互设计硕士在读</span>
-              <span className="text-white/20" aria-hidden="true">·</span>
-              <span>人机协同 · 主动式智能体 · 交互原型</span>
-            </div>
-            <div className="flex items-center gap-3 font-mono text-[11px] tabular-nums text-stone-400 shrink-0">
+          <div className="pt-5 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-xs text-stone-400">
+            <span className="text-stone-300 font-medium">同济大学设计创意学院 · 交互设计硕士在读</span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-stone-400">
               <span>{String(REAL_PROJECTS.length).padStart(2, "0")} SELECTED WORKS</span>
               <span className="text-white/20" aria-hidden="true">/</span>
               <span>{String(CHI_PAPERS.length).padStart(2, "0")} ACM CHI PAPERS</span>
@@ -310,16 +294,18 @@ export function Home() {
         {/* ─────────────────────────────────────────────────────────────
             SECTION 2: ABOUT ME / BACKGROUND & PHILOSOPHY
            ───────────────────────────────────────────────────────────── */}
-        <section id="about" className="w-full py-16 md:py-24 px-6 md:px-12 lg:px-16 max-w-7xl mx-auto border-b border-black/[0.08] relative z-10 scroll-mt-20">
+        <section id="about" className="w-full py-16 md:py-24 px-5 sm:px-6 md:px-12 lg:px-16 max-w-7xl mx-auto border-b border-black/[0.08] relative z-10 scroll-mt-20">
           
           {/* Section Header with Distinct Architectural Chapter Numeral */}
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-12 pb-4 border-b border-[#161719]/15">
-            <div className="flex items-center gap-3.5">
-              <span className="inline-flex items-center justify-center min-w-[46px] h-11 px-3 rounded-xl bg-[#161719] text-[#ccff00] font-display text-xl sm:text-2xl font-extrabold tracking-tight tabular-nums tactile-inset-dark shrink-0">
+            <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+              <span className="inline-flex items-center justify-center min-w-[44px] sm:min-w-[46px] h-10 sm:h-11 px-2.5 sm:px-3 rounded-xl bg-[#161719] text-[#ccff00] font-display text-lg sm:text-2xl font-extrabold tracking-tight tabular-nums tactile-inset-dark shrink-0">
                 01
               </span>
-              <h2 className="text-2xl sm:text-3xl font-editorial-cn font-bold text-[#161719]">
-                About · 背景与经历
+              <h2 className="text-xl sm:text-3xl font-editorial-cn font-bold text-[#161719] leading-snug min-w-0">
+                <span className="whitespace-nowrap">About</span>
+                <span className="mx-1.5 text-[#161719]/40" aria-hidden="true">·</span>
+                <span className="whitespace-nowrap">背景与经历</span>
               </h2>
             </div>
             <span className="text-xs text-[#5e626b] font-medium">
@@ -404,7 +390,7 @@ export function Home() {
           <Reveal className="border-t-2 border-[#161719] font-sans">
             {/* 实习经历 */}
             <div className="py-7 border-b border-[#161719]/15 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline">
-              <div className="lg:col-span-3 flex items-baseline justify-between lg:block">
+              <div className="lg:col-span-3 flex flex-wrap items-baseline justify-between gap-2 lg:block">
                 <div className="flex items-center gap-2.5">
                   <span className="w-2 h-2 bg-[#161719] inline-block shrink-0" aria-hidden="true" />
                   <span className="text-sm font-bold text-[#161719]">实习经历</span>
@@ -646,53 +632,25 @@ export function Home() {
         {/* ─────────────────────────────────────────────────────────────
             SECTION 3: SELECTED WORK
            ───────────────────────────────────────────────────────────── */}
-        <section id="works" className="w-full py-16 md:py-24 px-6 md:px-12 lg:px-16 max-w-7xl mx-auto relative z-10 scroll-mt-20">
+        <section id="works" className="w-full py-16 md:py-24 px-5 sm:px-6 md:px-12 lg:px-16 max-w-7xl mx-auto relative z-10 scroll-mt-20">
           
-          {/* Section Header & Crisp Architectural Filter Tabs */}
-          <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 pb-6 border-b border-[#161719]/15 gap-6">
-            <div className="max-w-xl">
-              <div className="flex items-center gap-3.5 mb-2.5">
-                <span className="inline-flex items-center justify-center min-w-[46px] h-11 px-3 rounded-xl bg-[#161719] text-[#ccff00] font-display text-xl sm:text-2xl font-extrabold tracking-tight tabular-nums shrink-0">
-                  02
-                </span>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-editorial-cn font-bold text-[#111214] whitespace-nowrap">
-                  Selected Work · 精选作品
-                </h2>
-              </div>
-            </div>
-
-            {/* Crisp High-Contrast Filter Tabs (Zero muddy gray well) */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-white border border-[#161719]/15 text-xs font-medium">
-              <button 
-                onClick={() => setFilter("all")} 
-                className={`px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${filter === "all" ? "bg-[#111214] text-white font-semibold" : "text-[#4A4E58] hover:text-[#111214] hover:bg-[#F3F4F6]"}`}
-              >
-                全部 ({REAL_PROJECTS.length})
-              </button>
-              <button 
-                onClick={() => setFilter("research")} 
-                className={`px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${filter === "research" ? "bg-[#1d3e6d] text-white font-semibold" : "text-[#4A4E58] hover:text-[#111214] hover:bg-[#F3F4F6]"}`}
-              >
-                研究项目
-              </button>
-              <button 
-                onClick={() => setFilter("product")} 
-                className={`px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${filter === "product" ? "bg-[#111214] text-[#ccff00] font-semibold" : "text-[#4A4E58] hover:text-[#111214] hover:bg-[#F3F4F6]"}`}
-              >
-                产品与原型
-              </button>
-              <button 
-                onClick={() => setFilter("exploration")} 
-                className={`px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${filter === "exploration" ? "bg-[#4e6b56] text-white font-semibold" : "text-[#4A4E58] hover:text-[#111214] hover:bg-[#F3F4F6]"}`}
-              >
-                探索实验
-              </button>
+          {/* Section Header */}
+          <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-12 pb-4 border-b border-[#161719]/15">
+            <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+              <span className="inline-flex items-center justify-center min-w-[44px] sm:min-w-[46px] h-10 sm:h-11 px-2.5 sm:px-3 rounded-xl bg-[#161719] text-[#ccff00] font-display text-lg sm:text-2xl font-extrabold tracking-tight tabular-nums shrink-0">
+                02
+              </span>
+              <h2 className="text-xl sm:text-3xl md:text-4xl font-editorial-cn font-bold text-[#111214] leading-snug min-w-0">
+                <span className="whitespace-nowrap">Selected Work</span>
+                <span className="mx-1.5 text-[#111214]/40" aria-hidden="true">·</span>
+                <span className="whitespace-nowrap">精选作品</span>
+              </h2>
             </div>
           </Reveal>
 
           {/* Unified 2-Column Editorial Project Cards with Bespoke Proportions */}
           <div className="flex flex-col gap-10">
-            {filteredProjects.map((project, index) => {
+            {REAL_PROJECTS.map((project, index) => {
               const isDark = project.id === "logicweaver";
               const isPopBox = project.id === "popbox";
               const isFirstCard = index === 0 || isPopBox;
@@ -934,7 +892,7 @@ export function Home() {
                   {/* Right Visual Column (Custom Width per Project) */}
                   {isPopBox ? (
                     <div
-                      className={`${cols.right} relative overflow-visible lg:border-l border-[#E6E8EE] flex items-center justify-center min-h-[270px] sm:min-h-[340px]`}
+                      className={`${cols.right} relative overflow-hidden lg:overflow-visible lg:border-l border-[#E6E8EE] flex items-center justify-center min-h-[260px] sm:min-h-[340px] px-2 sm:px-0`}
                     >
                       <div
                         aria-hidden="true"
@@ -945,9 +903,9 @@ export function Home() {
                         alt={project.title}
                         priority={isFirstCard}
                         disableLoadFade={isPopBox}
-                        placeholderTone={cardPlaceholderTone}
+                        placeholderTone="transparent"
                         sizes="(max-width: 1024px) 96vw, 620px"
-                        className="relative z-20 w-[104%] lg:w-[122%] max-w-none h-auto max-h-[430px] -my-4 lg:-my-8 lg:-ml-16 lg:-mr-4 object-contain drop-shadow-[0_26px_34px_rgba(15,23,42,0.24)] pointer-events-none select-none"
+                        className="relative z-20 w-full max-w-full lg:w-[122%] lg:max-w-none h-auto max-h-[380px] lg:max-h-[430px] my-1 lg:-my-8 lg:-ml-16 lg:-mr-4 object-contain drop-shadow-[0_26px_34px_rgba(15,23,42,0.24)] pointer-events-none select-none"
                       />
                     </div>
                   ) : (

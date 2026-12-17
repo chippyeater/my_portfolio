@@ -4,14 +4,22 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 
 const ROOT = process.cwd();
-const PAGES = [
-  "src/pages/Home.tsx",
-  "src/pages/PopBoxProject.tsx",
-  "src/pages/LogicWeaverProject.tsx",
-  "src/pages/LifelogProject.tsx",
-  "src/pages/MeseeProject.tsx",
-  "src/pages/ResonanceProject.tsx",
-];
+const SCAN_DIRS = ["src/pages", "src/components", "src/layout"];
+
+function walkSourceFiles(dirRel) {
+  const abs = path.join(ROOT, dirRel);
+  if (!fs.existsSync(abs)) return [];
+  const results = [];
+  for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
+    const rel = path.join(dirRel, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkSourceFiles(rel));
+    } else if (/\.(tsx?|jsx?)$/.test(entry.name)) {
+      results.push(rel);
+    }
+  }
+  return results;
+}
 
 function getDims(buf, ext) {
   if (ext === ".png" && buf.length > 24 && buf.toString("ascii", 12, 16) === "IHDR") {
@@ -50,25 +58,53 @@ function getDims(buf, ext) {
   return null;
 }
 
-const publicRefs = new Set();
-for (const file of PAGES) {
-  const txt = fs.readFileSync(path.join(ROOT, file), "utf8");
-  for (const m of txt.matchAll(/assets\/[A-Za-z0-9_.\-/]+/g)) {
-    const rel = m[0];
-    if (!/\.(png|jpe?g|webp)$/i.test(rel)) continue;
-    const pubPath = path.join(ROOT, "public", rel);
-    if (fs.existsSync(pubPath)) {
-      publicRefs.add(rel);
-    }
+function generateLqipDataUri(srcPath, origW) {
+  if (origW <= 64) return undefined;
+  try {
+    const outBuf = execFileSync("convert", [
+      srcPath,
+      "-resize",
+      "24x24>",
+      "-strip",
+      "-quality",
+      "32",
+      "-define",
+      "webp:alpha-quality=50",
+      "-define",
+      "webp:method=4",
+      "webp:-",
+    ]);
+    if (outBuf.length === 0 || outBuf.length > 1400) return undefined;
+    return `data:image/webp;base64,${outBuf.toString("base64")}`;
+  } catch {
+    return undefined;
   }
 }
 
-const optDir = path.join(ROOT, "public/assets/opt");
-fs.mkdirSync(optDir, { recursive: true });
-
-const manifest = {};
-let totalOrigBytes = 0;
-let totalOptBytes = 0;
+function ensureLowResPreview(srcPath, outAbs, origW, maxSizeRefBytes) {
+  if (origW <= 260) return false;
+  if (!fs.existsSync(outAbs)) {
+    execFileSync("convert", [
+      srcPath,
+      "-resize",
+      "320x640>",
+      "-strip",
+      "-quality",
+      "45",
+      "-define",
+      "webp:alpha-quality=58",
+      "-define",
+      "webp:method=4",
+      outAbs,
+    ]);
+  }
+  const stat = fs.statSync(outAbs);
+  // Only keep the preview if it is meaningfully smaller than the smallest regular variant
+  if (maxSizeRefBytes && stat.size >= maxSizeRefBytes * 0.8) {
+    return false;
+  }
+  return true;
+}
 
 function pickWidths(origW) {
   const maxW = Math.min(origW, 2200);
@@ -89,6 +125,30 @@ function pickWidths(origW) {
   return deduped;
 }
 
+const sourceFiles = SCAN_DIRS.flatMap(walkSourceFiles);
+const publicRefs = new Set();
+for (const file of sourceFiles) {
+  const txt = fs.readFileSync(path.join(ROOT, file), "utf8");
+  for (const m of txt.matchAll(/assets\/[A-Za-z0-9_.\-/]+/g)) {
+    const rel = m[0];
+    if (rel.startsWith("assets/opt/")) continue;
+    if (!/\.(png|jpe?g|webp)$/i.test(rel)) continue;
+    const pubPath = path.join(ROOT, "public", rel);
+    if (fs.existsSync(pubPath)) {
+      publicRefs.add(rel);
+    }
+  }
+}
+
+const optDir = path.join(ROOT, "public/assets/opt");
+fs.mkdirSync(optDir, { recursive: true });
+
+const manifest = {};
+let totalOrigBytes = 0;
+let totalOptBytes = 0;
+let totalPreviewBytes = 0;
+let totalLqipBytes = 0;
+
 for (const rel of [...publicRefs].sort()) {
   const srcPath = path.join(ROOT, "public", rel);
   const buf = fs.readFileSync(srcPath);
@@ -99,14 +159,16 @@ for (const rel of [...publicRefs].sort()) {
   totalOrigBytes += buf.length;
 
   const hash = crypto.createHash("md5").update(rel).digest("hex").slice(0, 8);
-  const baseSafe = path
-    .basename(rel, ext)
-    .replace(/[^a-zA-Z0-9_-]/g, "_")
-    .replace(/^_+|_+$/g, "")
-    .slice(0, 32) || "img";
+  const baseSafe =
+    path
+      .basename(rel, ext)
+      .replace(/[^a-zA-Z0-9_-]/g, "_")
+      .replace(/^_+|_+$/g, "")
+      .slice(0, 32) || "img";
 
   const widths = pickWidths(origW);
   const variants = [];
+  let smallestVariantBytes = Infinity;
 
   for (const w of widths) {
     const outName = `${baseSafe}_${hash}-${w}w.webp`;
@@ -124,26 +186,44 @@ for (const rel of [...publicRefs].sort()) {
     }
 
     const outStat = fs.statSync(outAbs);
+    if (outStat.size < smallestVariantBytes) {
+      smallestVariantBytes = outStat.size;
+    }
     if (w === widths[widths.length - 1]) {
       totalOptBytes += outStat.size;
     }
     variants.push({ width: w, path: outRel });
   }
 
+  const previewRel = `assets/opt/${baseSafe}_${hash}-lq.webp`;
+  const previewAbs = path.join(ROOT, "public", previewRel);
+  const hasPreview = ensureLowResPreview(srcPath, previewAbs, origW, smallestVariantBytes);
+  if (hasPreview) {
+    totalPreviewBytes += fs.statSync(previewAbs).size;
+  }
+
+  const lqip = generateLqipDataUri(srcPath, origW);
+  if (lqip) {
+    totalLqipBytes += lqip.length;
+  }
+
   manifest[rel] = {
     width: origW,
     height: origH,
+    ...(lqip ? { lqip } : {}),
+    ...(hasPreview ? { preview: previewRel } : {}),
     variants,
   };
 }
 
 // Also optimize src/assets/images large JPGs & Lifelog WebPs/PNGs into src/assets/images/opt/
+// and generate lightweight progressive previews + inline LQIPs matched by file stem.
 const srcOptDir = path.join(ROOT, "src/assets/images/opt");
 fs.mkdirSync(srcOptDir, { recursive: true });
 
 const srcImageTargets = [
-  { file: "src/assets/images/studio_bokeh_dark_1791717182726.jpg", widths: [768, 1376], q: "84" },
-  { file: "src/assets/images/spatial_desk_plane_1791717198835.jpg", widths: [768, 1376], q: "84" },
+  { file: "src/assets/images/thesis_research_concept_1795349826933.jpg", widths: [720, 1200], q: "84" },
+  { file: "src/assets/images/learning_overlay_browser_1791702809534.jpg", widths: [768, 1376], q: "84" },
   { file: "src/assets/images/lifelog/lifelog_overview_diagram.webp", widths: [960, 1800], q: "88" },
   { file: "src/assets/images/lifelog/doctor_web_task_setup.png", widths: [800, 1440], q: "90" },
   { file: "src/assets/images/lifelog/doctor_web_processing_materials.png", widths: [800, 1434], q: "90" },
@@ -161,11 +241,17 @@ const srcImageTargets = [
   { file: "src/assets/images/lifelog/unity_stage4_item_confirm.webp", widths: [560], q: "84" },
 ];
 
+const srcManifest = {};
+
 for (const item of srcImageTargets) {
   const abs = path.join(ROOT, item.file);
   if (!fs.existsSync(abs)) continue;
+  const buf = fs.readFileSync(abs);
   const ext = path.extname(abs).toLowerCase();
   const base = path.basename(abs, ext);
+  const dims = getDims(buf, ext);
+
+  let smallestBytes = buf.length;
   for (const w of item.widths) {
     const outAbs = path.join(srcOptDir, `${base}-${w}w.webp`);
     if (!fs.existsSync(outAbs)) {
@@ -181,6 +267,28 @@ for (const item of srcImageTargets) {
         outAbs,
       ]);
     }
+    const sz = fs.statSync(outAbs).size;
+    if (sz < smallestBytes) smallestBytes = sz;
+  }
+
+  if (dims) {
+    const [origW, origH] = dims;
+    const previewRel = `assets/opt/src_${base}-lq.webp`;
+    const previewAbs = path.join(ROOT, "public", previewRel);
+    const hasPreview = ensureLowResPreview(abs, previewAbs, origW, smallestBytes);
+    if (hasPreview) {
+      totalPreviewBytes += fs.statSync(previewAbs).size;
+    }
+    const lqip = generateLqipDataUri(abs, origW);
+    if (lqip) {
+      totalLqipBytes += lqip.length;
+    }
+    srcManifest[base] = {
+      width: origW,
+      height: origH,
+      ...(lqip ? { lqip } : {}),
+      ...(hasPreview ? { preview: previewRel } : {}),
+    };
   }
 }
 
@@ -192,11 +300,26 @@ const manifestTs = `export interface ImageVariant {
 export interface PublicImageMeta {
   width: number;
   height: number;
+  lqip?: string;
+  preview?: string;
   variants: ImageVariant[];
+}
+
+export interface SrcImageProgressiveMeta {
+  width: number;
+  height: number;
+  lqip?: string;
+  preview?: string;
 }
 
 export const PUBLIC_IMAGE_MANIFEST: Record<string, PublicImageMeta> = ${JSON.stringify(
   manifest,
+  null,
+  2
+)};
+
+export const SRC_IMAGE_MANIFEST: Record<string, SrcImageProgressiveMeta> = ${JSON.stringify(
+  srcManifest,
   null,
   2
 )};
@@ -205,5 +328,8 @@ export const PUBLIC_IMAGE_MANIFEST: Record<string, PublicImageMeta> = ${JSON.str
 fs.writeFileSync(path.join(ROOT, "src/lib/imageManifest.ts"), manifestTs);
 
 console.log(
-  `Optimized ${Object.keys(manifest).length} public images: ${(totalOrigBytes / 1048576).toFixed(2)} MB -> max-variant total ${(totalOptBytes / 1048576).toFixed(2)} MB`
+  `Optimized ${Object.keys(manifest).length} public images + ${Object.keys(srcManifest).length} src images: ` +
+    `${(totalOrigBytes / 1048576).toFixed(2)} MB -> max-variant ${(totalOptBytes / 1048576).toFixed(2)} MB | ` +
+    `low-res previews: ${(totalPreviewBytes / 1024).toFixed(1)} KB total | ` +
+    `inline LQIPs: ${(totalLqipBytes / 1024).toFixed(1)} KB total`
 );

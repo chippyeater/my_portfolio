@@ -360,7 +360,7 @@ export function MeseeProject() {
 
             {/* 视觉区域 2：两组核心需求的可视化表达 */}
             <Reveal className="space-y-4">
-              <div className="flex items-baseline justify-between gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
                 <h3 className="text-lg sm:text-xl font-editorial-cn font-bold text-[#292B35]">
                   核心需求拆解
                 </h3>

@@ -21,6 +21,10 @@
   --color-neon-lime-muted: #b8ea00;
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: #0d0e12;

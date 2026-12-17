@@ -73,10 +73,10 @@ export function MainLayout() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col relative w-full bg-[#0d0e12] text-[#161719] selection:bg-[#ccff00] selection:text-black">
+    <div className="min-h-screen flex flex-col relative w-full overflow-x-clip bg-[#0d0e12] text-[#161719] selection:bg-[#ccff00] selection:text-black">
       
       {/* Spatial Editorial Floating Header - High contrast dark glass with neon lime accent & blur */}
-      <header className="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-3.5 flex justify-between items-center bg-[#0d0e12]/80 backdrop-blur-xl border-b border-white/[0.08] transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-12 py-3 sm:py-3.5 flex justify-between items-center gap-2 bg-[#0d0e12]/80 backdrop-blur-xl border-b border-white/[0.08] transition-all duration-300">
         
         {/* Brand Wordmark */}
         <Link
@@ -86,12 +86,12 @@ export function MainLayout() {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }
           }}
-          className="flex items-baseline gap-3 group"
+          className="flex items-baseline gap-2.5 sm:gap-3 group shrink-0 min-w-0"
         >
-          <span className="text-xl md:text-2xl font-black font-display tracking-tight text-white group-hover:text-[#ccff00] transition-colors">
+          <span className="text-lg sm:text-xl md:text-2xl font-black font-display tracking-tight text-white group-hover:text-[#ccff00] transition-colors">
             CLARA
           </span>
-          <span className="text-xs text-white/50 font-medium hidden sm:inline-block">
+          <span className="text-xs text-white/50 font-medium hidden sm:inline-block whitespace-nowrap">
             Personal Archive
           </span>
         </Link>
@@ -206,13 +206,13 @@ export function MainLayout() {
         </nav>
 
         {/* Right Actions: Mobile Quick Works Menu + Contact Button */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <div className="relative md:hidden" ref={mobileMenuRef}>
             <button
               type="button"
               onClick={() => setIsMobileWorksOpen((prev) => !prev)}
               aria-expanded={isMobileWorksOpen}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-full border border-white/15 bg-white/[0.06] text-white/85 hover:text-[#ccff00] text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full border border-white/15 bg-white/[0.06] text-white/85 hover:text-[#ccff00] text-xs font-semibold transition-colors whitespace-nowrap"
             >
               <span>Works</span>
               <ChevronDown
@@ -294,7 +294,7 @@ export function MainLayout() {
                 document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
               }
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#ccff00] text-[#0d0e12] hover:bg-white text-xs font-bold transition-all duration-300 shadow-[0_0_20px_rgba(204,255,0,0.35)] hover:shadow-[0_0_25px_rgba(255,255,255,0.5)] hover:translate-y-[-1px]"
+            className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#ccff00] text-[#0d0e12] hover:bg-white text-xs font-bold transition-all duration-300 shadow-[0_0_20px_rgba(204,255,0,0.35)] hover:shadow-[0_0_25px_rgba(255,255,255,0.5)] hover:translate-y-[-1px] whitespace-nowrap shrink-0"
           >
             <span>Contact</span>
             <ArrowUpRight size={13} className="text-[#0d0e12]" />
@@ -303,12 +303,12 @@ export function MainLayout() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 w-full pt-16">
+      <main className="flex-1 w-full pt-14 sm:pt-16">
         <Outlet />
       </main>
 
       {/* Editorial Personal Contact Footer */}
-      <footer id="contact" className="w-full px-6 md:px-16 pt-14 pb-10 bg-[#161719] text-[#f4f5f7] relative z-10 overflow-hidden">
+      <footer id="contact" className="w-full px-5 sm:px-6 md:px-16 pt-14 pb-10 bg-[#161719] text-[#f4f5f7] relative z-10 overflow-hidden">
         
         {/* Soft Organic Atmospheric Glows in Dark Contrast Section */}
         <div className="absolute -bottom-24 right-1/4 w-[500px] h-[500px] bg-[#ccff00]/10 blur-[170px] pointer-events-none rounded-full" />
@@ -342,7 +342,7 @@ export function MainLayout() {
                   <div className="text-stone-400 leading-relaxed">
                     交互设计硕士在读 · 关注人机协同、主动式智能体与真实场景原型
                   </div>
-                  <div className="pt-2.5 border-t border-white/10 flex items-center justify-between gap-3 text-[11px] text-stone-400">
+                  <div className="pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-[11px] text-stone-400">
                     <span>个人联系渠道整理更新中</span>
                     <button
                       type="button"
@@ -363,7 +363,7 @@ export function MainLayout() {
             <div>
               <span>© {new Date().getFullYear()} Clara</span>
             </div>
-            <div className="flex items-center gap-3 text-stone-400">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-stone-400">
               <span className="font-mono text-[11px] text-[#ccff00]">AI × Interaction Design</span>
               <span>·</span>
               <span>持续记录中</span>
