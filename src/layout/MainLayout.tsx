@@ -1,6 +1,6 @@
 import { type MouseEvent, useState, useEffect, useRef } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Copy, Mail } from "lucide-react";
 
 interface NavProjectItem {
   number: string;
@@ -41,12 +41,35 @@ export function MainLayout() {
   const { pathname } = useLocation();
   const [isWorksOpen, setIsWorksOpen] = useState(false);
   const [isMobileWorksOpen, setIsMobileWorksOpen] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     setIsWorksOpen(false);
     setIsMobileWorksOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("443663078@qq.com");
+      setCopiedEmail(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      // Fallback: user can click mailto or select text directly
+    }
+  };
 
   useEffect(() => {
     if (!isMobileWorksOpen) return;
@@ -343,7 +366,31 @@ export function MainLayout() {
                     交互设计硕士在读 · 关注人机协同、主动式智能体与真实场景原型
                   </div>
                   <div className="pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-[11px] text-stone-400">
-                    <span>个人联系渠道整理更新中</span>
+                    <div className="inline-flex items-center gap-2 min-w-0">
+                      <a
+                        href="mailto:443663078@qq.com"
+                        className="inline-flex items-center gap-1.5 text-stone-200 hover:text-[#ccff00] transition-colors font-mono truncate"
+                      >
+                        <Mail size={12} className="text-[#ccff00] shrink-0" aria-hidden="true" />
+                        <span>443663078@qq.com</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        aria-label={copiedEmail ? "已复制邮箱" : "复制邮箱地址"}
+                        title={copiedEmail ? "已复制" : "复制邮箱"}
+                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/[0.06] hover:bg-white/[0.12] text-stone-300 hover:text-[#ccff00] transition-colors cursor-pointer shrink-0"
+                      >
+                        {copiedEmail ? (
+                          <>
+                            <Check size={11} className="text-[#ccff00]" aria-hidden="true" />
+                            <span className="text-[10px] text-[#ccff00]">已复制</span>
+                          </>
+                        ) : (
+                          <Copy size={11} aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
                     <button
                       type="button"
                       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -365,8 +412,6 @@ export function MainLayout() {
             </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-stone-400">
               <span className="font-mono text-[11px] text-[#ccff00]">AI × Interaction Design</span>
-              <span>·</span>
-              <span>持续记录中</span>
             </div>
           </div>
 

@@ -1,5 +1,4 @@
 import { type MouseEvent, useEffect, useRef, useState } from "react";
-import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export interface ProjectNavItem {
@@ -19,7 +18,7 @@ export interface ProjectNavTheme {
 export const PROJECT_NAV_THEMES = {
   popbox: {
     bar: "bg-[#f8f6f0]/92 border-[#161719]/15",
-    backLink: "text-[#5e626b] hover:text-[#161719]",
+    backLink: "text-[#161719] hover:text-[#161719]/65",
     divider: "bg-[#161719]/15",
     itemIdle: "text-[#5e626b] hover:text-[#161719] hover:bg-[#161719]/[0.05]",
     itemActive: "text-[#161719] bg-[#ffe600]/75 font-semibold",
@@ -27,7 +26,7 @@ export const PROJECT_NAV_THEMES = {
   },
   logicweaver: {
     bar: "bg-[#090C11]/92 border-white/12",
-    backLink: "text-[#A0AAB4] hover:text-[#EDF0F2]",
+    backLink: "text-white hover:text-[#ccff00]",
     divider: "bg-white/15",
     itemIdle: "text-[#94A0AC] hover:text-[#EDF0F2] hover:bg-white/[0.06]",
     itemActive: "text-[#A8D56C] bg-[#A8D56C]/12 font-semibold",
@@ -35,7 +34,7 @@ export const PROJECT_NAV_THEMES = {
   },
   lifelog: {
     bar: "bg-white/92 border-[#e2e8f0]",
-    backLink: "text-[#475569] hover:text-[#0284c7]",
+    backLink: "text-[#0f172a] hover:text-[#0284c7]",
     divider: "bg-[#e2e8f0]",
     itemIdle: "text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1f5f9]",
     itemActive: "text-[#0284c7] bg-[#f0f9ff] font-semibold",
@@ -43,7 +42,7 @@ export const PROJECT_NAV_THEMES = {
   },
   mesee: {
     bar: "bg-white/88 border-[#292B35]/[0.08]",
-    backLink: "text-[#737786] hover:text-[#292B35]",
+    backLink: "text-[#292B35] hover:text-[#4D77E8]",
     divider: "bg-[#292B35]/12",
     itemIdle: "text-[#737786] hover:text-[#292B35] hover:bg-[#4D77E8]/[0.06]",
     itemActive: "text-[#4D77E8] bg-[#4D77E8]/10 font-semibold",
@@ -51,7 +50,7 @@ export const PROJECT_NAV_THEMES = {
   },
   resonance: {
     bar: "bg-[#F7F4EC]/92 border-[#3B2014]/12",
-    backLink: "text-[#6B4E3D] hover:text-[#D33A2C]",
+    backLink: "text-[#3B2014] hover:text-[#D33A2C]",
     divider: "bg-[#3B2014]/15",
     itemIdle: "text-[#7C5E4D] hover:text-[#3B2014] hover:bg-[#3B2014]/[0.05]",
     itemActive: "text-[#D33A2C] bg-[#D33A2C]/[0.08] font-semibold",
@@ -59,7 +58,7 @@ export const PROJECT_NAV_THEMES = {
   },
   thesis: {
     bar: "bg-[#F6F6F3]/92 border-[#111111]/12",
-    backLink: "text-[#525252] hover:text-[#111111]",
+    backLink: "text-[#111111] hover:text-[#FF7A00]",
     divider: "bg-[#111111]/15",
     itemIdle: "text-[#525252] hover:text-[#111111] hover:bg-[#111111]/[0.05]",
     itemActive: "text-[#111111] bg-[#FF7A00]/20 font-semibold",
@@ -249,10 +248,11 @@ export function ProjectStickyNav({
       >
         <Link
           to={backTo}
-          className={`inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors ${theme.backLink}`}
+          aria-label="CLARA，返回首页对应项目"
+          title="返回首页对应项目"
+          className={`inline-flex items-center whitespace-nowrap shrink-0 text-lg sm:text-xl md:text-2xl leading-none font-black font-display tracking-tight transition-colors ${theme.backLink}`}
         >
-          <ArrowLeft size={14} aria-hidden="true" />
-          <span>返回作品列表</span>
+          CLARA
         </Link>
 
         <span

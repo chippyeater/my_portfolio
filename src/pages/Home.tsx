@@ -20,7 +20,6 @@ interface ProjectItem {
   id: string;
   number: string;
   shortName: string;
-  badgeLabel: string;
   badgeTone: "terracotta" | "cobalt" | "ochre" | "sage" | "ink";
   statusLabel?: string;
   title: string;
@@ -39,7 +38,6 @@ const REAL_PROJECTS: ProjectItem[] = [
     id: "popbox",
     number: "01",
     shortName: "PopBox",
-    badgeLabel: "实物原型",
     badgeTone: "terracotta",
     title: "实体潮玩的 AI 互动与陪伴体验",
     keywords: ["AI 角色互动", "软硬件交互", "Web 前端"],
@@ -54,7 +52,6 @@ const REAL_PROJECTS: ProjectItem[] = [
     id: "logicweaver",
     number: "02",
     shortName: "LogicWeaver",
-    badgeLabel: "团队课程项目 · 原型迭代",
     badgeTone: "ink",
     title: "法律案件 AI 协同推理工作台",
     keywords: ["Agent 工作流", "信息架构", "人机协同"],
@@ -69,7 +66,6 @@ const REAL_PROJECTS: ProjectItem[] = [
     id: "lifelog",
     number: "03",
     shortName: "Lifelog",
-    badgeLabel: "团队研究项目",
     badgeTone: "cobalt",
     title: "基于生活影像的个性化记忆训练系统",
     keywords: ["多模态理解", "渐进式回忆", "双端系统实现"],
@@ -84,7 +80,6 @@ const REAL_PROJECTS: ProjectItem[] = [
     id: "mesee",
     number: "04",
     shortName: "Mesee",
-    badgeLabel: "华为合作课程项目 · 概念设计",
     badgeTone: "cobalt",
     title: "Mesee｜跨 App 的个人记忆 Agent",
     keywords: ["Personal Agent", "主动式交互", "移动端交互设计"],
@@ -164,7 +159,9 @@ export function Home() {
     if (!hash) return;
     const targetId = hash.slice(1);
     const scrollToTarget = () => {
-      const targetEl = document.getElementById(targetId);
+      const targetEl =
+        document.getElementById(targetId) ??
+        (targetId.startsWith("work-") ? document.getElementById("works") : null);
       if (targetEl) {
         const y = targetEl.getBoundingClientRect().top + window.scrollY - 88;
         window.scrollTo({ top: Math.max(0, y), left: 0, behavior: "instant" as ScrollBehavior });
@@ -173,9 +170,11 @@ export function Home() {
     scrollToTarget();
     const rafId = window.requestAnimationFrame(scrollToTarget);
     const timerId = window.setTimeout(scrollToTarget, 80);
+    const settleTimerId = window.setTimeout(scrollToTarget, 260);
     return () => {
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(timerId);
+      window.clearTimeout(settleTimerId);
     };
   }, [hash]);
 
@@ -724,14 +723,12 @@ export function Home() {
                     <article className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                       <div className={`${cols.left} p-6 sm:p-8 flex flex-col justify-between gap-6`}>
                         <div className="space-y-3.5">
-                          {/* Top Eyebrow: Number / English Name / Nature / Time */}
-                          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#94A3B8]">
-                            <span className="text-[#A8D56C] font-bold tabular-nums">{project.number}</span>
-                            <span>/</span>
-                            <span className="font-display font-bold text-white tracking-tight">{project.shortName}</span>
-                            <span>/</span>
-                            <span className="text-[#E2E8F0]">{project.badgeLabel}</span>
-                            <span>/</span>
+                          {/* Top Eyebrow: Number, English Name & Time */}
+                          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-mono text-[#94A3B8]">
+                            <div className="inline-flex items-baseline gap-2">
+                              <span className="text-[#A8D56C] font-bold tabular-nums">{project.number}</span>
+                              <span className="font-display font-bold text-white tracking-tight">{project.shortName}</span>
+                            </div>
                             <span className="tabular-nums">{project.year}</span>
                           </div>
 
@@ -809,18 +806,16 @@ export function Home() {
                     }`}
                   >
                     <div className="space-y-3.5">
-                      {/* Top Eyebrow: Number / English Name / Nature / Time */}
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#525660]">
-                        <span className="font-bold tabular-nums" style={{ color: accentColor }}>
-                          {project.number}
-                        </span>
-                        <span>/</span>
-                        <span className="font-display font-bold text-[#111214] tracking-tight">
-                          {project.shortName}
-                        </span>
-                        <span>/</span>
-                        <span className="text-[#111214] font-medium">{project.badgeLabel}</span>
-                        <span>/</span>
+                      {/* Top Eyebrow: Number, English Name & Time */}
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-mono text-[#525660]">
+                        <div className="inline-flex items-baseline gap-2">
+                          <span className="font-bold tabular-nums" style={{ color: accentColor }}>
+                            {project.number}
+                          </span>
+                          <span className="font-display font-bold text-[#111214] tracking-tight">
+                            {project.shortName}
+                          </span>
+                        </div>
                         <span className="tabular-nums">{project.year}</span>
                       </div>
 
